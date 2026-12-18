@@ -1,1949 +1,630 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d45df">
-<title>إعلانك ببساطة | إعلانات مبوبة</title>
-<meta name="description" content="إعلانك ببساطة — انشر إعلانك مجاناً وتصفّح إعلانات الآخرين.">
-<style>
-:root{--ink:#21164f;--muted:#77718f;--brand:#7047e8;--brand2:#5732c7;--yellow:#f2eaff;--mint:#eee9ff;--paper:#faf9ff;--line:#e8e1fb;--white:#fff;--shadow:0 8px 24px #39208010;--radius:22px;--ok:#0f9d58;--danger:#dc2626}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f2edff 0,#fbfaff 360px,#fbfaff 100%);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:13px;padding:11px 15px;font-weight:700;transition:.18s}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7047e870;outline-offset:2px}
-.announcement{background:#30206f;color:#fff;text-align:center;padding:9px 14px;font-size:13px;font-weight:600}
-.header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #e9e1ff;box-shadow:0 5px 20px #3920800b}
-.nav{max-width:1200px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;min-width:190px;color:inherit;text-decoration:none}
-.logo{width:54px;height:54px;border-radius:17px;border:0;background:linear-gradient(145deg,#8c68ff,#5c35d4);box-shadow:0 7px 18px #7047e833;display:grid;place-items:center;color:#fff;font-size:30px}
-.brand strong{display:block;color:#352078;font-size:22px;letter-spacing:-.5px}
-.brand small{color:#77718f;font-size:12px;font-weight:600}
-.search{flex:1;display:flex;align-items:center;gap:8px;background:#f8f6ff;border:1px solid #e2d9fb;border-radius:999px;padding:0 13px}
-.search:focus-within{border-color:#9c82f4;box-shadow:0 0 0 3px #7047e817}
-.search input{width:100%;border:0;background:transparent;padding:13px 3px;outline:0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn-soft{background:#f1ecff;color:#5732c7;border:1px solid #e3dafd}
-.btn-soft.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.btn-primary{background:linear-gradient(135deg,#8058f2,#6038d5);color:#fff;box-shadow:0 5px 14px #7047e82b}
-.btn-primary:hover{background:#5732c7}
-.btn-danger{background:#ffe8e3;color:#9b2c20}
-.btn-wa{background:#25d366;color:#fff;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:700;text-decoration:none;display:inline-block}
-.btn-wa:hover{background:#1ebe5a}
-.hero{max-width:1200px;margin:22px auto 20px;padding:0 22px}
-.hero-inner{position:relative;background:radial-gradient(circle at 82% 25%,#a98fff 0,transparent 28%),linear-gradient(115deg,#30206f 0%,#5635bb 56%,#8a68ed 100%);border-radius:28px;padding:38px 42px;min-height:235px;box-shadow:0 12px 28px #5130b51c;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
-.hero-inner:after{content:"✦  ✧  ✦";position:absolute;left:28px;bottom:18px;color:#d9ccff;font-size:25px;letter-spacing:13px;opacity:.8;pointer-events:none}
-.hero h1{color:#fff;font-size:clamp(30px,4vw,44px);margin:0 0 12px}
-.hero p{color:#eee8ff;font-size:17px;line-height:1.8;margin:0 0 20px;font-weight:500}
-.hero-art{font-size:clamp(64px,8vw,96px);filter:drop-shadow(0 9px 9px #160b493d)}
-.wrap{max-width:1200px;margin:auto;padding:0 22px 54px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
-.tab{background:#f1ecff;color:#5732c7;border:1px solid #e3dafd}
-.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 28px}
-.benefit{background:#fff;border:1px solid #e8e1fb;border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 16px #39208009}
-.benefit span{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#f1ecff;font-size:25px}
-.benefit b{display:block;font-size:14px}
-.benefit small{color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 14px}
-.section-head h2{margin:0;font-size:23px;color:#30206f}
-.muted{color:var(--muted);font-size:13px}
-.categories{display:flex;gap:9px;overflow:auto;padding:3px 0 10px}
-.cat{white-space:nowrap;border:1px solid #e4dcfa;background:#fff;color:#49328f;border-radius:14px;box-shadow:0 3px 10px #39208008}
-.cat.active{background:#7047e8;color:#fff;border-color:#7047e8}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.toolbar select{border:1px solid #e2d9fb;background:#fff;border-radius:12px;padding:10px;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
-.card{background:#fff;border:1px solid #e9e3f8;border-radius:22px;overflow:hidden;box-shadow:0 7px 22px #3920800b;display:flex;flex-direction:column;min-width:0}
-.thumb{height:175px;background:linear-gradient(135deg,#f0ebff,#fbf9ff);display:grid;place-items:center;font-size:70px;position:relative;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:12px;right:12px;background:#eee8ff;color:#5732c7;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge.out{background:#ffe7e9;color:#9b2c45}
-.verified{color:var(--ok);font-weight:700;font-size:12px}
-.card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card-body h3{margin:0;font-size:17px}
-.price{font-size:18px;font-weight:800;white-space:nowrap;color:#5732c7}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted);background:#fff;border-radius:18px;border:1px dashed #ded5f8}
-.modal-backdrop{position:fixed;inset:0;background:#10182899;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-backdrop.open{display:flex}
-.modal{background:#fff;border:1px solid #e6defa;border-radius:22px;padding:22px;width:min(680px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.modal h2,.modal h3{margin:0}
-.x{background:#f2f2f2;padding:7px 12px}
-.field{display:grid;gap:6px;margin:11px 0}
-.field label{font-size:13px;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:11px;outline-color:var(--brand);background:#fff}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#8058f2}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hint{background:#fff5d9;padding:12px;border-radius:12px;color:#73551a;font-size:13px;line-height:1.8;margin:10px 0}
-.toast{position:fixed;bottom:20px;left:20px;z-index:60;background:#30206f;color:#fff;padding:12px 18px;border-radius:13px;box-shadow:var(--shadow);display:none;max-width:92vw}
-.toast.show{display:block}
-.list-item{border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.privacy-content{line-height:1.9;color:#332b52}
-.privacy-content h3{color:#352078;margin:20px 0 6px;font-size:16px}
-.privacy-content p,.privacy-content li{font-size:14px}
-.privacy-content ul{padding-right:22px;margin:7px 0}
-.privacy-updated{font-size:12px;color:#77718f;background:#f5f1ff;border-radius:10px;padding:9px 12px}
-footer{background:#30206f;color:#fff;padding:30px 22px;text-align:center;border-top:5px solid #9c82f4;margin-top:30px}
-footer p{color:#d8deea;margin:8px 0}
-footer a{color:#ffd166}
-.privacy-link{display:inline-block;margin-top:12px;color:#fff;background:#ffffff1a;border:1px solid #ffffff55;border-radius:999px;padding:8px 15px;text-decoration:none;font-size:13px}
-.privacy-link:hover{background:#ffffff2b}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{flex-wrap:wrap}.search{order:3;flex-basis:100%}.hero-inner{padding:28px}.hero-art{font-size:72px}}
-@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:140px;font-size:55px}.card-body{padding:11px}.card-body h3{font-size:15px}.hero-inner{min-height:190px;padding:22px;flex-direction:column;text-align:center}.hero-art{font-size:48px}.hero p{font-size:14px}.benefits{grid-template-columns:1fr}.nav{padding:11px 14px;display:grid;grid-template-columns:1fr;justify-items:center;gap:12px}.brand{justify-self:center;text-align:center;min-width:0}.search{width:100%;order:initial}.actions{justify-content:center;width:100%}.wrap,.hero{padding-left:14px;padding-right:14px}.formgrid{grid-template-columns:1fr}.modal{padding:17px}.hero-inner:after{font-size:18px;letter-spacing:7px}}
-
-.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0 16px}
-.stepper .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:12px;color:var(--muted);font-weight:600}
-.stepper .st i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#f1ecff;color:#5732c7;border:2px solid #e3dafd;font-weight:800;z-index:1}
-.stepper .st:not(:last-child):after{content:"";position:absolute;top:15px;right:calc(50% + 17px);left:calc(-50% + 17px);height:2px;background:#e3dafd}
-.stepper .st.done i{background:var(--ok);border-color:var(--ok);color:#fff}
-.stepper .st.done:not(:last-child):after{background:var(--ok)}
-.stepper .st.cur i{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 4px #7047e820}
-.stepper .st.cur{color:var(--brand2)}
-.step-title{margin:0 0 4px;font-size:18px;color:#30206f}
-.step-sub{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.7}
-.wiz-nav{display:flex;gap:10px;margin-top:16px}
-.wiz-nav button{flex:1}
-.wiz-nav .btn-primary{flex:2}
-.counter{font-size:11px;color:var(--muted);text-align:left}
-.img-prev{display:none;margin-top:8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);max-height:180px}
-.img-prev img{width:100%;max-height:180px;object-fit:cover;display:block}
-.review{background:#faf8ff;border:1px solid var(--line);border-radius:16px;padding:6px 14px}
-.review .rv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.review .rv:last-child{border-bottom:0}
-.review .rv span:first-child{color:var(--muted);white-space:nowrap}
-.review .rv span:last-child{font-weight:700;text-align:left;word-break:break-word}
-.next-steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
-.next-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7;background:#faf8ff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.next-steps b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px}
-.success{text-align:center}
-.success .big{font-size:54px;line-height:1}
-.success h2{margin:8px 0 4px;color:#30206f}
-.btn-wa.big{display:block;text-align:center;padding:14px;font-size:16px;margin-top:6px}
-.tips{background:#f5f1ff;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#4b3a8a;line-height:1.8;margin-top:10px}
-.st-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#eee8ff;color:#5732c7}
-.st-badge.active{background:#dff6e8;color:#0b7a43}.st-badge.pending{background:#fff1d6;color:#8a5a00}.st-badge.sold{background:#e9e9ef;color:#555}
-.adm-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.adm-tools input,.adm-tools select{border:1px solid #e2d9fb;background:#fff;border-radius:12px;padding:10px;flex:1;min-width:130px}
-.list-item .row button,.list-item .row a{font-size:12.5px;padding:8px 10px;border-radius:11px}
-.star{color:#b7791f;font-weight:700;font-size:12px}
-.badge.found{background:#dff6e8;color:#0b7a43}
-.kind-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.kind-btns button{padding:16px 10px;font-size:16px;border:2px solid #e3dafd;background:#f1ecff;color:#5732c7;border-radius:16px}
-.kind-btns button.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
-.kind-btns button.sel.found{background:var(--ok);border-color:var(--ok)}
-.code-box{font-size:30px;letter-spacing:6px;font-weight:800;background:#faf8ff;border:2px dashed #b9a4f7;border-radius:16px;padding:14px;margin:10px 0;color:#30206f;direction:ltr}
-.lost-meta{display:grid;gap:4px;font-size:13px;color:#4b4370;line-height:1.7}
-.lost-banner{background:linear-gradient(115deg,#30206f,#6b45e0);color:#fff;border-radius:20px;padding:18px 20px;margin:6px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.lost-banner h2{margin:0 0 4px;font-size:21px}.lost-banner p{margin:0;font-size:13px;color:#e8e0ff;line-height:1.7}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f766e">
+<title>إعلانك ببساطة</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="announcement">📢 انشر إعلانك مجاناً &nbsp; • &nbsp; 💬 تواصل مباشر عبر واتساب &nbsp; • &nbsp; الأسعار بالليرة السورية</div>
 
-<header class="header"><div class="nav">
-  <a class="brand" href="#" aria-label="إعلانك ببساطة - الصفحة الرئيسية">
-    <span class="logo" aria-hidden="true">📣</span>
-    <div><strong>إعلانك ببساطة</strong><small>إعلانات مبوبة</small></div>
-  </a>
-  <label class="search" aria-label="البحث عن الإعلانات">🔎
-    <input id="search" type="search" placeholder="ابحث عن إعلان..." autocomplete="off">
-  </label>
-  <div class="actions">
-    <button class="btn-soft" id="adminBtn" onclick="openAdminLogin()">⚙️ الإدارة</button>
-    <button class="btn-soft" id="logoutBtn" style="display:none" onclick="signOut()">🚪 خروج</button>
-    <button class="btn-primary" onclick="openListingModal()">+ أضف إعلانك</button>
-  </div>
-</div></header>
-
-<section class="hero"><div class="hero-inner">
-  <div>
-    <h1>إعلانك ببساطة</h1>
-    <p>انشر إعلانك مجاناً، وتصفّح إعلانات الآخرين.<br>تواصل مباشر عبر واتساب... ببساطة.</p>
-    <button class="btn-primary" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">تصفّح الإعلانات</button>
-  </div>
-  <div class="hero-art" aria-hidden="true">📣 ✨</div>
-</div></section>
-
-<main class="wrap">
-  <div id="userStatusBar" class="muted" style="margin-bottom:10px;">زائر — تصفّح الإعلانات بحرية، أو انشر إعلانك مجاناً.</div>
-
-  <div class="tabs">
-    <button class="tab active" data-tab="market" onclick="switchTab('market')">الإعلانات</button>
-    <button class="tab" data-tab="lost" onclick="switchTab('lost')">🔎 المفقودات</button>
-    <button class="tab" id="adminTab" style="display:none" data-tab="admin" onclick="switchTab('admin')">الإدارة</button>
-  </div>
-
-  <!-- تبويب الإعلانات -->
-  <section id="tab-market">
-    <div class="benefits">
-      <div class="benefit"><span>📢</span><div><b>انشر مجاناً</b><small>أضف إعلانك في دقيقة</small></div></div>
-      <div class="benefit"><span>💬</span><div><b>تواصل مباشر</b><small>عبر واتساب مع المعلن</small></div></div>
-      <div class="benefit"><span>🛡️</span><div><b>مراجعة يدوية</b><small>كل إعلان يُراجع قبل النشر</small></div></div>
-    </div>
-
-    <div class="section-head" id="productsTitle"><h2>جميع الإعلانات</h2><span class="muted" id="resultCount"></span></div>
-    <div class="categories" id="categories"></div>
-    <div class="toolbar">
-      <select id="cityFilter" aria-label="فلترة حسب المدينة"><option value="">كل المدن</option></select>
-      <select id="typeFilter" aria-label="فلترة حسب النوع">
-        <option value="">كل الأنواع</option>
-        <option value="عقارات">عقارات</option>
-        <option value="بيوت">بيوت</option>
-        <option value="سيارات">سيارات</option>
-        <option value="أثاث">أثاث</option>
-        <option value="عدة">عدة</option>
-        <option value="ألبسة">ألبسة</option>
-        <option value="طلب موظفين">طلب موظفين</option>
-        <option value="طلب وظيفة">طلب وظيفة</option>
-      </select>
-      <select id="conditionFilter" aria-label="فلترة حسب الحالة">
-        <option value="">كل الحالات</option>
-        <option value="new">جديد</option>
-        <option value="used">مستعمل</option>
-      </select>
-      <select id="sort" aria-label="ترتيب الإعلانات">
-        <option value="default">الأحدث أولاً</option>
-        <option value="low">السعر: من الأقل للأعلى</option>
-        <option value="high">السعر: من الأعلى للأقل</option>
-      </select>
-      <button class="btn-soft" onclick="loadListings()">🔄 تحديث</button>
-    </div>
-    <div class="grid" id="listingsGrid"></div>
-  </section>
-
-  <!-- تبويب المفقودات -->
-  <section id="tab-lost" style="display:none;">
-    <div class="lost-banner">
-      <div><h2>🔎 المفقودات والموجودات</h2><p>فقدت شيئاً أو وجدت شيئاً؟ انشر بلاغاً مجانياً ليصل لأكبر عدد من الناس.<br>مراجعة يدوية لكل بلاغ • تواصل مباشر عبر واتساب • بلاغ بلا مقابل.</p></div>
-      <button class="btn-primary" style="background:#fff;color:#30206f" onclick="openLostModal()">+ أضف بلاغاً</button>
-    </div>
-    <div class="toolbar">
-      <select id="lostKindFilter" aria-label="النوع"><option value="">مفقود وموجود</option><option value="lost">مفقود</option><option value="found">موجود</option></select>
-      <select id="lostCatFilter" aria-label="الفئة"><option value="">كل الفئات</option></select>
-      <select id="lostCityFilter" aria-label="المدينة"><option value="">كل المدن</option></select>
-      <select id="lostStatusFilter" aria-label="الحالة"><option value="">كل الحالات</option><option value="open">مفتوحة</option><option value="resolved">تم حلها</option></select>
-    </div>
-    <div class="toolbar">
-      <input id="lostSearch" type="search" placeholder="ابحث في المفقودات..." style="flex:1;border:1px solid #e2d9fb;background:#fff;border-radius:12px;padding:10px">
-      <span class="muted" id="lostCount"></span>
-      <button class="btn-soft" onclick="loadLost()">🔄 تحديث</button>
-    </div>
-    <div class="grid" id="lostGrid"></div>
-  </section>
-
-  <!-- تبويب الإدارة -->
-  <section id="tab-admin" style="display:none;">
-    <div class="section-head"><h2>لوحة الإدارة</h2></div>
-    <h3>إدارة الإعلانات</h3>
-    <div class="adm-tools">
-      <input id="admSearch" type="search" placeholder="بحث بالعنوان أو الرقم أو واتساب..." oninput="renderAdminListings()">
-      <select id="admStatus" onchange="renderAdminListings()">
-        <option value="">كل الحالات</option>
-        <option value="pending">قيد المراجعة</option>
-        <option value="active">نشط</option>
-        <option value="sold">مباع</option>
-      </select>
-    </div>
-    <div id="adminListingsBox"></div>
-    <h3 style="margin-top:18px;">البلاغات الواردة</h3>
-    <div id="adminReportsBox"></div>
-    <h3 style="margin-top:18px;">الصيانة</h3>
-    <p class="muted">تُحذف الصور غير المرتبطة بأي إعلان (بعد انتهاء مدة الإعلانات) تلقائياً عند فتح هذه اللوحة، ويمكنك تشغيل ذلك يدوياً.</p>
-    <button class="btn-soft" id="cleanBtn" onclick="cleanupOrphanImages(true)">🧹 تنظيف الصور غير المستخدمة</button>
-
-    <h3 style="margin-top:26px;">إدارة المفقودات</h3>
-    <div class="adm-tools">
-      <input id="admLostSearch" type="search" placeholder="بحث بالعنوان أو الرقم أو واتساب..." oninput="renderAdminLost()">
-      <select id="admLostStatus" onchange="renderAdminLost()">
-        <option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="active">نشط</option><option value="resolved">تم الحل</option>
-      </select>
-    </div>
-    <div id="adminLostBox"></div>
-    <h3 style="margin-top:18px;">بلاغات المفقودات</h3>
-    <div id="adminLostReportsBox"></div>
-  </section>
-</main>
-
-<footer>
-  <strong>إعلانك ببساطة</strong>
-  <p>انشر إعلانك مجاناً — تواصل مباشر عبر واتساب</p>
-  <small>الأسعار بالليرة السورية • مراجعة يدوية لكل إعلان</small><br>
-  <a class="privacy-link" href="#" id="privacyBtn">سياسة الخصوصية</a>
-</footer>
-
-<!-- نافذة دخول الإدارة (بريد + كلمة مرور) -->
-<div id="adminLoginModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2>دخول الإدارة</h2><button class="x" aria-label="إغلاق" onclick="closeModal('adminLoginModal')">✕</button></div>
-    <p class="muted">سجّل الدخول ببريد المدير وكلمة المرور.</p>
-    <div class="field"><label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div>
-    <div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
-    <button class="btn-primary" id="adminLoginSubmit" style="width:100%" onclick="adminLoginSubmit()">دخول</button>
-    <button class="btn-soft" style="margin-top:8px;width:100%;" onclick="sendAdminRecovery()">نسيت كلمة المرور؟</button>
-  </div>
-</div>
-
-<!-- نافذة إضافة إعلان (معالج من 3 خطوات) -->
-<div id="listingModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2>أضف إعلانك</h2><button class="x" aria-label="إغلاق" onclick="closeModal('listingModal')">✕</button></div>
-
-    <div id="wizBody">
-      <div class="stepper" id="stepper">
-        <div class="st" data-s="1"><i>1</i><span>التفاصيل</span></div>
-        <div class="st" data-s="2"><i>2</i><span>الموقع والتواصل</span></div>
-        <div class="st" data-s="3"><i>3</i><span>الصورة والمراجعة</span></div>
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <span class="brand-icon">📢</span>
+      <div>
+        <h1>إعلانك ببساطة</h1>
+        <p class="tagline">انشر مجاناً • تواصل عبر واتساب</p>
       </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-primary" id="newAdBtn">➕ أضف إعلانك</button>
+    <button class="btn btn-ghost" id="lostBtn">🔎 بلاغ مفقودات</button>
+  </div>
+</header>
 
-      <!-- الخطوة 1 -->
-      <div class="wiz-step" data-s="1">
-        <h3 class="step-title">ماذا تريد أن تعلن؟</h3>
-        <p class="step-sub">اختر النوع واكتب عنواناً واضحاً. الإعلان المفصّل يصل لعدد أكبر من المهتمين.</p>
-        <div class="field">
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="home"><span>🏠</span><small>الرئيسية</small></button>
+  <button class="nav-item" data-view="ads"><span>📋</span><small>الإعلانات</small></button>
+  <button class="nav-item" data-view="add"><span>➕</span><small>جديد</small></button>
+  <button class="nav-item" data-view="lost"><span>🔎</span><small>مفقودات</small></button>
+  <button class="nav-item" data-view="admin"><span>⚙️</span><small>الإدارة</small></button>
+</nav>
+
+<main id="app">
+
+  <section class="view" id="view-home">
+    <div class="hero">
+      <h2>انشر إعلانك مجاناً</h2>
+      <p>تصفّح الإعلانات وتواصل مباشرة عبر واتساب</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="features">
+      <div class="feature"><span>📢</span><b>انشر مجاناً</b><small>في دقيقة</small></div>
+      <div class="feature"><span>💬</span><b>تواصل مباشر</b><small>واتساب</small></div>
+      <div class="feature"><span>🛡️</span><b>مراجعة يدوية</b><small>قبل النشر</small></div>
+    </div>
+    <div class="section-head">
+      <h3>أحدث الإعلانات</h3>
+      <a href="#" class="link" id="viewAllLink">عرض الكل</a>
+    </div>
+    <div class="ads-grid" id="homeAds"></div>
+  </section>
+
+  <section class="view hidden" id="view-ads">
+    <div class="filters">
+      <input type="search" id="searchInput" placeholder="🔍 ابحث...">
+      <select id="categoryFilter">
+        <option value="">كل الفئات</option>
+        <option>عقارات</option><option>سيارات</option><option>أجهزة</option>
+        <option>وظائف</option><option>خدمات</option><option>أخرى</option>
+      </select>
+      <select id="cityFilter">
+        <option value="">كل المدن</option>
+        <option>دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option>
+        <option>اللاذقية</option><option>طرطوس</option><option>درعا</option>
+        <option>السويداء</option><option>دير الزور</option><option>الرقة</option>
+        <option>الحسكة</option><option>إدلب</option>
+      </select>
+    </div>
+    <div class="ads-grid" id="adsGrid"></div>
+  </section>
+
+  <section class="view hidden" id="view-add">
+    <div class="form-card">
+      <div class="steps">
+        <div class="step active">1 التفاصيل</div>
+        <div class="step">2 الموقع</div>
+        <div class="step">3 الصورة</div>
+      </div>
+      <form id="adForm">
+        <div class="form-group">
           <label>نوع الإعلان *</label>
-          <select id="lType" onchange="onTypeChange()">
-            <option value="">اختر النوع</option>
-            <option value="عقارات">عقارات</option>
-            <option value="بيوت">بيوت</option>
-            <option value="سيارات">سيارات</option>
-            <option value="أثاث">أثاث</option>
-            <option value="عدة">عدة</option>
-            <option value="ألبسة">ألبسة</option>
-            <option value="طلب موظفين">طلب موظفين</option>
-            <option value="طلب وظيفة">طلب وظيفة</option>
+          <select name="category" required>
+            <option value="">اختر</option>
+            <option>عقارات</option><option>سيارات</option><option>أجهزة</option>
+            <option>وظائف</option><option>خدمات</option><option>أخرى</option>
           </select>
         </div>
-        <div class="field">
-          <label>عنوان الإعلان *</label>
-          <input id="lTitle" maxlength="120" placeholder="مثال: شقة للبيع في المزة، 3 غرف" oninput="updCount('lTitle','cTitle',120)">
-          <div class="counter" id="cTitle">0 / 120</div>
+        <div class="form-group">
+          <label>العنوان *</label>
+          <input type="text" name="title" maxlength="120" required>
+          <small class="counter"><span>0</span>/120</small>
         </div>
-        <div class="formgrid">
-          <div class="field">
-            <label id="lPriceLabel">السعر (ل.س)</label>
-            <input id="lPrice" type="number" inputmode="numeric" min="0" placeholder="0">
-          </div>
-          <div class="field" id="lConditionWrap">
-            <label>حالة السلعة</label>
-            <select id="lCondition">
-              <option value="new">جديد</option>
-              <option value="used">مستعمل</option>
-            </select>
-          </div>
+        <div class="form-group">
+          <label>السعر (ل.س)</label>
+          <input type="number" name="price" min="0">
         </div>
-        <div class="field">
-          <label>الوصف</label>
-          <textarea id="lDesc" rows="4" maxlength="1000" placeholder="اذكر المواصفات، المساحة، سنة الصنع، الشروط... كل ما يهم المشتري" oninput="updCount('lDesc','cDesc',1000)"></textarea>
-          <div class="counter" id="cDesc">0 / 1000</div>
+        <div class="form-group">
+          <label>الحالة</label>
+          <select name="condition"><option>جديد</option><option>مستعمل</option></select>
         </div>
-      </div>
-
-      <!-- الخطوة 2 -->
-      <div class="wiz-step" data-s="2" style="display:none">
-        <h3 class="step-title">أين وكيف نتواصل؟</h3>
-        <p class="step-sub">حدّد موقعك ورقم واتساب الذي سيتواصل عليه المهتمون.</p>
-        <div class="formgrid">
-          <div class="field">
-            <label>المدينة *</label>
-            <select id="lCity" onchange="onCityChange()">
-              <option value="">اختر المدينة</option>
-              <option>حلب</option><option>دمشق</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>الحي *</label>
-            <select id="lNeighborhood" onchange="onNeighborhoodChange()">
-              <option value="">اختر المدينة أولاً</option>
-            </select>
-          </div>
+        <div class="form-group">
+          <label>المدينة *</label>
+          <select name="city" required>
+            <option value="">اختر</option>
+            <option>دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option>
+            <option>اللاذقية</option><option>طرطوس</option><option>درعا</option>
+            <option>السويداء</option><option>دير الزور</option><option>الرقة</option>
+            <option>الحسكة</option><option>إدلب</option>
+          </select>
         </div>
-        <div class="field" id="lNeighborhoodOtherWrap" style="display:none;">
-          <label>اسم الحي (اكتبه يدوياً) *</label>
-          <input id="lNeighborhoodOther" placeholder="مثال: حي الكواكبي">
+        <div class="form-group">
+          <label>الحي (اختياري)</label>
+          <input type="text" name="neighborhood" maxlength="60">
         </div>
-        <div class="field">
-          <label>رقم واتساب للتواصل *</label>
-          <input id="lWhatsapp" type="tel" inputmode="tel" placeholder="09xxxxxxxx">
+        <div class="form-group">
+          <label>الوصف *</label>
+          <textarea name="description" maxlength="1000" rows="4" required></textarea>
+          <small class="counter"><span>0</span>/1000</small>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>اسم المعلن (اختياري)</label>
-          <input id="lSellerName" maxlength="60" placeholder="مثال: أحمد">
+          <input type="text" name="sellerName" maxlength="50">
         </div>
-        <div style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden" aria-hidden="true">
-          <label>لا تملأ هذا الحقل</label><input id="lWebsite" type="text" tabindex="-1" autocomplete="off">
+        <div class="form-group">
+          <label>رقم واتساب *</label>
+          <input type="tel" name="whatsapp" required placeholder="+963949263270">
         </div>
-        <p class="tips">⏳ يبقى إعلانك معروضاً <b>7 أيام</b> من لحظة اعتماده، ثم يُحذف تلقائياً.<br>🔒 سيظهر رقم واتساب لزوار الموقع على إعلانك المنشور ليتمكنوا من التواصل معك مباشرة.</p>
-      </div>
-
-      <!-- الخطوة 3 -->
-      <div class="wiz-step" data-s="3" style="display:none">
-        <h3 class="step-title">الصورة والمراجعة</h3>
-        <p class="step-sub">أضف صورة واضحة (اختيارية) ثم راجع بيانات إعلانك قبل الإرسال.</p>
-        <div class="field">
-          <label>صورة الإعلان (JPG / PNG / WebP — حتى 5 ميغابايت)</label>
-          <input id="lImageFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewImage(this)">
-          <div class="img-prev" id="imgPrev"><img id="imgPrevEl" alt="معاينة الصورة"></div>
+        <div class="form-group">
+          <label>صورة (اختياري)</label>
+          <input type="file" name="image" accept="image/*" id="imageInput">
+          <img id="imagePreview" class="preview hidden" alt="">
         </div>
-        <div class="review" id="reviewBox"></div>
-        <p class="hint">بعد الضغط على «نشر الإعلان» يُحفظ إعلانك ويُرسَل للمراجعة. ثم أرسل رسالة واتساب جاهزة إلى الإدارة ليُعتمد إعلانك وينشر.</p>
-      </div>
-
-      <div class="wiz-nav">
-        <button class="btn-soft" id="wizPrev" onclick="prevStep()" style="display:none">السابق</button>
-        <button class="btn-primary" id="wizNext" onclick="nextStep()">التالي</button>
-        <button class="btn-primary" id="wizSubmit" onclick="submitListing(this)" style="display:none">نشر الإعلان</button>
-      </div>
-    </div>
-
-    <!-- شاشة النجاح -->
-    <div id="wizSuccess" class="success" style="display:none">
-      <div class="big">✅</div>
-      <h2>تم استلام إعلانك</h2>
-      <p class="muted" id="sucId"></p>
-      <ul class="next-steps" style="text-align:right">
-        <li><b class="n">1</b><span>اضغط الزر أدناه لإرسال رسالة الطلب الجاهزة إلى إدارة المنصة عبر واتساب.</span></li>
-        <li><b class="n">2</b><span>تراجع الإدارة إعلانك وتتأكد من مطابقته للشروط.</span></li>
-        <li><b class="n">3</b><span>بعد الاعتماد يظهر إعلانك لجميع الزوار ويتواصلون معك مباشرة.</span></li>
-      </ul>
-      <a id="wizWaBtn" class="btn-wa big" href="#" target="_blank" rel="noopener">💬 إرسال الطلب إلى الإدارة عبر واتساب</a>
-      <button class="btn-soft" style="width:100%;margin-top:10px" onclick="closeModal('listingModal')">إغلاق</button>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة البلاغ -->
-<div id="reportModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2>إبلاغ عن إعلان</h2><button class="x" aria-label="إغلاق" onclick="closeModal('reportModal')">✕</button></div>
-    <input type="hidden" id="repListingId">
-    <div class="field"><label>الاسم الكامل</label><input id="repName" required></div>
-    <div class="field"><label>رقم الهاتف السوري</label><input id="repPhone" type="tel" placeholder="09xxxxxxxx" required></div>
-    <div class="field"><label>البريد الإلكتروني</label><input id="repEmail" type="email" placeholder="name@example.com" required></div>
-    <div class="field"><label>سبب البلاغ</label><textarea id="repReason" rows="3" maxlength="500" required></textarea></div>
-    <button class="btn-danger" style="width:100%;" onclick="submitReport()">إرسال البلاغ</button>
-  </div>
-</div>
-
-<!-- نافذة سياسة الخصوصية -->
-<div id="privacyOverlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
-  <div class="modal">
-    <div class="modal-head"><h2 id="privacyTitle">سياسة الخصوصية – منصة إعلانك ببساطة</h2><button class="x" aria-label="إغلاق" onclick="closeModal('privacyOverlay')">✕</button></div>
-    <div class="privacy-content">
-      <p class="privacy-updated">آخر تحديث: 18 ديسمبر 2026</p>
-      <p>نحترم خصوصيتك ونسعى إلى التعامل مع بياناتك بوضوح ومسؤولية. توضّح هذه السياسة البيانات التي نجمعها عند استخدام منصة «إعلانك ببساطة»، وأسباب استخدامها، والجهات التي قد تعالجها، والخيارات المتاحة لك.</p>
-
-      <h3>1. البيانات التي قد نجمعها</h3>
-      <ul>
-        <li><b>بيانات الإعلان:</b> العنوان، السعر (أو الراتب)، نوع الإعلان، حالة السلعة (جديد/مستعمل)، المدينة، الحي، الوصف، الصورة، اسم المعلن (اختياري)، رقم واتساب للتواصل، وحالة الإعلان (قيد المراجعة / نشط / مباع).</li>
-        <li><b>بيانات المفقودات:</b> نوع البلاغ (مفقود/موجود)، الفئة، العنوان، الوصف والعلامات المميزة، التاريخ والمكان، المكافأة (إن وُجدت)، الصورة، اسم المعلن (اختياري)، رقم واتساب، ورمز إدارة البلاغ (يُخزَّن مشفّراً ولا يظهر لأحد).</li>
-        <li><b>بيانات البلاغات:</b> الاسم، رقم الهاتف، البريد الإلكتروني، وسبب البلاغ عند الإبلاغ عن إعلان.</li>
-        <li><b>بيانات الاستخدام:</b> قد يحفظ المتصفح بعض التفضيلات محلياً. كما تعالج خدمة تسجيل دخول الإدارة بيانات المصادقة اللازمة.</li>
-      </ul>
-
-      <h3>2. لماذا نستخدم البيانات؟</h3>
-      <ul>
-        <li>عرض إعلانك للزوار لمدة 7 أيام وتسهيل تواصلهم معك عبر واتساب.</li>
-        <li>مراجعة الإعلانات قبل نشرها وحماية المنصة من المحتوى المخالف.</li>
-        <li>معالجة البلاغات والتحقق منها.</li>
-        <li>تشغيل المنصة وصيانتها وحماية لوحة الإدارة.</li>
-      </ul>
-
-      <h3>3. أين تُعالج البيانات ومع من قد تُشارك؟</h3>
-      <p>تستخدم المنصة منصة <b>Supabase</b> لتخزين بيانات الإعلانات والبلاغات وتشغيل خدمات قاعدة البيانات والمصادقة وتخزين صور الإعلانات. وعند الضغط على زر «تواصل عبر واتساب» أو «نشر الإعلان»، يفتح المتصفح تطبيق أو موقع <b>WhatsApp</b> برسالة جاهزة؛ وعند استخدام واتساب تخضع معالجة البيانات لسياسة الخصوصية وشروط WhatsApp.</p>
-      <p>لا نبيع بيانات المستخدمين ولا نؤجرها لأغراض التسويق. وقد تُكشف البيانات إذا كان ذلك مطلوباً بموجب القانون أو لحماية الحقوق والسلامة، أو تُعالج لدى مزودي الخدمات التقنيين اللازمين لتشغيل المنصة.</p>
-
-      <h3>4. الدفع والموقع الجغرافي</h3>
-      <p>المنصة <b>لا تتضمن أي عمليات دفع إلكتروني</b>؛ فهي وسيط لعرض الإعلانات وتسهيل التواصل بين المعلن والمهتم. كما أن المنصة لا تطلب إذن الموقع الجغرافي GPS ولا تحتاج إلى الوصول إلى إحداثيات جهازك.</p>
-
-      <h3>5. مدة الاحتفاظ بالبيانات</h3>
-      <p>نحتفظ ببيانات الإعلانات بالقدر والمدة اللازمين لتشغيل المنصة وخدمة المستخدمين ومعالجة البلاغات والالتزامات النظامية عند انطباقها. تُحذف الإعلانات المنشورة تلقائياً بعد <b>7 أيام</b> من تاريخ اعتمادها وظهورها على المنصة. ويمكنك طلب حذف إعلانك في أي وقت قبل ذلك. وتبقى بلاغات المفقودات معروضة <b>30 يوماً</b> من اعتمادها، وتُحذف بعد 3 أيام من إغلاقها بعد العثور على المفقود.</p>
-
-      <h3>6. حماية البيانات</h3>
-      <p>نتخذ تدابير تقنية وتنظيمية معقولة لحماية البيانات، لكن لا يمكن ضمان أمان أي نقل أو تخزين إلكتروني بصورة مطلقة. وتعتمد حماية البيانات أيضاً على ضبط صلاحيات قاعدة بيانات Supabase وإعدادات التخزين وحسابات الإدارة بشكل صحيح.</p>
-
-      <h3>7. حقوقك وطلبات الخصوصية</h3>
-      <p>يمكنك التواصل معنا لطلب معرفة البيانات المرتبطة بإعلاناتك أو تصحيحها أو طلب حذفها، مع مراعاة ما قد يلزم الاحتفاظ به لأسباب تشغيلية أو قانونية. قد نطلب معلومات معقولة للتحقق من هويتك قبل تنفيذ الطلب.</p>
-
-      <h3>8. خصوصية الأطفال</h3>
-      <p>المنصة موجهة للبالغين. ينبغي أن يقدّم بيانات الإعلان شخص بالغ، وألا تُرسل إلينا بيانات شخصية عن طفل.</p>
-
-      <h3>9. الروابط الخارجية وتحديث السياسة</h3>
-      <p>قد تحتوي المنصة على روابط لخدمات خارجية مثل WhatsApp؛ ولسنا مسؤولين عن ممارسات الخصوصية لدى تلك الخدمات. قد نحدّث هذه السياسة عند تغيير طريقة عمل المنصة أو الخدمات المستخدمة، وتُنشر النسخة الأحدث في هذه الصفحة مع تعديل تاريخ التحديث.</p>
-
-      <h3>10. التواصل</h3>
-      <p>للاستفسارات أو طلبات الخصوصية، تواصل معنا عبر واتساب على الرقم <a href="https://wa.me/963949263270" target="_blank" rel="noopener">+963 949 263 270</a>.</p>
-
-      <p class="privacy-updated">هذه السياسة تصف ممارسات المنصة الحالية وفق وظائفها الظاهرة. ينبغي مراجعتها قانونياً وفق القوانين المطبقة في مكان تشغيل المنصة قبل اعتمادها كوثيقة امتثال نهائية.</p>
-    </div>
-    <div style="margin-top:12px;"><button class="btn-primary" type="button" onclick="closeModal('privacyOverlay')">فهمت</button></div>
-  </div>
-</div>
-
-<div id="newPassModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2>تعيين كلمة مرور جديدة</h2><button class="x" aria-label="إغلاق" onclick="closeModal('newPassModal')">✕</button></div>
-    <div class="field"><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="newPass" type="password" autocomplete="new-password"></div>
-    <button class="btn-primary" id="newPassSubmit" style="width:100%" onclick="submitNewPassword()">حفظ</button>
-  </div>
-</div>
-
-<div id="editModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2 id="editTitleHead">تعديل إعلان</h2><button class="x" aria-label="إغلاق" onclick="closeModal('editModal')">✕</button></div>
-    <input type="hidden" id="eId">
-    <div class="formgrid">
-      <div class="field"><label>الحالة</label>
-        <select id="eStatus"><option value="pending">قيد المراجعة</option><option value="active">نشط (معروض)</option><option value="sold">مباع</option></select></div>
-      <div class="field"><label>الرتبة (الأعلى يظهر أولاً)</label><input id="ePriority" type="number" min="0" max="99" value="0"></div>
-    </div>
-    <div class="field"><label>مدة العرض المتبقية (أيام من الآن) — اتركه فارغاً بدون تغيير</label><input id="eDays" type="number" min="0" max="365" placeholder="مثال: 14"></div>
-    <div class="field"><label>النوع</label>
-      <select id="eType"><option>عقارات</option><option>بيوت</option><option>سيارات</option><option>أثاث</option><option>عدة</option><option>ألبسة</option><option>طلب موظفين</option><option>طلب وظيفة</option></select></div>
-    <div class="field"><label>العنوان</label><input id="eTitle" maxlength="120"></div>
-    <div class="formgrid">
-      <div class="field"><label>السعر / الراتب</label><input id="ePrice" type="number" min="0"></div>
-      <div class="field"><label>الحالة (سلع)</label><select id="eCondition"><option value="new">جديد</option><option value="used">مستعمل</option></select></div>
-    </div>
-    <div class="formgrid">
-      <div class="field"><label>المدينة</label>
-        <select id="eCity"><option>حلب</option><option>دمشق</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option></select></div>
-      <div class="field"><label>الحي</label><input id="eNeighborhood"></div>
-    </div>
-    <div class="formgrid">
-      <div class="field"><label>واتساب</label><input id="eWhatsapp" type="tel"></div>
-      <div class="field"><label>اسم المعلن</label><input id="eSeller"></div>
-    </div>
-    <div class="field"><label>الوصف</label><textarea id="eDesc" rows="4" maxlength="1000"></textarea></div>
-    <button class="btn-primary" style="width:100%" id="eSave" onclick="saveEdit()">حفظ التعديلات</button>
-  </div>
-</div>
-
-<div id="notifyModal" class="modal-backdrop">
-  <div class="modal success">
-    <div class="big">📩</div>
-    <h2>تم الاعتماد</h2>
-    <p class="muted" id="notifyInfo"></p>
-    <p>أرسل إشعاراً للمعلن عبر واتساب برسالة جاهزة تخبره أن إعلانه أصبح منشوراً.</p>
-    <a id="notifyWa" class="btn-wa big" href="#" target="_blank" rel="noopener">💬 إشعار المعلن عبر واتساب</a>
-    <button class="btn-soft" style="width:100%;margin-top:10px" onclick="closeModal('notifyModal')">لاحقاً</button>
-  </div>
-</div>
-
-<!-- نافذة إضافة بلاغ مفقودات -->
-<div id="lostModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2>بلاغ مفقودات</h2><button class="x" aria-label="إغلاق" onclick="closeModal('lostModal')">✕</button></div>
-    <div id="lwBody">
-      <div class="stepper" id="lwStepper">
-        <div class="st" data-s="1"><i>1</i><span>ماذا حدث؟</span></div>
-        <div class="st" data-s="2"><i>2</i><span>أين ومتى؟</span></div>
-        <div class="st" data-s="3"><i>3</i><span>التواصل والمراجعة</span></div>
-      </div>
-
-      <div class="lw-step" data-s="1">
-        <h3 class="step-title">ماذا حدث؟</h3>
-        <div class="kind-btns">
-          <button id="kBtnLost" type="button" onclick="setKind('lost')">😢 فقدت شيئاً</button>
-          <button id="kBtnFound" type="button" onclick="setKind('found')">🙌 وجدت شيئاً</button>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">نشر الإعلان</button>
+          <button type="reset" class="btn btn-ghost">إلغاء</button>
         </div>
-        <input type="hidden" id="xKind">
-        <div class="field"><label>الفئة *</label>
-          <select id="xCategory" onchange="onLostCatChange()"><option value="">اختر الفئة</option></select></div>
-        <div class="field"><label>عنوان البلاغ *</label>
-          <input id="xTitle" maxlength="120" placeholder="مثال: محفظة جلدية سوداء" oninput="updCount('xTitle','xcTitle',120)">
-          <div class="counter" id="xcTitle">0 / 120</div></div>
-        <div class="field"><label>الوصف</label>
-          <textarea id="xDesc" rows="3" maxlength="1500" placeholder="اللون، الحجم، الماركة، الحالة..."></textarea></div>
-        <div class="field" id="xFeaturesWrap"><label>علامات مميزة (تساعد على التعرّف عليه)</label>
-          <textarea id="xFeatures" rows="2" maxlength="500" placeholder="مثال: خدش في الزاوية، سلسلة مفاتيح على شكل نجمة"></textarea></div>
-        <p class="tips" id="xTip"></p>
-      </div>
+      </form>
+    </div>
+  </section>
 
-      <div class="lw-step" data-s="2" style="display:none">
-        <h3 class="step-title">أين ومتى؟</h3>
-        <div class="field"><label id="xDateLabel">تاريخ الفقدان / العثور</label><input id="xDate" type="date"></div>
-        <div class="formgrid">
-          <div class="field"><label>المدينة *</label>
-            <select id="xCity" onchange="onLostCityChange()"><option value="">اختر المدينة</option></select></div>
-          <div class="field"><label>الحي</label>
-            <input id="xNeighborhood" list="xNbList" placeholder="اسم الحي"><datalist id="xNbList"></datalist></div>
+  <section class="view hidden" id="view-lost">
+    <div class="form-card">
+      <h3>🔎 بلاغ مفقودات</h3>
+      <form id="lostForm">
+        <div class="form-group">
+          <label>نوع البلاغ *</label>
+          <select name="type" required><option>مفقود</option><option>موجود</option></select>
         </div>
-        <div class="field"><label>المكان بدقة (معلم أو شارع)</label><input id="xPlace" maxlength="160" placeholder="مثال: قرب جامع الرحمن / موقف الباص"></div>
-        <div class="field" id="xRewardWrap"><label>مكافأة لمن يجده (اختياري)</label><input id="xReward" maxlength="100" placeholder="مثال: 200 ألف ل.س"></div>
-      </div>
-
-      <div class="lw-step" data-s="3" style="display:none">
-        <h3 class="step-title">التواصل والمراجعة</h3>
-        <div class="formgrid">
-          <div class="field"><label>رقم واتساب *</label><input id="xWhatsapp" type="tel" inputmode="tel" placeholder="09xxxxxxxx"></div>
-          <div class="field"><label>الاسم (اختياري)</label><input id="xName" maxlength="60"></div>
+        <div class="form-group">
+          <label>الفئة *</label>
+          <select name="category" required>
+            <option value="">اختر</option>
+            <option>حيوانات</option><option>أشخاص</option><option>وثائق</option>
+            <option>أجهزة</option><option>أخرى</option>
+          </select>
         </div>
-        <div class="field"><label>صورة (اختيارية — حتى 5 ميغابايت)</label>
-          <input id="xImage" type="file" accept="image/jpeg,image/png,image/webp" onchange="lostPreviewImage(this)">
-          <div class="img-prev" id="xImgPrev"><img id="xImgPrevEl" alt="معاينة الصورة"></div></div>
-        <div style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden" aria-hidden="true"><label>لا تملأ</label><input id="xWebsite" tabindex="-1" autocomplete="off"></div>
-        <div class="review" id="xReview"></div>
-        <p class="hint">يُراجَع بلاغك قبل نشره، ويبقى معروضاً <b>30 يوماً</b>. ستحصل بعد الإرسال على <b>رمز خاص</b> تغلق به البلاغ عند العثور على المفقود.</p>
+        <div class="form-group">
+          <label>العنوان *</label>
+          <input type="text" name="title" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label>الوصف *</label>
+          <textarea name="description" maxlength="1000" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>التاريخ والمكان *</label>
+          <input type="text" name="place" required>
+        </div>
+        <div class="form-group">
+          <label>المكافأة (اختياري)</label>
+          <input type="number" name="reward" min="0">
+        </div>
+        <div class="form-group">
+          <label>رقم واتساب *</label>
+          <input type="tel" name="whatsapp" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">إرسال البلاغ</button>
+        </div>
+      </form>
+    </div>
+    <div class="section-head"><h3>البلاغات</h3></div>
+    <div class="ads-grid" id="lostGrid"></div>
+  </section>
+
+  <section class="view hidden" id="view-admin">
+    <div class="form-card" id="adminLogin">
+      <h3>⚙️ دخول الإدارة</h3>
+      <p style="color:#64748b;font-size:13px;margin-bottom:12px">admin@example.com / admin123</p>
+      <form id="loginForm">
+        <div class="form-group"><label>البريد</label><input type="email" name="email" required></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" required></div>
+        <button type="submit" class="btn btn-primary">دخول</button>
+      </form>
+    </div>
+    <div class="form-card hidden" id="adminPanel">
+      <div class="admin-head">
+        <h3>لوحة الإدارة</h3>
+        <button class="btn" id="logoutBtn" style="background:#f1f5f9;color:#0f172a">خروج</button>
       </div>
-
-      <div class="wiz-nav">
-        <button class="btn-soft" id="lwPrev" onclick="lwPrev()" style="display:none">السابق</button>
-        <button class="btn-primary" id="lwNext" onclick="lwNext()">التالي</button>
-        <button class="btn-primary" id="lwSubmit" onclick="submitLost(this)" style="display:none">إرسال البلاغ</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="pending">قيد المراجعة</button>
+        <button class="tab" data-tab="active">نشطة</button>
       </div>
+      <div id="adminContent"></div>
     </div>
+  </section>
 
-    <div id="lwSuccess" class="success" style="display:none">
-      <div class="big">✅</div>
-      <h2>تم استلام بلاغك</h2>
-      <p class="muted" id="lwSucId"></p>
-      <p><b>احتفظ بهذا الرمز</b> — تحتاجه لإغلاق البلاغ أو حذفه لاحقاً:</p>
-      <div class="code-box" id="lwCode"></div>
-      <button class="btn-soft" style="width:100%" onclick="copyLostCode()">📋 نسخ الرمز</button>
-      <ul class="next-steps" style="text-align:right">
-        <li><b class="n">1</b><span>أرسل طلب النشر إلى الإدارة عبر واتساب (الزر أدناه).</span></li>
-        <li><b class="n">2</b><span>تراجع الإدارة البلاغ ثم تعتمده فيظهر للجميع.</span></li>
-        <li><b class="n">3</b><span>عند العثور على المفقود، أغلق البلاغ بالرمز من زر «🔑 إدارة» على بطاقته.</span></li>
-      </ul>
-      <a id="lwWaBtn" class="btn-wa big" href="#" target="_blank" rel="noopener">💬 إرسال الطلب إلى الإدارة عبر واتساب</a>
-      <button class="btn-soft" style="width:100%;margin-top:10px" onclick="closeModal('lostModal')">إغلاق</button>
-    </div>
+</main>
+
+<div class="modal hidden" id="adModal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
   </div>
 </div>
 
-<!-- نافذة إدارة بلاغ بالرمز -->
-<div id="mgModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2>إدارة بلاغي</h2><button class="x" aria-label="إغلاق" onclick="closeModal('mgModal')">✕</button></div>
-    <input type="hidden" id="mgId">
-    <p class="muted" id="mgInfo"></p>
-    <div class="field"><label>رمز الإدارة (الذي حصلت عليه عند النشر)</label><input id="mgCode" autocomplete="off" style="direction:ltr;text-align:center;letter-spacing:3px" maxlength="12"></div>
-    <button class="btn-primary" style="width:100%;background:var(--ok)" onclick="mgAction('resolve')">✅ تم العثور عليه / تم الاستلام</button>
-    <button class="btn-danger" style="width:100%;margin-top:8px" onclick="mgAction('delete')">🗑️ حذف البلاغ نهائياً</button>
-  </div>
-</div>
-
-<!-- نافذة تعديل بلاغ (إدارة) -->
-<div id="lostEditModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><h2 id="lostEditHead">تعديل بلاغ</h2><button class="x" aria-label="إغلاق" onclick="closeModal('lostEditModal')">✕</button></div>
-    <input type="hidden" id="leId">
-    <div class="formgrid">
-      <div class="field"><label>الحالة</label><select id="leStatus"><option value="pending">قيد المراجعة</option><option value="active">نشط</option><option value="resolved">تم الحل</option></select></div>
-      <div class="field"><label>الرتبة</label><input id="lePriority" type="number" min="0" max="99" value="0"></div>
-    </div>
-    <div class="field"><label>مدة العرض المتبقية (أيام من الآن) — فارغ = بدون تغيير</label><input id="leDays" type="number" min="0" max="365"></div>
-    <div class="formgrid">
-      <div class="field"><label>النوع</label><select id="leKind"><option value="lost">مفقود</option><option value="found">موجود</option></select></div>
-      <div class="field"><label>الفئة</label><select id="leCategory"></select></div>
-    </div>
-    <div class="field"><label>العنوان</label><input id="leTitle" maxlength="120"></div>
-    <div class="field"><label>الوصف</label><textarea id="leDesc" rows="3" maxlength="1500"></textarea></div>
-    <div class="field"><label>علامات مميزة</label><textarea id="leFeatures" rows="2" maxlength="500"></textarea></div>
-    <div class="formgrid">
-      <div class="field"><label>المدينة</label><select id="leCity"></select></div>
-      <div class="field"><label>الحي</label><input id="leNeighborhood"></div>
-    </div>
-    <div class="formgrid">
-      <div class="field"><label>المكان</label><input id="lePlace"></div>
-      <div class="field"><label>التاريخ</label><input id="leDate" type="date"></div>
-    </div>
-    <div class="formgrid">
-      <div class="field"><label>المكافأة</label><input id="leReward"></div>
-      <div class="field"><label>واتساب</label><input id="leWhatsapp" type="tel"></div>
-    </div>
-    <div class="field"><label>الاسم</label><input id="leName"></div>
-    <button class="btn-primary" style="width:100%" id="leSave" onclick="saveLostEdit()">حفظ التعديلات</button>
-  </div>
-</div>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="toast hidden" id="toast"></div>
 
 <script>
-"use strict";
-const SUPABASE_URL = "https://ifxghdqjlmmmrhenfpag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_qohVihebEytUnBry-N0yow_DwaHZ8yT";
-const BUCKET = "product-images";
-const ADMIN_WA = "963949263270";
-const LISTING_TTL_DAYS = 7;
-function expiryOf(l) {
-  if (l.expires_at) return new Date(l.expires_at).getTime();
-  if (l.approved_at) return new Date(l.approved_at).getTime() + LISTING_TTL_DAYS * 86400000;
-  return null;
-}
-function daysLeft(l) {
-  if (l.status !== "active") return null;
-  const end = expiryOf(l);
-  return end === null ? null : Math.ceil((end - Date.now()) / 86400000);
-}
-const SITE_URL = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "";
+(function(){
+  'use strict';
 
-if (!window.supabase) {
-  document.addEventListener("DOMContentLoaded", () => {
-    const g = document.getElementById("listingsGrid");
-    if (g) g.innerHTML = '<div class="empty">تعذر الاتصال بالخدمة. تحقق من الإنترنت وأعد تحميل الصفحة.</div>';
-  });
-  throw new Error("Supabase library failed to load");
-}
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-let currentUser = null;
-let currentProfile = null;
-let listings = [];
-let categories = [];
-let neighborhoodsByCity = {};
-let activeCat = "الكل";
-
-// ===== Helpers =====
-function escapeHtml(str) {
-  return String(str || "").replace(/[&<>"']/g, (m) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[m]));
-}
-function safeImageUrl(url) {
-  if (!url || typeof url !== "string") return null;
-  return /^https?:\/\//i.test(url.trim()) ? url.trim() : null;
-}
-function notify(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(notify._t);
-  notify._t = setTimeout(() => el.classList.remove("show"), 3200);
-}
-function openModal(id) { document.getElementById(id).classList.add("open"); }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-function normalizeSyPhone(raw) {
-  const toLatin = (raw || "")
-    .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
-    .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0);
-  const clean = toLatin.replace(/\s+/g, "").replace(/[-()]/g, "");
-  if (/^09\d{8}$/.test(clean)) return "+963" + clean.slice(1);
-  if (/^\+9639\d{8}$/.test(clean)) return clean;
-  if (/^009639\d{8}$/.test(clean)) return "+963" + clean.slice(5);
-  if (/^9639\d{8}$/.test(clean)) return "+" + clean;
-  return null;
-}
-function formatPrice(n) {
-  if (!Number(n)) return "غير محدد";
-  return new Intl.NumberFormat("ar-SY", { maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0)) + " ل.س";
-}
-function waLink(phone) {
-  const p = normalizeSyPhone(phone);
-  if (!p) return null;
-  return "https://wa.me/" + p.replace("+", "");
-}
-function isAdmin() { return currentProfile?.role === "admin"; }
-
-// ===== Tabs =====
-async function switchTab(tab) {
-  if (tab === "admin" && !isAdmin()) return notify("هذا التبويب للأدمن فقط");
-  for (const t of ["market", "lost", "admin"]) {
-    const el = document.getElementById("tab-" + t);
-    if (el) el.style.display = t === tab ? "block" : "none";
-  }
-  document.querySelectorAll(".tabs .tab").forEach((b) => {
-    b.classList.toggle("active", b.dataset.tab === tab);
-  });
-  if (tab === "admin") await loadAdmin();
-}
-
-// ===== Admin Login =====
-function openAdminLogin() {
-  if (isAdmin()) { switchTab("admin"); return; }
-  document.getElementById("adminEmail").value = "";
-  document.getElementById("adminPass").value = "";
-  openModal("adminLoginModal");
-}
-async function adminLoginSubmit() {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPass").value;
-  if (!email || !password) return notify("أدخل البريد وكلمة المرور");
-  const btn = document.getElementById("adminLoginSubmit");
-  btn.disabled = true; btn.textContent = "جارٍ الدخول...";
-  try {
-    const { data, error } = await db.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-    const { data: profile, error: pErr } = await db.from("profiles")
-      .select("role").eq("id", data.user.id).maybeSingle();
-    if (pErr) throw pErr;
-    if (!profile || profile.role !== "admin") {
-      await db.auth.signOut();
-      throw new Error("هذا الحساب لا يملك صلاحية الإدارة");
-    }
-    closeModal("adminLoginModal");
-    await refreshSession();
-    await switchTab("admin");
-    notify("مرحباً بك في لوحة الإدارة");
-  } catch (err) {
-    console.error(err);
-    notify(err.message || "تعذر تسجيل الدخول");
-  } finally {
-    btn.disabled = false; btn.textContent = "دخول";
-  }
-}
-async function sendAdminRecovery() {
-  const email = document.getElementById("adminEmail").value.trim();
-  if (!email) return notify("أدخل بريدك الإلكتروني أولاً");
-  try {
-    const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo });
-    if (error) throw error;
-    notify("إذا كان البريد مسجلاً، ستصلك رسالة استعادة.");
-  } catch (err) {
-    console.error(err);
-    notify("تعذر إرسال رابط الاستعادة: " + (err.message || "خطأ"));
-  }
-}
-
-async function submitNewPassword() {
-  const password = document.getElementById("newPass").value;
-  if (password.length < 8) return notify("كلمة المرور يجب ألا تقل عن 8 أحرف");
-  const btn = document.getElementById("newPassSubmit");
-  btn.disabled = true;
-  try {
-    const { error } = await db.auth.updateUser({ password });
-    if (error) throw error;
-    document.getElementById("newPass").value = "";
-    closeModal("newPassModal");
-    notify("تم تغيير كلمة المرور");
-  } catch (err) {
-    console.error(err);
-    notify("تعذر تغيير كلمة المرور: " + (err.message || "خطأ"));
-  } finally { btn.disabled = false; }
-}
-
-// ===== Session =====
-async function signOut() {
-  await db.auth.signOut();
-  currentUser = null;
-  currentProfile = null;
-  updateAuthUI();
-  closeModal("adminLoginModal");
-  switchTab("market");
-  notify("تم تسجيل الخروج");
-}
-async function refreshSession() {
-  const { data } = await db.auth.getSession();
-  currentUser = data?.session?.user || null;
-  if (currentUser) {
-    const { data: prof } = await db.from("profiles")
-      .select("id, full_name, phone, role")
-      .eq("id", currentUser.id).maybeSingle();
-    currentProfile = prof || null;
-  } else {
-    currentProfile = null;
-  }
-  updateAuthUI();
-}
-function updateAuthUI() {
-  const logoutBtn = document.getElementById("logoutBtn");
-  const adminTab = document.getElementById("adminTab");
-  const bar = document.getElementById("userStatusBar");
-  if (!currentUser || !isAdmin()) {
-    logoutBtn.style.display = "none";
-    adminTab.style.display = "none";
-    bar.textContent = "زائر — تصفّح الإعلانات بحرية، أو انشر إعلانك مجاناً.";
-    return;
-  }
-  logoutBtn.style.display = "inline-block";
-  adminTab.style.display = "inline-block";
-  bar.textContent = `أدمن: ${currentUser.email || currentUser.id} — يمكنك إدارة الإعلانات والبلاغات.`;
-}
-
-// ===== Categories =====
-async function loadCategories() {
-  const { data, error } = await db.from("categories").select("id,name,active").order("name");
-  if (error) { console.error(error); categories = []; return; }
-  categories = (data || []).filter((c) => c.active !== false);
-}
-
-// ===== Neighborhoods =====
-async function loadNeighborhoods() {
-  const { data, error } = await db.from("neighborhoods").select("city,name").order("name");
-  if (error) { console.error(error); return; }
-  neighborhoodsByCity = {};
-  (data || []).forEach((n) => {
-    if (!neighborhoodsByCity[n.city]) neighborhoodsByCity[n.city] = [];
-    neighborhoodsByCity[n.city].push(n.name);
-  });
-}
-function onCityChange() {
-  const city = document.getElementById("lCity").value;
-  const sel = document.getElementById("lNeighborhood");
-  const otherWrap = document.getElementById("lNeighborhoodOtherWrap");
-  const otherInput = document.getElementById("lNeighborhoodOther");
-  sel.innerHTML = '<option value="">اختر الحي</option>';
-  otherWrap.style.display = "none";
-  otherInput.value = "";
-  if (!city) { sel.innerHTML = '<option value="">اختر المدينة أولاً</option>'; return; }
-  const list = neighborhoodsByCity[city] || [];
-  list.forEach((name) => {
-    const opt = document.createElement("option");
-    opt.value = name; opt.textContent = name;
-    sel.appendChild(opt);
-  });
-  const otherOpt = document.createElement("option");
-  otherOpt.value = "__other__";
-  otherOpt.textContent = "أخرى (اكتب اسم الحي)";
-  sel.appendChild(otherOpt);
-}
-function onNeighborhoodChange() {
-  const val = document.getElementById("lNeighborhood").value;
-  const otherWrap = document.getElementById("lNeighborhoodOtherWrap");
-  otherWrap.style.display = val === "__other__" ? "grid" : "none";
-  if (val !== "__other__") document.getElementById("lNeighborhoodOther").value = "";
-}
-function onTypeChange() {
-  const type = document.getElementById("lType").value;
-  const condWrap = document.getElementById("lConditionWrap");
-  const priceLabel = document.getElementById("lPriceLabel");
-  const priceInput = document.getElementById("lPrice");
-  if (type === "طلب موظفين" || type === "طلب وظيفة") {
-    condWrap.style.display = "none";
-    priceLabel.textContent = "الراتب الشهري (ل.س) — اختياري";
-    priceInput.placeholder = "مثال: 1500000";
-  } else {
-    condWrap.style.display = "grid";
-    priceLabel.textContent = "السعر (ل.س)";
-    priceInput.placeholder = "0";
-  }
-}
-
-// ===== Listings =====
-async function loadListings() {
-  const grid = document.getElementById("listingsGrid");
-  if (grid) grid.innerHTML = `<div class="empty">جارٍ التحميل...</div>`;
-  const { data, error } = await db.from("listings").select("*").order("created_at", { ascending: false });
-  if (error) {
-    if (grid) grid.innerHTML = `<div class="empty">تعذر تحميل الإعلانات.</div>`;
-    notify("تعذر تحميل الإعلانات: " + error.message);
-    return;
-  }
-  listings = data || [];
-  renderCats();
-  renderMarket();
-}
-function renderCats() {
-  const cats = ["الكل", ...new Set(listings.filter(l => l.status === "active" && !(daysLeft(l) !== null && daysLeft(l) <= 0 && !isAdmin())).map((l) => l.listing_type).filter(Boolean))];
-  if (!cats.includes(activeCat) && !document.getElementById("typeFilter").value) activeCat = "الكل";
-  if (!cats.includes(activeCat)) cats.push(activeCat);
-  document.getElementById("categories").innerHTML = cats.map((c) =>
-    `<button class="cat ${activeCat === c ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
-  ).join("");
-}
-function renderMarket() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
-  const city = document.getElementById("cityFilter").value;
-  const typeFilter = document.getElementById("typeFilter").value;
-  const conditionFilter = document.getElementById("conditionFilter").value;
-  const sort = document.getElementById("sort").value;
-
-  let filtered = listings.filter((l) => {
-    if (!isAdmin() && l.status !== "active") return false;
-    if (!isAdmin() && daysLeft(l) !== null && daysLeft(l) <= 0) return false;
-    if (activeCat !== "الكل" && l.listing_type !== activeCat) return false;
-    if (city && l.city !== city) return false;
-    if (typeFilter && l.listing_type !== typeFilter) return false;
-    if (conditionFilter && l.condition !== conditionFilter) return false;
-    if (q && !`${l.title || ""} ${l.description || ""}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  if (sort === "default") filtered.sort((a, b) => (Number(b.priority) || 0) - (Number(a.priority) || 0));
-  if (sort === "low") filtered.sort((a, b) => Number(a.price) - Number(b.price));
-  else if (sort === "high") filtered.sort((a, b) => Number(b.price) - Number(a.price));
-
-  document.getElementById("resultCount").textContent = filtered.length + " إعلان";
-  const box = document.getElementById("listingsGrid");
-  if (!filtered.length) {
-    box.innerHTML = `<div class="empty">لا توجد إعلانات مطابقة حالياً.</div>`;
-    return;
-  }
-  box.innerHTML = filtered.map((l) => {
-    const img = safeImageUrl(l.image_url);
-    const wa = waLink(l.whatsapp || l.seller_phone);
-    const statusBadge = l.status === "active" ? "نشط" : l.status === "pending" ? "قيد المراجعة" : l.status === "sold" ? "مباع" : l.status;
-    const condLabel = l.condition === "new" ? "جديد" : l.condition === "used" ? "مستعمل" : "";
-    const badgeText = [l.city, l.neighborhood, l.listing_type, condLabel, statusBadge].filter(Boolean).join(" • ");
-    const isJob = l.listing_type === "طلب موظفين" || l.listing_type === "طلب وظيفة";
-    const priceLabel = isJob ? "الراتب" : "";
-    const dl = daysLeft(l);
-    const expiryLine = dl === null ? "" : `<div class="muted">⏳ ${dl <= 0 ? "انتهت مدة العرض" : dl === 1 ? "ينتهي غداً" : "ينتهي بعد " + dl + " أيام"}</div>`;
-    return `
-      <article class="card">
-        <div class="thumb">
-          ${img ? `<img src="${img}" alt="${escapeHtml(l.title)}" loading="lazy">` : `<span>📣</span>`}
-          <span class="badge">${escapeHtml(badgeText)}</span>
-        </div>
-        <div class="card-body">
-          <div class="row" style="justify-content:space-between;">
-            <h3>${escapeHtml(l.title)}</h3>
-            ${Number(l.priority) > 0 ? `<span class="star">⭐ مميز</span>` : l.is_verified ? `<span class="verified">✓ موثّق</span>` : ``}
-          </div>
-          <div class="price">${priceLabel ? priceLabel + ": " : ""}${formatPrice(l.price)}</div>
-          <div class="muted">${escapeHtml(l.description || "")}</div>
-          ${expiryLine}
-          <div class="row" style="margin-top:auto;">
-            ${wa ? `<a class="btn-wa" href="${wa}" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>` : ``}
-            <button class="btn-soft" onclick="openReportModal(${l.id})">إبلاغ</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-let wizStep = 1;
-let wizOpenedAt = 0;
-function friendlyDbError(err) {
-  const m = String((err && err.message) || "");
-  if (/LOST_DAILY/.test(m)) return "وصلت للحد المسموح: 3 بلاغات كل 24 ساعة لنفس الرقم.";
-  if (/LOST_PENDING/.test(m)) return "لديك 3 بلاغات قيد المراجعة بالفعل. انتظر اعتمادها أولاً.";
-  if (/LOST_DUP/.test(m)) return "هذا البلاغ منشور مسبقاً من رقمك خلال آخر 24 ساعة.";
-  if (/LOST_BAD_PHONE/.test(m)) return "رقم واتساب غير صحيح.";
-  if (/LOST_BAD_CODE/.test(m)) return "رمز الإدارة غير صحيح.";
-  if (/LOST_BAD/.test(m)) return "بيانات البلاغ غير صالحة. راجع الحقول.";
-  if (/LIMIT_DAILY/.test(m)) return "وصلت للحد المسموح: 5 إعلانات كل 24 ساعة لنفس الرقم.";
-  if (/LIMIT_PENDING/.test(m)) return "لديك 3 إعلانات قيد المراجعة بالفعل. انتظر اعتمادها قبل نشر المزيد.";
-  if (/LIMIT_DUP/.test(m)) return "هذا الإعلان منشور مسبقاً من رقمك خلال آخر 24 ساعة.";
-  if (/BAD_PRICE/.test(m)) return "السعر المدخل غير منطقي. تحقق من الرقم.";
-  if (/BAD_LENGTH/.test(m)) return "العنوان أو الوصف أطول من المسموح.";
-  if (/LIMIT_REPORTS/.test(m)) return "وصلت للحد المسموح من البلاغات اليوم.";
-  if (/LIMIT_REPORT_DUP/.test(m)) return "سبق أن أبلغت عن هذا الإعلان.";
-  return null;
-}
-function cooldownLeft(key, seconds) {
-  try {
-    const last = Number(localStorage.getItem(key) || 0);
-    return Math.max(0, Math.ceil((last + seconds * 1000 - Date.now()) / 1000));
-  } catch (e) { return 0; }
-}
-function markCooldown(key) { try { localStorage.setItem(key, String(Date.now())); } catch (e) {} }
-function updCount(inputId, counterId, max) {
-  document.getElementById(counterId).textContent = document.getElementById(inputId).value.length + " / " + max;
-}
-function setStep(n) {
-  wizStep = n;
-  document.querySelectorAll(".wiz-step").forEach((el) => { el.style.display = Number(el.dataset.s) === n ? "block" : "none"; });
-  document.querySelectorAll("#stepper .st").forEach((el) => {
-    const i = Number(el.dataset.s);
-    el.classList.toggle("cur", i === n);
-    el.classList.toggle("done", i < n);
-    el.querySelector("i").textContent = i < n ? "✓" : i;
-  });
-  document.getElementById("wizPrev").style.display = n > 1 ? "block" : "none";
-  document.getElementById("wizNext").style.display = n < 3 ? "block" : "none";
-  document.getElementById("wizSubmit").style.display = n === 3 ? "block" : "none";
-  document.querySelector("#listingModal .modal").scrollTop = 0;
-}
-function validateStep(n) {
-  if (n === 1) {
-    if (!document.getElementById("lType").value) return "اختر نوع الإعلان";
-    if (document.getElementById("lTitle").value.trim().length < 5) return "اكتب عنواناً واضحاً (5 أحرف على الأقل)";
-  }
-  if (n === 2) {
-    if (!document.getElementById("lCity").value) return "اختر المدينة";
-    const sel = document.getElementById("lNeighborhood").value;
-    if (!sel) return "اختر الحي أو اكتبه";
-    if (sel === "__other__" && !document.getElementById("lNeighborhoodOther").value.trim()) return "اكتب اسم الحي";
-    if (!normalizeSyPhone(document.getElementById("lWhatsapp").value.trim())) return "أدخل رقم واتساب سوري صحيحاً (09xxxxxxxx)";
-  }
-  return null;
-}
-function nextStep() {
-  const err = validateStep(wizStep);
-  if (err) return notify(err);
-  setStep(wizStep + 1);
-  if (wizStep === 3) renderReview();
-}
-function prevStep() { if (wizStep > 1) setStep(wizStep - 1); }
-function getFormData() {
-  const type = document.getElementById("lType").value;
-  const isJob = type === "طلب موظفين" || type === "طلب وظيفة";
-  const sel = document.getElementById("lNeighborhood").value;
-  return {
-    type, isJob,
-    title: document.getElementById("lTitle").value.trim(),
-    price: Math.max(0, Math.round(Number(document.getElementById("lPrice").value) || 0)),
-    condition: isJob ? "na" : document.getElementById("lCondition").value,
-    description: document.getElementById("lDesc").value.trim(),
-    city: document.getElementById("lCity").value,
-    neighborhood: sel === "__other__" ? document.getElementById("lNeighborhoodOther").value.trim() : sel,
-    sellerName: document.getElementById("lSellerName").value.trim() || null,
-    whatsapp: normalizeSyPhone(document.getElementById("lWhatsapp").value.trim()),
-    file: document.getElementById("lImageFile").files?.[0] || null
-  };
-}
-function renderReview() {
-  const d = getFormData();
-  const rows = [
-    ["النوع", d.type],
-    ["العنوان", d.title],
-    [d.isJob ? "الراتب" : "السعر", formatPrice(d.price)],
-    d.isJob ? null : ["الحالة", d.condition === "new" ? "جديد" : "مستعمل"],
-    ["الموقع", d.city + " - " + d.neighborhood],
-    ["واتساب", d.whatsapp],
-    d.sellerName ? ["المعلن", d.sellerName] : null,
-    d.description ? ["الوصف", d.description.length > 90 ? d.description.slice(0, 90) + "…" : d.description] : null,
-    ["الصورة", d.file ? "مرفقة" : "بدون صورة"]
-  ].filter(Boolean);
-  document.getElementById("reviewBox").innerHTML = rows.map(([k, v]) =>
-    `<div class="rv"><span>${escapeHtml(k)}</span><span dir="auto">${escapeHtml(v)}</span></div>`).join("");
-}
-function previewImage(input) {
-  const box = document.getElementById("imgPrev");
-  const f = input.files?.[0];
-  if (!f) { box.style.display = "none"; return; }
-  if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) { input.value = ""; box.style.display = "none"; return notify("اختر صورة JPG أو PNG أو WebP فقط"); }
-  if (f.size > 5 * 1024 * 1024) { input.value = ""; box.style.display = "none"; return notify("حجم الصورة يجب أن يكون أقل من 5 ميغابايت"); }
-  document.getElementById("imgPrevEl").src = URL.createObjectURL(f);
-  box.style.display = "block";
-}
-function resetWizard() {
-  ["lTitle","lPrice","lDesc","lSellerName","lWhatsapp","lNeighborhoodOther","lWebsite"].forEach((id) => { document.getElementById(id).value = ""; });
-  document.getElementById("lType").value = "";
-  document.getElementById("lCity").value = "";
-  document.getElementById("lImageFile").value = "";
-  document.getElementById("imgPrev").style.display = "none";
-  onCityChange(); onTypeChange();
-  updCount("lTitle", "cTitle", 120); updCount("lDesc", "cDesc", 1000);
-  document.getElementById("wizBody").style.display = "block";
-  document.getElementById("wizSuccess").style.display = "none";
-  setStep(1);
-}
-function openListingModal() { resetWizard(); wizOpenedAt = Date.now(); openModal("listingModal"); }
-async function uploadSingleListingImage(file, folder = "listings") {
-  const MAX_SIZE = 5 * 1024 * 1024;
-  const allowed = ["image/jpeg", "image/png", "image/webp"];
-  if (!allowed.includes(file.type)) throw new Error("اختر صورة JPG أو PNG أو WebP فقط");
-  if (file.size > MAX_SIZE) throw new Error("حجم الصورة يجب أن يكون أقل من 5 ميغابايت");
-  const ext = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" })[file.type] || "jpg";
-  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const { error } = await db.storage.from(BUCKET).upload(path, file, { upsert: false, contentType: file.type });
-  if (error) throw error;
-  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-}
-async function submitListing(btn) {
-  if (btn.disabled) return;
-  const e1 = validateStep(1) || validateStep(2);
-  if (e1) { setStep(validateStep(1) ? 1 : 2); return notify(e1); }
-  const d = getFormData();
-  // حماية: حقل الفخ أو إرسال أسرع من قدرة الإنسان -> نتظاهر بالنجاح دون حفظ
-  if (document.getElementById("lWebsite").value || Date.now() - wizOpenedAt < 5000) {
-    document.getElementById("wizBody").style.display = "none";
-    document.getElementById("wizSuccess").style.display = "block";
-    document.getElementById("wizWaBtn").style.display = "none";
-    return;
-  }
-  const wait = cooldownLeft("lastListingAt", 60);
-  if (wait > 0) return notify("انتظر " + wait + " ثانية قبل نشر إعلان آخر");
-  document.getElementById("wizWaBtn").style.display = "block";
-  btn.disabled = true; btn.textContent = "جارٍ الحفظ...";
-  try {
-    let image_url = null;
-    if (d.file) {
-      try { notify("جارٍ رفع الصورة..."); image_url = await uploadSingleListingImage(d.file); }
-      catch (err) { notify("تعذر رفع الصورة (" + (err.message || "خطأ") + ")، سيتم المتابعة بدون صورة"); }
-    }
-    const payload = {
-      title: d.title, price: d.price, city: d.city, category: d.type, description: d.description, image_url,
-      listing_type: d.type, condition: d.condition, neighborhood: d.neighborhood,
-      seller_name: d.sellerName, seller_phone: d.whatsapp, whatsapp: d.whatsapp,
-      is_verified: false, status: "pending"
-    };
-    let { data, error } = await db.from("listings").insert(payload).select("id").single();
-    if (error && /row-level security|permission|42501/i.test(error.message + (error.code || ""))) {
-      ({ error } = await db.from("listings").insert(payload)); data = null;
-    }
-    if (error && /condition|check constraint|23514/i.test(error.message + (error.code || "")) && d.condition === "na") {
-      payload.condition = "new";
-      ({ error } = await db.from("listings").insert(payload)); data = null;
-    }
-    if (error) {
-      console.error("insert listing error:", error);
-      alert(friendlyDbError(error) || ("تعذر حفظ الإعلان:\n" + (error.message || "") + (error.code ? "\nالرمز: " + error.code : "")));
-      return;
-    }
-    markCooldown("lastListingAt");
-    const orderId = data?.id ?? "—";
-    const condLabel = d.condition === "new" ? "جديد" : d.condition === "used" ? "مستعمل" : "";
-    const msg = [
-      "📢 طلب نشر إعلان جديد",
-      `رقم الطلب: #${orderId}`,
-      `النوع: ${d.type}`,
-      `العنوان: ${d.title}`,
-      `${d.isJob ? "الراتب" : "السعر"}: ${formatPrice(d.price)}`,
-      d.isJob ? null : `الحالة: ${condLabel}`,
-      `المدينة: ${d.city}`,
-      `الحي: ${d.neighborhood}`,
-      d.sellerName ? `اسم المعلن: ${d.sellerName}` : null,
-      d.description ? `الوصف: ${d.description}` : null,
-      `رقم واتساب المعلن: ${d.whatsapp}`,
-      "",
-      "يرجى مراجعة الإعلان واعتماده من لوحة الإدارة."
-    ].filter((x) => x !== null).join("\n");
-    document.getElementById("wizWaBtn").href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
-    document.getElementById("sucId").textContent = orderId === "—" ? "" : "رقم طلبك: #" + orderId;
-    document.getElementById("wizBody").style.display = "none";
-    document.getElementById("wizSuccess").style.display = "block";
-    document.querySelector("#listingModal .modal").scrollTop = 0;
-    loadListings();
-  } catch (err) {
-    console.error(err);
-    notify("حدث خطأ غير متوقع: " + (err.message || "تحقق من الاتصال"));
-  } finally {
-    btn.disabled = false; btn.textContent = "نشر الإعلان";
-  }
-}
-
-// ===== Images cleanup =====
-function imagePathFromUrl(url) {
-  if (!url) return null;
-  const m = String(url).match(/\/product-images\/(.+?)(?:\?.*)?$/);
-  return m ? decodeURIComponent(m[1]) : null;
-}
-async function cleanupOrphanImages(manual) {
-  if (!isAdmin()) return;
-  const btn = document.getElementById("cleanBtn");
-  if (manual && btn) { btn.disabled = true; btn.textContent = "جارٍ التنظيف..."; }
-  try {
-    const used = new Set();
-    for (const t of ["listings", "lost_items"]) {
-      const { data: rows, error: e1 } = await db.from(t).select("image_url");
-      if (e1) { if (t === "lost_items") continue; throw e1; }
-      (rows || []).forEach((r) => { const pth = imagePathFromUrl(r.image_url); if (pth) used.add(pth); });
-    }
-    const cutoff = Date.now() - 3600000;
-    const orphans = [];
-    for (const folder of ["listings", "lost"]) {
-      let offset = 0;
-      while (true) {
-        const { data, error } = await db.storage.from(BUCKET).list(folder, { limit: 100, offset, sortBy: { column: "name", order: "asc" } });
-        if (error) throw error;
-        if (!data || !data.length) break;
-        data.forEach((f) => {
-          const full = folder + "/" + f.name;
-          if (f.id && !used.has(full) && new Date(f.created_at || 0).getTime() < cutoff) orphans.push(full);
-        });
-        offset += data.length;
-        if (data.length < 100) break;
+  // ============ التخزين ============
+  var Store = {
+    KEYS: { ADS:'bbsata_ads', LOST:'bbsata_lost', ADMIN:'bbsata_admin' },
+    get: function(k){ try{ return JSON.parse(localStorage.getItem(k)) || []; }catch(e){ return []; } },
+    set: function(k,v){ localStorage.setItem(k, JSON.stringify(v)); },
+    getAds: function(){ return this.get(this.KEYS.ADS); },
+    addAd: function(ad){
+      var ads = this.getAds();
+      ad.id = Date.now();
+      ad.status = 'pending';
+      ad.expiresAt = new Date(Date.now() + 7*24*60*60*1000).toISOString();
+      ads.unshift(ad);
+      this.set(this.KEYS.ADS, ads);
+    },
+    updateAd: function(id, patch){
+      var ads = this.getAds();
+      for(var i=0;i<ads.length;i++){
+        if(ads[i].id === id){ ads[i] = Object.assign({}, ads[i], patch); }
       }
-    }
-    let removed = 0;
-    for (let i = 0; i < orphans.length; i += 50) {
-      const { data, error } = await db.storage.from(BUCKET).remove(orphans.slice(i, i + 50));
-      if (error) throw error;
-      removed += (data || []).length;
-    }
-    if (orphans.length && !removed) throw new Error("لا تملك صلاحية حذف الملفات (راجع سياسات Storage)");
-    if (manual || removed) notify(removed ? "تم حذف " + removed + " صورة غير مستخدمة" : "لا توجد صور غير مستخدمة");
-  } catch (err) {
-    console.error(err);
-    if (manual) notify("تعذر التنظيف: " + (err.message || "خطأ"));
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = "🧹 تنظيف الصور غير المستخدمة"; }
-  }
-}
-
-// ===== Reports =====
-let reportKind = "listing";
-function openLostReport(id) { reportKind = "lost"; document.getElementById("repListingId").value = id; openModal("reportModal"); }
-function openReportModal(listingId) {
-  reportKind = "listing";
-  document.getElementById("repListingId").value = listingId;
-  openModal("reportModal");
-}
-async function submitReport() {
-  const listing_id = Number(document.getElementById("repListingId").value);
-  const reporter_name = document.getElementById("repName").value.trim();
-  const reporter_phone = document.getElementById("repPhone").value.trim();
-  const reporter_email = document.getElementById("repEmail").value.trim();
-  const reason = document.getElementById("repReason").value.trim();
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reporter_email);
-  if (reporter_name.length < 2) return notify("أدخل الاسم الكامل");
-  if (!normalizeSyPhone(reporter_phone)) return notify("أدخل رقم هاتف سوري صحيح (09...)");
-  if (!emailOk) return notify("أدخل بريداً إلكترونياً صحيحاً");
-  if (reason.length < 3) return notify("اكتب سبب البلاغ");
-  const wait = cooldownLeft("lastReportAt", 30);
-  if (wait > 0) return notify("انتظر " + wait + " ثانية قبل إرسال بلاغ آخر");
-  const rpt = { reporter_name, reporter_phone: normalizeSyPhone(reporter_phone), reporter_email, reason };
-  const { error } = reportKind === "lost"
-    ? await db.from("lost_reports").insert({ item_id: listing_id, ...rpt })
-    : await db.from("listing_reports").insert({ listing_id, ...rpt });
-  if (error) return notify(friendlyDbError(error) || ("تعذر إرسال البلاغ: " + error.message));
-  markCooldown("lastReportAt");
-  closeModal("reportModal");
-  document.getElementById("repName").value = "";
-  document.getElementById("repPhone").value = "";
-  document.getElementById("repEmail").value = "";
-  document.getElementById("repReason").value = "";
-  notify("تم إرسال البلاغ بنجاح");
-}
-
-// ===== Admin =====
-const TYPES_JOB = ["طلب موظفين", "طلب وظيفة"];
-const STATUS_AR = { active: "نشط", pending: "قيد المراجعة", sold: "مباع" };
-async function loadAdmin() {
-  if (!isAdmin()) return;
-  await loadListings();
-  renderAdminListings();
-  await loadLost();
-  renderAdminLost();
-  if (!window._imgCleaned) { window._imgCleaned = true; cleanupOrphanImages(false); }
-  const { data: reports } = await db.from("listing_reports").select("*").order("created_at", { ascending: false }).limit(50);
-  document.getElementById("adminReportsBox").innerHTML = (reports && reports.length)
-    ? reports.map((r) => `
-        <div class="list-item">
-          <div>
-            <strong>إعلان #${r.listing_id}</strong> — ${escapeHtml(r.reason)}
-            <div class="muted">${escapeHtml(r.reporter_name || "")} | ${escapeHtml(r.reporter_phone || "")} | ${escapeHtml(r.reporter_email || "")}</div>
-          </div>
-        </div>`).join("")
-    : `<div class="empty">لا توجد بلاغات.</div>`;
-  const { data: lreps } = await db.from("lost_reports").select("*").order("created_at", { ascending: false }).limit(50);
-  document.getElementById("adminLostReportsBox").innerHTML = (lreps && lreps.length)
-    ? lreps.map((r) => `
-        <div class="list-item"><div>
-          <strong>بلاغ مفقودات #${r.item_id}</strong> — ${escapeHtml(r.reason)}
-          <div class="muted">${escapeHtml(r.reporter_name || "")} | ${escapeHtml(r.reporter_phone || "")} | ${escapeHtml(r.reporter_email || "")}</div>
-        </div></div>`).join("")
-    : `<div class="empty">لا توجد بلاغات على المفقودات.</div>`;
-}
-function renderAdminListings() {
-  const box = document.getElementById("adminListingsBox");
-  if (!box) return;
-  const st = document.getElementById("admStatus").value;
-  const q = document.getElementById("admSearch").value.trim().toLowerCase();
-  const list = listings.filter((l) => {
-    if (st && l.status !== st) return false;
-    if (q && !`#${l.id} ${l.title || ""} ${l.whatsapp || ""} ${l.seller_phone || ""}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  list.sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1));
-  if (!list.length) { box.innerHTML = `<div class="empty">لا توجد إعلانات مطابقة.</div>`; return; }
-  box.innerHTML = list.map((l) => {
-    const wa = waLink(l.whatsapp || l.seller_phone);
-    const dl = daysLeft(l);
-    const condLabel = l.condition === "new" ? "جديد" : l.condition === "used" ? "مستعمل" : "";
-    const isActive = l.status === "active";
-    return `
-      <div class="list-item">
-        <div style="min-width:0;flex:1">
-          <strong>#${l.id} — ${escapeHtml(l.title)}</strong>
-          <span class="st-badge ${escapeHtml(l.status)}">${escapeHtml(STATUS_AR[l.status] || l.status)}</span>
-          ${Number(l.priority) > 0 ? `<span class="star">⭐ رتبة ${Number(l.priority)}</span>` : ""}
-          <div class="muted">${escapeHtml(l.listing_type || "")} • ${escapeHtml(l.city || "")} • ${escapeHtml(l.neighborhood || "")} ${condLabel ? "• " + condLabel : ""} • ${formatPrice(l.price)}</div>
-          <div class="muted">واتساب المعلن: ${escapeHtml(l.whatsapp || l.seller_phone || "—")}${dl !== null ? " • ⏳ " + (dl <= 0 ? "منتهي" : dl + " يوم") : ""}</div>
-        </div>
-        <div class="row">
-          ${isActive ? "" : `<button class="btn-primary" onclick="approveListing(${l.id})">✅ اعتماد</button>`}
-          <button class="btn-soft" onclick="openEditModal(${l.id})">✏️ تعديل</button>
-          ${isActive ? `<button class="btn-soft" onclick="extendListing(${l.id})">⏳ +7 أيام</button>` : ""}
-          <button class="btn-soft" onclick="bumpPriority(${l.id}, 1)">⬆️</button>
-          <button class="btn-soft" onclick="bumpPriority(${l.id}, -1)">⬇️</button>
-          ${isActive ? `<button class="btn-soft" onclick="openNotifyModal(${l.id})">📩 إشعار</button>` : ""}
-          ${wa ? `<a class="btn-wa" href="${wa}" target="_blank" rel="noopener">💬</a>` : ``}
-          <button class="btn-danger" onclick="deleteListing(${l.id})">🗑️ حذف</button>
-        </div>
-      </div>`;
-  }).join("");
-}
-async function adminUpdate(id, patch, okMsg) {
-  let { error } = await db.from("listings").update(patch).eq("id", id);
-  if (error && patch.condition === "na" && /condition|check constraint|23514/i.test(error.message + (error.code || ""))) {
-    ({ error } = await db.from("listings").update({ ...patch, condition: "new" }).eq("id", id));
-  }
-  if (error) { notify("تعذر الحفظ: " + error.message); return false; }
-  await loadListings();
-  renderAdminListings();
-  if (okMsg) notify(okMsg);
-  return true;
-}
-async function approveListing(id) {
-  const ok = await adminUpdate(id, { status: "active", is_verified: true }, "تم اعتماد الإعلان");
-  if (ok) openNotifyModal(id);
-}
-async function extendListing(id) {
-  const l = listings.find((x) => x.id === id);
-  if (!l) return;
-  const base = Math.max(Date.now(), expiryOf(l) || 0);
-  await adminUpdate(id, { expires_at: new Date(base + 7 * 86400000).toISOString() }, "تم تمديد الإعلان 7 أيام");
-}
-async function bumpPriority(id, delta) {
-  const l = listings.find((x) => x.id === id);
-  if (!l) return;
-  const next = Math.min(99, Math.max(0, (Number(l.priority) || 0) + delta));
-  await adminUpdate(id, { priority: next }, next > 0 ? "الرتبة الآن: " + next : "أُلغي التمييز");
-}
-async function deleteListing(id) {
-  if (!confirm("هل أنت متأكد من حذف الإعلان؟")) return;
-  const imgPath = imagePathFromUrl(listings.find((x) => x.id === id)?.image_url);
-  const { error } = await db.from("listings").delete().eq("id", id);
-  if (error) return notify(error.message);
-  if (imgPath) { try { await db.storage.from(BUCKET).remove([imgPath]); } catch (e) { console.error(e); } }
-  await loadListings();
-  renderAdminListings();
-  notify("تم حذف الإعلان");
-}
-function openEditModal(id) {
-  const l = listings.find((x) => x.id === id);
-  if (!l) return;
-  const set = (k, v) => { document.getElementById(k).value = v ?? ""; };
-  set("eId", l.id); set("eStatus", l.status); set("ePriority", Number(l.priority) || 0); set("eDays", "");
-  set("eType", l.listing_type); set("eTitle", l.title); set("ePrice", l.price);
-  set("eCondition", l.condition === "used" ? "used" : "new");
-  set("eCity", l.city); set("eNeighborhood", l.neighborhood);
-  set("eWhatsapp", l.whatsapp || l.seller_phone); set("eSeller", l.seller_name); set("eDesc", l.description);
-  document.getElementById("editTitleHead").textContent = "تعديل إعلان #" + l.id;
-  openModal("editModal");
-}
-async function saveEdit() {
-  const id = Number(document.getElementById("eId").value);
-  const l = listings.find((x) => x.id === id);
-  if (!l) return;
-  const v = (k) => document.getElementById(k).value.trim();
-  const whatsapp = normalizeSyPhone(v("eWhatsapp"));
-  if (v("eTitle").length < 3) return notify("العنوان قصير جداً");
-  if (!whatsapp) return notify("رقم واتساب غير صحيح");
-  const type = v("eType");
-  const status = v("eStatus");
-  const patch = {
-    status, title: v("eTitle"), listing_type: type, category: type,
-    price: Math.max(0, Math.round(Number(v("ePrice")) || 0)),
-    condition: TYPES_JOB.includes(type) ? "na" : v("eCondition"),
-    description: v("eDesc"), city: v("eCity"), neighborhood: v("eNeighborhood"),
-    whatsapp, seller_phone: whatsapp, seller_name: v("eSeller") || null,
-    priority: Math.min(99, Math.max(0, Math.round(Number(v("ePriority")) || 0)))
+      this.set(this.KEYS.ADS, ads);
+    },
+    deleteAd: function(id){
+      this.set(this.KEYS.ADS, this.getAds().filter(function(a){ return a.id !== id; }));
+    },
+    getLost: function(){ return this.get(this.KEYS.LOST); },
+    addLost: function(it){
+      var l = this.getLost();
+      it.id = Date.now(); it.status = 'pending';
+      l.unshift(it); this.set(this.KEYS.LOST, l);
+    },
+    deleteLost: function(id){
+      this.set(this.KEYS.LOST, this.getLost().filter(function(a){ return a.id !== id; }));
+    },
+    isAdmin: function(){ return localStorage.getItem(this.KEYS.ADMIN) === 'true'; },
+    loginAdmin: function(e,p){
+      if(e === 'admin@example.com' && p === 'admin123'){
+        localStorage.setItem(this.KEYS.ADMIN, 'true'); return true;
+      }
+      return false;
+    },
+    logoutAdmin: function(){ localStorage.removeItem(this.KEYS.ADMIN); }
   };
-  if (status === "active") patch.is_verified = true;
-  if (v("eDays") !== "") patch.expires_at = new Date(Date.now() + Math.max(0, Number(v("eDays"))) * 86400000).toISOString();
-  const btn = document.getElementById("eSave");
-  btn.disabled = true;
-  const becameActive = status === "active" && l.status !== "active";
-  const ok = await adminUpdate(id, patch, "تم حفظ التعديلات");
-  btn.disabled = false;
-  if (ok) { closeModal("editModal"); if (becameActive) openNotifyModal(id); }
-}
-function openNotifyModal(id) {
-  const l = listings.find((x) => x.id === id);
-  if (!l) return;
-  const dl = daysLeft(l);
-  const end = expiryOf(l);
-  const endTxt = end ? new Date(end).toLocaleDateString("ar-SY", { day: "numeric", month: "long", year: "numeric" }) : "";
-  const msg = [
-    `مرحباً${l.seller_name ? " " + l.seller_name : ""} 👋`,
-    `✅ تم اعتماد إعلانك «${l.title}» (#${l.id}) ونشره على منصة «إعلانك ببساطة».`,
-    end ? `⏳ سيبقى معروضاً حتى ${endTxt}${dl > 0 ? " (" + dl + " أيام)" : ""}.` : null,
-    SITE_URL ? `🔗 رابط المنصة: ${SITE_URL}` : null,
-    "شكراً لاستخدامك منصتنا."
-  ].filter(Boolean).join("\n");
-  const wa = waLink(l.whatsapp || l.seller_phone);
-  document.getElementById("notifyInfo").textContent = "#" + l.id + " — " + l.title;
-  const a = document.getElementById("notifyWa");
-  if (wa) { a.href = wa + "?text=" + encodeURIComponent(msg); a.style.display = "block"; }
-  else a.style.display = "none";
-  openModal("notifyModal");
-}
 
-// ===== المفقودات =====
-const LOST_TTL_DAYS = 30;
-const LOST_COLS = "id,created_at,kind,category,title,description,features,event_date,city,neighborhood,place,whatsapp,contact_name,reward,image_url,status,priority,approved_at,expires_at,resolved_at";
-const LOST_CATS = [
-  { name: "أشخاص", emoji: "🧑" }, { name: "حيوانات أليفة", emoji: "🐾" }, { name: "وثائق وأوراق", emoji: "📄" },
-  { name: "هواتف وإلكترونيات", emoji: "📱" }, { name: "محافظ ومفاتيح", emoji: "🔑" }, { name: "سيارات ودراجات", emoji: "🚗" },
-  { name: "حقائب وملابس", emoji: "🎒" }, { name: "ذهب ومجوهرات", emoji: "💍" }, { name: "أخرى", emoji: "📦" }
-];
-const CITIES = ["حلب", "دمشق", "حمص", "حماة", "اللاذقية", "طرطوس"];
-let lostItems = [];
-const LOST_STATUS_AR = { active: "نشط", pending: "قيد المراجعة", resolved: "تم الحل" };
-
-function getMyLost() { try { return JSON.parse(localStorage.getItem("myLost") || "{}"); } catch (e) { return {}; } }
-function saveMyLost(id, code) { try { const m = getMyLost(); m[id] = code; localStorage.setItem("myLost", JSON.stringify(m)); } catch (e) {} }
-function lostExpiry(l) { return l.expires_at ? new Date(l.expires_at).getTime() : null; }
-function lostDaysLeft(l) { const e = lostExpiry(l); return e === null ? null : Math.ceil((e - Date.now()) / 86400000); }
-function fmtDay(d) { try { return new Date(d).toLocaleDateString("ar-SY", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; } }
-
-function fillLostSelects() {
-  const catOpts = LOST_CATS.map((c) => `<option value="${c.name}">${c.emoji} ${c.name}</option>`).join("");
-  const cityOpts = CITIES.map((c) => `<option>${c}</option>`).join("");
-  document.getElementById("lostCatFilter").innerHTML = `<option value="">كل الفئات</option>` + catOpts;
-  document.getElementById("lostCityFilter").innerHTML = `<option value="">كل المدن</option>` + cityOpts;
-  document.getElementById("xCategory").innerHTML = `<option value="">اختر الفئة</option>` + catOpts;
-  document.getElementById("xCity").innerHTML = `<option value="">اختر المدينة</option>` + cityOpts;
-  document.getElementById("leCategory").innerHTML = catOpts;
-  document.getElementById("leCity").innerHTML = cityOpts;
-}
-
-async function loadLost() {
-  const grid = document.getElementById("lostGrid");
-  const { data, error } = await db.from("lost_items").select(LOST_COLS).order("created_at", { ascending: false });
-  if (error) {
-    console.error(error);
-    if (grid) grid.innerHTML = `<div class="empty">تعذر تحميل المفقودات.</div>`;
-    return;
-  }
-  lostItems = data || [];
-  renderLost();
-}
-function lostWaText(l) {
-  return l.kind === "lost"
-    ? `مرحباً، بخصوص بلاغ المفقود «${l.title}» (#${l.id}) على منصة إعلانك ببساطة. لدي معلومات قد تفيدك.`
-    : `مرحباً، بخصوص بلاغ «${l.title}» (#${l.id}) الذي وجدته على منصة إعلانك ببساطة. أعتقد أنه يخصني.`;
-}
-function lostCard(l) {
-  const img = safeImageUrl(l.image_url);
-  const cat = LOST_CATS.find((c) => c.name === l.category);
-  const resolved = l.status === "resolved";
-  const badgeText = [l.kind === "lost" ? "مفقود" : "موجود", l.category, resolved ? "✅ تم الحل" : l.status === "pending" ? "قيد المراجعة" : ""].filter(Boolean).join(" • ");
-  const badgeCls = (l.kind === "found" || resolved) ? "badge found" : "badge out";
-  const wa = waLink(l.whatsapp);
-  const place = [l.city, l.neighborhood, l.place].filter(Boolean).join(" - ");
-  const dl = lostDaysLeft(l);
-  const mine = !!getMyLost()[l.id];
-  return `
-    <article class="card">
-      <div class="thumb">
-        ${img ? `<img src="${img}" alt="${escapeHtml(l.title)}" loading="lazy">` : `<span>${cat ? cat.emoji : "📦"}</span>`}
-        <span class="${badgeCls}">${escapeHtml(badgeText)}</span>
-      </div>
-      <div class="card-body">
-        <div class="row" style="justify-content:space-between;">
-          <h3>${escapeHtml(l.title)}</h3>
-          ${Number(l.priority) > 0 ? `<span class="star">⭐ مهم</span>` : ""}
-        </div>
-        <div class="lost-meta">
-          ${place ? `<div>📍 ${escapeHtml(place)}</div>` : ""}
-          ${l.event_date ? `<div>📅 ${l.kind === "lost" ? "فُقد" : "وُجد"} في ${escapeHtml(fmtDay(l.event_date))}</div>` : ""}
-          ${l.reward && l.kind === "lost" ? `<div>🎁 مكافأة: ${escapeHtml(l.reward)}</div>` : ""}
-          ${l.features ? `<div>🔖 ${escapeHtml(l.features)}</div>` : ""}
-        </div>
-        <div class="muted">${escapeHtml(l.description || "")}</div>
-        ${!resolved && dl !== null ? `<div class="muted">⏳ ${dl <= 0 ? "انتهت مدة العرض" : "يبقى معروضاً " + dl + " يوم"}</div>` : ""}
-        <div class="row" style="margin-top:auto;">
-          ${wa && !resolved ? `<a class="btn-wa" href="${wa}?text=${encodeURIComponent(lostWaText(l))}" target="_blank" rel="noopener">💬 تواصل</a>` : ""}
-          <button class="btn-soft" onclick="openMgModal(${l.id})">🔑 ${mine ? "بلاغي" : "إدارة"}</button>
-          <button class="btn-soft" onclick="openLostReport(${l.id})">إبلاغ</button>
-        </div>
-      </div>
-    </article>`;
-}
-function renderLost() {
-  const grid = document.getElementById("lostGrid");
-  if (!grid) return;
-  const kind = document.getElementById("lostKindFilter").value;
-  const cat = document.getElementById("lostCatFilter").value;
-  const city = document.getElementById("lostCityFilter").value;
-  const st = document.getElementById("lostStatusFilter").value;
-  const q = document.getElementById("lostSearch").value.trim().toLowerCase();
-  const list = lostItems.filter((l) => {
-    if (!isAdmin() && l.status === "pending") return false;
-    if (!isAdmin() && lostDaysLeft(l) !== null && lostDaysLeft(l) <= 0) return false;
-    if (kind && l.kind !== kind) return false;
-    if (cat && l.category !== cat) return false;
-    if (city && l.city !== city) return false;
-    if (st === "open" && l.status === "resolved") return false;
-    if (st === "resolved" && l.status !== "resolved") return false;
-    if (q && !`${l.title || ""} ${l.description || ""} ${l.features || ""} ${l.place || ""} ${l.neighborhood || ""}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  list.sort((a, b) => (Number(b.priority) || 0) - (Number(a.priority) || 0) || ((a.status === "resolved") - (b.status === "resolved")));
-  document.getElementById("lostCount").textContent = list.length + " بلاغ";
-  grid.innerHTML = list.length ? list.map(lostCard).join("") : `<div class="empty">لا توجد بلاغات مطابقة حالياً.</div>`;
-}
-
-// ---- معالج إضافة بلاغ ----
-let lwStepN = 1, lwOpenedAt = 0;
-function setKind(k) {
-  document.getElementById("xKind").value = k;
-  document.getElementById("kBtnLost").className = k === "lost" ? "sel" : "";
-  document.getElementById("kBtnFound").className = k === "found" ? "sel found" : "";
-  document.getElementById("xFeaturesWrap").style.display = k === "lost" ? "block" : "none";
-  document.getElementById("xRewardWrap").style.display = k === "lost" ? "block" : "none";
-  document.getElementById("xDateLabel").textContent = k === "lost" ? "تاريخ الفقدان" : "تاريخ العثور";
-  onLostCatChange();
-}
-function onLostCatChange() {
-  const cat = document.getElementById("xCategory").value;
-  const kind = document.getElementById("xKind").value;
-  let tip = "💡 كلما كان الوصف أدق (اللون، الماركة، العلامات) زادت فرصة الوصول للنتيجة.";
-  if (cat === "أشخاص") tip = "⚠️ في حالة فقدان شخص، بلّغ الشرطة فوراً إلى جانب النشر هنا. لا تنشر عنواناً دقيقاً للمنزل.";
-  else if (cat === "وثائق وأوراق") tip = "🔒 لا تكتب أرقام الهوية أو الوثائق أو الحسابات. اذكر نوع الوثيقة فقط.";
-  else if (kind === "found") tip = "🔒 لا تذكر كل التفاصيل في الوصف؛ اسأل صاحبه عن علامة مميزة قبل التسليم للتأكد.";
-  document.getElementById("xTip").textContent = tip;
-}
-function onLostCityChange() {
-  const city = document.getElementById("xCity").value;
-  document.getElementById("xNbList").innerHTML = (neighborhoodsByCity[city] || []).map((n) => `<option value="${escapeHtml(n)}">`).join("");
-}
-function lwSet(n) {
-  lwStepN = n;
-  document.querySelectorAll(".lw-step").forEach((el) => { el.style.display = Number(el.dataset.s) === n ? "block" : "none"; });
-  document.querySelectorAll("#lwStepper .st").forEach((el) => {
-    const i = Number(el.dataset.s);
-    el.classList.toggle("cur", i === n); el.classList.toggle("done", i < n);
-    el.querySelector("i").textContent = i < n ? "✓" : i;
-  });
-  document.getElementById("lwPrev").style.display = n > 1 ? "block" : "none";
-  document.getElementById("lwNext").style.display = n < 3 ? "block" : "none";
-  document.getElementById("lwSubmit").style.display = n === 3 ? "block" : "none";
-  document.querySelector("#lostModal .modal").scrollTop = 0;
-}
-function lwValidate(n) {
-  if (n === 1) {
-    if (!document.getElementById("xKind").value) return "اختر: فقدت شيئاً أم وجدت شيئاً؟";
-    if (!document.getElementById("xCategory").value) return "اختر الفئة";
-    if (document.getElementById("xTitle").value.trim().length < 3) return "اكتب عنواناً واضحاً";
-  }
-  if (n === 2) {
-    if (!document.getElementById("xCity").value) return "اختر المدينة";
-    const d = document.getElementById("xDate").value;
-    if (d && new Date(d) > new Date()) return "التاريخ لا يمكن أن يكون في المستقبل";
-  }
-  if (n === 3) {
-    if (!normalizeSyPhone(document.getElementById("xWhatsapp").value.trim())) return "أدخل رقم واتساب سوري صحيحاً (09xxxxxxxx)";
-  }
-  return null;
-}
-function lwNext() {
-  const err = lwValidate(lwStepN);
-  if (err) return notify(err);
-  lwSet(lwStepN + 1);
-  if (lwStepN === 3) lwReview();
-}
-function lwPrev() { if (lwStepN > 1) lwSet(lwStepN - 1); }
-function lwData() {
-  const g = (id) => document.getElementById(id).value.trim();
-  const kind = g("xKind");
-  return {
-    kind, category: g("xCategory"), title: g("xTitle"), description: g("xDesc"),
-    features: kind === "lost" ? g("xFeatures") : "", event_date: g("xDate"),
-    city: g("xCity"), neighborhood: g("xNeighborhood"), place: g("xPlace"),
-    reward: kind === "lost" ? g("xReward") : "",
-    whatsapp: normalizeSyPhone(g("xWhatsapp")), contact_name: g("xName"),
-    file: document.getElementById("xImage").files?.[0] || null
-  };
-}
-function lwReview() {
-  const d = lwData();
-  const rows = [
-    ["النوع", d.kind === "lost" ? "مفقود" : "موجود"], ["الفئة", d.category], ["العنوان", d.title],
-    d.event_date ? ["التاريخ", fmtDay(d.event_date)] : null,
-    ["الموقع", [d.city, d.neighborhood, d.place].filter(Boolean).join(" - ")],
-    d.reward ? ["المكافأة", d.reward] : null,
-    ["واتساب", d.whatsapp], ["الصورة", d.file ? "مرفقة" : "بدون صورة"]
-  ].filter(Boolean);
-  document.getElementById("xReview").innerHTML = rows.map(([k, v]) => `<div class="rv"><span>${escapeHtml(k)}</span><span dir="auto">${escapeHtml(v)}</span></div>`).join("");
-}
-function lostPreviewImage(input) {
-  const box = document.getElementById("xImgPrev");
-  const f = input.files?.[0];
-  if (!f) { box.style.display = "none"; return; }
-  if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) { input.value = ""; box.style.display = "none"; return notify("اختر صورة JPG أو PNG أو WebP فقط"); }
-  if (f.size > 5 * 1024 * 1024) { input.value = ""; box.style.display = "none"; return notify("حجم الصورة يجب أن يكون أقل من 5 ميغابايت"); }
-  document.getElementById("xImgPrevEl").src = URL.createObjectURL(f);
-  box.style.display = "block";
-}
-function openLostModal() {
-  ["xTitle","xDesc","xFeatures","xDate","xNeighborhood","xPlace","xReward","xWhatsapp","xName","xWebsite"].forEach((id) => { document.getElementById(id).value = ""; });
-  document.getElementById("xKind").value = "";
-  document.getElementById("kBtnLost").className = ""; document.getElementById("kBtnFound").className = "";
-  document.getElementById("xCategory").value = ""; document.getElementById("xCity").value = "";
-  document.getElementById("xImage").value = ""; document.getElementById("xImgPrev").style.display = "none";
-  document.getElementById("xDate").max = new Date().toISOString().slice(0, 10);
-  document.getElementById("xFeaturesWrap").style.display = "block"; document.getElementById("xRewardWrap").style.display = "block";
-  document.getElementById("xNbList").innerHTML = "";
-  updCount("xTitle", "xcTitle", 120); onLostCatChange();
-  document.getElementById("lwBody").style.display = "block";
-  document.getElementById("lwSuccess").style.display = "none";
-  lwSet(1); lwOpenedAt = Date.now();
-  openModal("lostModal");
-}
-function genLostCode() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const arr = new Uint32Array(8);
-  crypto.getRandomValues(arr);
-  return Array.from(arr, (n) => chars[n % chars.length]).join("");
-}
-async function submitLost(btn) {
-  if (btn.disabled) return;
-  const e = lwValidate(1) || lwValidate(2) || lwValidate(3);
-  if (e) { lwSet(lwValidate(1) ? 1 : lwValidate(2) ? 2 : 3); return notify(e); }
-  const d = lwData();
-  if (document.getElementById("xWebsite").value || Date.now() - lwOpenedAt < 5000) {
-    document.getElementById("lwBody").style.display = "none";
-    document.getElementById("lwSuccess").style.display = "block";
-    document.getElementById("lwCode").textContent = genLostCode();
-    document.getElementById("lwWaBtn").style.display = "none";
-    return;
-  }
-  const wait = cooldownLeft("lastLostAt", 60);
-  if (wait > 0) return notify("انتظر " + wait + " ثانية قبل إرسال بلاغ آخر");
-  document.getElementById("lwWaBtn").style.display = "block";
-  btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
-  try {
-    let image_url = null;
-    if (d.file) {
-      try { notify("جارٍ رفع الصورة..."); image_url = await uploadSingleListingImage(d.file, "lost"); }
-      catch (err) { notify("تعذر رفع الصورة (" + (err.message || "خطأ") + ")، سيتم المتابعة بدون صورة"); }
+  // دالة ذكية لفتح واتساب
+  function openWhatsApp(phone, text) {
+    var clean = String(phone || '').replace(/[^0-9]/g, '');
+    if (clean.indexOf('0') === 0) clean = '963' + clean.substring(1);
+    var url = 'https://wa.me/' + clean + (text ? '?text=' + encodeURIComponent(text) : '');
+    try {
+      var win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) { window.location.href = url; }
+    } catch(e) {
+      window.location.href = url;
     }
-    const code = genLostCode();
-    const { data: id, error } = await db.rpc("add_lost_item", {
-      p: {
-        kind: d.kind, category: d.category, title: d.title, description: d.description, features: d.features,
-        event_date: d.event_date, city: d.city, neighborhood: d.neighborhood, place: d.place,
-        whatsapp: d.whatsapp, contact_name: d.contact_name, reward: d.reward, image_url
-      },
-      p_code: code
-    });
-    if (error) {
-      console.error(error);
-      alert(friendlyDbError(error) || ("تعذر إرسال البلاغ:\n" + (error.message || "")));
+  }
+  window.__wa = openWhatsApp;
+
+  // ============ أدوات الواجهة ============
+  var UI = {
+    toast: function(m, t){
+      var el = document.getElementById('toast');
+      el.textContent = m;
+      el.className = 'toast ' + (t || 'info');
+      el.classList.remove('hidden');
+      clearTimeout(UI._tt);
+      UI._tt = setTimeout(function(){ el.classList.add('hidden'); }, 2500);
+    },
+    esc: function(s){
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    },
+    card: function(ad){
+      var price = ad.price ? Number(ad.price).toLocaleString('ar-SY') + ' ل.س' : 'مجاناً';
+      var img = ad.image ? '<img src="' + ad.image + '">' : '<div class="no-img">📦</div>';
+      return '<div class="ad-card" data-id="' + ad.id + '">' + img +
+        '<div class="ad-body">' +
+          '<span class="ad-title">' + UI.esc(ad.title) + '</span>' +
+          '<span class="ad-price">' + price + '</span>' +
+          '<span class="ad-city">📍 ' + UI.esc(ad.city || '') + '</span>' +
+          '<span class="ad-badge">نشط</span>' +
+        '</div></div>';
+    },
+    modal: function(ad){
+      var price = ad.price ? Number(ad.price).toLocaleString('ar-SY') + ' ل.س' : 'مجاناً';
+      var img = ad.image ? '<img src="' + ad.image + '">' : '';
+      return '<h3>' + UI.esc(ad.title) + '</h3>' + img +
+        '<div class="price">' + price + '</div>' +
+        '<p><b>الفئة:</b> ' + UI.esc(ad.category) + ' • <b>الحالة:</b> ' + UI.esc(ad.condition) + '</p>' +
+        '<p><b>الموقع:</b> 📍 ' + UI.esc(ad.city) + (ad.neighborhood ? ' - ' + UI.esc(ad.neighborhood) : '') + '</p>' +
+        '<p class="desc">' + UI.esc(ad.description) + '</p>' +
+        (ad.sellerName ? '<p><b>المعلن:</b> ' + UI.esc(ad.sellerName) + '</p>' : '') +
+        '<div class="modal-actions">' +
+          '<button class="btn btn-whatsapp" style="padding:12px" onclick="window.__wa(\'' + ad.whatsapp + '\', \'مرحباً، بخصوص إعلانك: ' + UI.esc(ad.title).replace(/'/g,"\\'") + '\')">💬 تواصل عبر واتساب</button>' +
+        '</div>';
+    }
+  };
+
+  // ============ التنقل ============
+  function navigate(v){
+    var views = document.querySelectorAll('.view');
+    for(var i=0;i<views.length;i++) views[i].classList.add('hidden');
+    var target = document.getElementById('view-' + v);
+    if(target) target.classList.remove('hidden');
+
+    var navs = document.querySelectorAll('.nav-item');
+    for(var j=0;j<navs.length;j++){
+      navs[j].classList.toggle('active', navs[j].getAttribute('data-view') === v);
+    }
+    window.scrollTo(0,0);
+
+    if(v === 'home') renderHome();
+    if(v === 'ads') renderAds();
+    if(v === 'lost') renderLost();
+    if(v === 'admin') checkAdmin();
+  }
+
+  function renderHome(){
+    var ads = Store.getAds().filter(function(a){ return a.status === 'active'; });
+    document.getElementById('stats').innerHTML =
+      '<div><b>' + ads.length + '</b><small>إعلان نشط</small></div>' +
+      '<div><b>' + Store.getLost().length + '</b><small>بلاغ</small></div>' +
+      '<div><b>7</b><small>يوم</small></div>';
+
+    var g = document.getElementById('homeAds');
+    if(ads.length === 0){
+      g.innerHTML = '<p style="color:#64748b;grid-column:1/-1;text-align:center;padding:20px">لا توجد إعلانات بعد</p>';
+    } else {
+      g.innerHTML = ads.slice(0,6).map(UI.card).join('');
+    }
+    bindCards(g);
+  }
+
+  function renderAds(){
+    var q = document.getElementById('searchInput').value.trim().toLowerCase();
+    var cat = document.getElementById('categoryFilter').value;
+    var city = document.getElementById('cityFilter').value;
+    var ads = Store.getAds().filter(function(a){ return a.status === 'active'; });
+    if(q) ads = ads.filter(function(a){ return (a.title + a.description).toLowerCase().indexOf(q) > -1; });
+    if(cat) ads = ads.filter(function(a){ return a.category === cat; });
+    if(city) ads = ads.filter(function(a){ return a.city === city; });
+
+    var g = document.getElementById('adsGrid');
+    g.innerHTML = ads.length ? ads.map(UI.card).join('') :
+      '<p style="color:#64748b;grid-column:1/-1;text-align:center;padding:20px">لا توجد نتائج</p>';
+    bindCards(g);
+  }
+
+  function bindCards(g){
+    var cards = g.querySelectorAll('.ad-card');
+    for(var i=0;i<cards.length;i++){
+      cards[i].addEventListener('click', function(){
+        var id = Number(this.getAttribute('data-id'));
+        var ads = Store.getAds();
+        for(var k=0;k<ads.length;k++){
+          if(ads[k].id === id){
+            document.getElementById('modalBody').innerHTML = UI.modal(ads[k]);
+            document.getElementById('adModal').classList.remove('hidden');
+            return;
+          }
+        }
+      });
+    }
+  }
+
+  // ============ المفقودات (محدث بالكامل) ============
+  function renderLost(){
+    var list = Store.getLost();
+    var g = document.getElementById('lostGrid');
+    if(list.length === 0){
+      g.innerHTML = '<p style="color:#64748b;grid-column:1/-1;text-align:center;padding:20px">لا توجد بلاغات</p>';
       return;
     }
-    markCooldown("lastLostAt");
-    saveMyLost(id, code);
-    const msg = [
-      "🔎 طلب نشر بلاغ مفقودات",
-      `رقم البلاغ: #${id}`,
-      `النوع: ${d.kind === "lost" ? "مفقود" : "موجود"}`,
-      `الفئة: ${d.category}`,
-      `العنوان: ${d.title}`,
-      `المدينة: ${d.city}${d.neighborhood ? " - " + d.neighborhood : ""}`,
-      d.place ? `المكان: ${d.place}` : null,
-      d.event_date ? `التاريخ: ${fmtDay(d.event_date)}` : null,
-      d.description ? `الوصف: ${d.description}` : null,
-      `رقم واتساب: ${d.whatsapp}`,
-      "",
-      "يرجى مراجعة البلاغ واعتماده من لوحة الإدارة."
-    ].filter((x) => x !== null).join("\n");
-    document.getElementById("lwWaBtn").href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
-    document.getElementById("lwSucId").textContent = "رقم بلاغك: #" + id;
-    document.getElementById("lwCode").textContent = code;
-    document.getElementById("lwBody").style.display = "none";
-    document.getElementById("lwSuccess").style.display = "block";
-    document.querySelector("#lostModal .modal").scrollTop = 0;
-    loadLost();
-  } catch (err) {
-    console.error(err);
-    notify("حدث خطأ غير متوقع: " + (err.message || "تحقق من الاتصال"));
-  } finally {
-    btn.disabled = false; btn.textContent = "إرسال البلاغ";
-  }
-}
-async function copyLostCode() {
-  const code = document.getElementById("lwCode").textContent;
-  try { await navigator.clipboard.writeText(code); notify("تم نسخ الرمز"); }
-  catch (e) { notify("انسخ الرمز يدوياً: " + code); }
-}
+    g.innerHTML = list.map(function(l){
+      return '<div class="ad-card" data-lost-id="' + l.id + '">' +
+        '<div class="no-img">' + (l.type === 'مفقود' ? '🔎' : '📦') + '</div>' +
+        '<div class="ad-body">' +
+          '<span class="ad-title">' + UI.esc(l.title) + '</span>' +
+          '<span class="ad-city">📍 ' + UI.esc(l.place) + '</span>' +
+          '<span class="ad-badge pending">' + (l.type === 'مفقود' ? 'مفقود' : 'موجود') + '</span>' +
+        '</div></div>';
+    }).join('');
 
-// ---- إدارة بلاغ بالرمز ----
-function openMgModal(id) {
-  const l = lostItems.find((x) => x.id === id);
-  document.getElementById("mgId").value = id;
-  document.getElementById("mgInfo").textContent = l ? "#" + l.id + " — " + l.title : "";
-  document.getElementById("mgCode").value = getMyLost()[id] || "";
-  openModal("mgModal");
-}
-async function mgAction(action) {
-  const id = Number(document.getElementById("mgId").value);
-  const code = document.getElementById("mgCode").value.trim().toUpperCase();
-  if (code.length < 6) return notify("أدخل رمز الإدارة");
-  if (action === "delete" && !confirm("سيُحذف البلاغ نهائياً. متابعة؟")) return;
-  const { error } = await db.rpc("resolve_lost_item", { p_id: id, p_code: code, p_action: action });
-  if (error) return notify(friendlyDbError(error) || ("تعذر التنفيذ: " + error.message));
-  closeModal("mgModal");
-  await loadLost();
-  notify(action === "resolve" ? "🎉 الحمد لله! تم إغلاق البلاغ" : "تم حذف البلاغ");
-}
-
-// ---- إدارة المفقودات (أدمن) ----
-function renderAdminLost() {
-  const box = document.getElementById("adminLostBox");
-  if (!box) return;
-  const st = document.getElementById("admLostStatus").value;
-  const q = document.getElementById("admLostSearch").value.trim().toLowerCase();
-  const list = lostItems.filter((l) => {
-    if (st && l.status !== st) return false;
-    if (q && !`#${l.id} ${l.title || ""} ${l.whatsapp || ""}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  list.sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1));
-  if (!list.length) { box.innerHTML = `<div class="empty">لا توجد بلاغات مطابقة.</div>`; return; }
-  box.innerHTML = list.map((l) => {
-    const wa = waLink(l.whatsapp);
-    const dl = lostDaysLeft(l);
-    const active = l.status === "active";
-    return `
-      <div class="list-item">
-        <div style="min-width:0;flex:1">
-          <strong>#${l.id} — ${escapeHtml(l.title)}</strong>
-          <span class="st-badge ${escapeHtml(l.status === "resolved" ? "sold" : l.status)}">${escapeHtml(LOST_STATUS_AR[l.status] || l.status)}</span>
-          <span class="st-badge">${l.kind === "lost" ? "مفقود" : "موجود"}</span>
-          ${Number(l.priority) > 0 ? `<span class="star">⭐ رتبة ${Number(l.priority)}</span>` : ""}
-          <div class="muted">${escapeHtml(l.category || "")} • ${escapeHtml(l.city || "")} • ${escapeHtml(l.neighborhood || "")}</div>
-          <div class="muted">واتساب: ${escapeHtml(l.whatsapp || "—")}${dl !== null ? " • ⏳ " + (dl <= 0 ? "منتهي" : dl + " يوم") : ""}</div>
-        </div>
-        <div class="row">
-          ${l.status === "pending" ? `<button class="btn-primary" onclick="approveLost(${l.id})">✅ اعتماد</button>` : ""}
-          <button class="btn-soft" onclick="openLostEdit(${l.id})">✏️ تعديل</button>
-          ${active ? `<button class="btn-soft" onclick="extendLost(${l.id})">⏳ +30 يوم</button>` : ""}
-          ${active ? `<button class="btn-soft" onclick="adminLostSet(${l.id}, { status: 'resolved', expires_at: new Date(Date.now()+3*864e5).toISOString() }, 'تم إغلاق البلاغ')">✅ حُلّ</button>` : ""}
-          <button class="btn-soft" onclick="bumpLost(${l.id}, 1)">⬆️</button>
-          <button class="btn-soft" onclick="bumpLost(${l.id}, -1)">⬇️</button>
-          ${active ? `<button class="btn-soft" onclick="openLostNotify(${l.id})">📩 إشعار</button>` : ""}
-          ${wa ? `<a class="btn-wa" href="${wa}" target="_blank" rel="noopener">💬</a>` : ""}
-          <button class="btn-danger" onclick="deleteLost(${l.id})">🗑️ حذف</button>
-        </div>
-      </div>`;
-  }).join("");
-}
-async function adminLostSet(id, patch, okMsg) {
-  const { error } = await db.from("lost_items").update(patch).eq("id", id);
-  if (error) { notify("تعذر الحفظ: " + error.message); return false; }
-  await loadLost();
-  renderAdminLost();
-  if (okMsg) notify(okMsg);
-  return true;
-}
-async function approveLost(id) {
-  if (await adminLostSet(id, { status: "active" }, "تم اعتماد البلاغ")) openLostNotify(id);
-}
-async function extendLost(id) {
-  const l = lostItems.find((x) => x.id === id);
-  if (!l) return;
-  const base = Math.max(Date.now(), lostExpiry(l) || 0);
-  await adminLostSet(id, { expires_at: new Date(base + 30 * 86400000).toISOString() }, "تم تمديد البلاغ 30 يوماً");
-}
-async function bumpLost(id, delta) {
-  const l = lostItems.find((x) => x.id === id);
-  if (!l) return;
-  const next = Math.min(99, Math.max(0, (Number(l.priority) || 0) + delta));
-  await adminLostSet(id, { priority: next }, next > 0 ? "الرتبة الآن: " + next : "أُلغي التمييز");
-}
-async function deleteLost(id) {
-  if (!confirm("هل أنت متأكد من حذف البلاغ؟")) return;
-  const imgPath = imagePathFromUrl(lostItems.find((x) => x.id === id)?.image_url);
-  const { error } = await db.from("lost_items").delete().eq("id", id);
-  if (error) return notify(error.message);
-  if (imgPath) { try { await db.storage.from(BUCKET).remove([imgPath]); } catch (e) { console.error(e); } }
-  await loadLost();
-  renderAdminLost();
-  notify("تم حذف البلاغ");
-}
-function openLostEdit(id) {
-  const l = lostItems.find((x) => x.id === id);
-  if (!l) return;
-  const set = (k, v) => { document.getElementById(k).value = v ?? ""; };
-  set("leId", l.id); set("leStatus", l.status); set("lePriority", Number(l.priority) || 0); set("leDays", "");
-  set("leKind", l.kind); set("leCategory", l.category); set("leTitle", l.title); set("leDesc", l.description);
-  set("leFeatures", l.features); set("leCity", l.city); set("leNeighborhood", l.neighborhood); set("lePlace", l.place);
-  set("leDate", l.event_date); set("leReward", l.reward); set("leWhatsapp", l.whatsapp); set("leName", l.contact_name);
-  document.getElementById("lostEditHead").textContent = "تعديل بلاغ #" + l.id;
-  openModal("lostEditModal");
-}
-async function saveLostEdit() {
-  const id = Number(document.getElementById("leId").value);
-  const l = lostItems.find((x) => x.id === id);
-  if (!l) return;
-  const v = (k) => document.getElementById(k).value.trim();
-  const whatsapp = normalizeSyPhone(v("leWhatsapp"));
-  if (v("leTitle").length < 3) return notify("العنوان قصير جداً");
-  if (!whatsapp) return notify("رقم واتساب غير صحيح");
-  const status = v("leStatus");
-  const patch = {
-    status, kind: v("leKind"), category: v("leCategory"), title: v("leTitle"), description: v("leDesc") || null,
-    features: v("leFeatures") || null, city: v("leCity"), neighborhood: v("leNeighborhood") || null, place: v("lePlace") || null,
-    event_date: v("leDate") || null, reward: v("leReward") || null, whatsapp, contact_name: v("leName") || null,
-    priority: Math.min(99, Math.max(0, Math.round(Number(v("lePriority")) || 0)))
-  };
-  if (v("leDays") !== "") patch.expires_at = new Date(Date.now() + Math.max(0, Number(v("leDays"))) * 86400000).toISOString();
-  const btn = document.getElementById("leSave");
-  btn.disabled = true;
-  const became = status === "active" && l.status !== "active";
-  const ok = await adminLostSet(id, patch, "تم حفظ التعديلات");
-  btn.disabled = false;
-  if (ok) { closeModal("lostEditModal"); if (became) openLostNotify(id); }
-}
-function openLostNotify(id) {
-  const l = lostItems.find((x) => x.id === id);
-  if (!l) return;
-  const end = lostExpiry(l);
-  const msg = [
-    `مرحباً${l.contact_name ? " " + l.contact_name : ""} 👋`,
-    `✅ تم اعتماد بلاغك «${l.title}» (#${l.id}) ونشره في قسم المفقودات على منصة «إعلانك ببساطة».`,
-    end ? `⏳ سيبقى معروضاً حتى ${fmtDay(end)}.` : null,
-    "🔑 عند العثور على المفقود، أغلق البلاغ من زر «إدارة» على بطاقته باستخدام الرمز الذي حصلت عليه.",
-    SITE_URL ? `🔗 ${SITE_URL}` : null,
-    "نسأل الله أن يعود إليك سالماً 🤍"
-  ].filter(Boolean).join("\n");
-  const wa = waLink(l.whatsapp);
-  document.getElementById("notifyInfo").textContent = "#" + l.id + " — " + l.title;
-  const a = document.getElementById("notifyWa");
-  if (wa) { a.href = wa + "?text=" + encodeURIComponent(msg); a.style.display = "block"; } else a.style.display = "none";
-  openModal("notifyModal");
-}
-
-// ===== Init =====
-document.querySelectorAll(".modal-backdrop").forEach((el) => {
-  el.addEventListener("click", (e) => { if (e.target === el) el.classList.remove("open"); });
-});
-document.getElementById("categories").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-cat]");
-  if (!b) return;
-  activeCat = b.dataset.cat;
-  document.getElementById("typeFilter").value = activeCat === "الكل" ? "" : activeCat;
-  renderCats();
-  renderMarket();
-});
-document.getElementById("search").addEventListener("input", renderMarket);
-["lostKindFilter","lostCatFilter","lostCityFilter","lostStatusFilter"].forEach((id) => document.getElementById(id).addEventListener("change", renderLost));
-document.getElementById("lostSearch").addEventListener("input", renderLost);
-fillLostSelects();
-document.getElementById("cityFilter").addEventListener("change", renderMarket);
-document.getElementById("typeFilter").addEventListener("change", (e) => {
-  activeCat = e.target.value || "الكل";
-  renderCats();
-  renderMarket();
-});
-document.getElementById("conditionFilter").addEventListener("change", renderMarket);
-document.getElementById("sort").addEventListener("change", renderMarket);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
-});
-document.getElementById("privacyBtn").addEventListener("click", (e) => { e.preventDefault(); openModal("privacyOverlay"); });
-
-(async function init() {
-  const citySel = document.getElementById("cityFilter");
-  ["حلب","دمشق","حمص","حماة","اللاذقية","طرطوس"].forEach((c) => {
-    const opt = document.createElement("option"); opt.value = c; opt.textContent = c; citySel.appendChild(opt);
-  });
-  try { await refreshSession(); } catch (e) { console.error(e); }
-  try { await loadCategories(); } catch (e) { console.error(e); }
-  try { await loadNeighborhoods(); } catch (e) { console.error(e); }
-  try { await loadListings(); } catch (e) { console.error(e); notify("تعذر تحميل الإعلانات"); }
-  try { await loadLost(); } catch (e) { console.error(e); }
-
-  let _authDebounce = null;
-  db.auth.onAuthStateChange((event) => {
-    if (event === "PASSWORD_RECOVERY") { openModal("newPassModal"); return; }
-    if (event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED") return;
-    clearTimeout(_authDebounce);
-    _authDebounce = setTimeout(async () => {
-      try {
-        if (event === "SIGNED_OUT") {
-          currentUser = null; currentProfile = null;
-          updateAuthUI(); switchTab("market"); return;
+    // ربط حدث الضغط بكل بطاقة
+    var cards = g.querySelectorAll('.ad-card');
+    for(var i=0;i<cards.length;i++){
+      cards[i].addEventListener('click', function(){
+        var id = Number(this.getAttribute('data-lost-id'));
+        var lst = Store.getLost();
+        for(var k=0;k<lst.length;k++){
+          if(lst[k].id === id){
+            openLostModal(lst[k]);
+            return;
+          }
         }
-        await refreshSession();
-        await loadListings();
-        await loadLost();
-      } catch (e) { console.error(e); }
-    }, 300);
-  });
+      });
+    }
+  }
+
+  function openLostModal(l){
+    var msg = 'مرحباً، بخصوص بلاغك: ' + l.title;
+    var html =
+      '<h3>' + UI.esc(l.title) + '</h3>' +
+      '<p><b>النوع:</b> ' + (l.type === 'مفقود' ? '🔎 مفقود' : '📦 موجود') + '</p>' +
+      '<p><b>الفئة:</b> ' + UI.esc(l.category) + '</p>' +
+      '<p><b>التاريخ والمكان:</b> 📍 ' + UI.esc(l.place) + '</p>' +
+      '<p class="desc">' + UI.esc(l.description) + '</p>' +
+      (l.reward ? '<p><b>المكافأة:</b> ' + Number(l.reward).toLocaleString('ar-SY') + ' ل.س</p>' : '') +
+      '<div class="modal-actions">' +
+        '<button class="btn btn-whatsapp" style="padding:12px" onclick="window.__wa(\'' + l.whatsapp + '\', \'مرحباً، بخصوص بلاغك: ' + UI.esc(l.title).replace(/'/g,"\\'") + '\')">💬 تواصل عبر واتساب</button>' +
+        '<button class="btn btn-danger" onclick="window.__delLost(' + l.id + ')">🗑 حذف البلاغ</button>' +
+      '</div>';
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('adModal').classList.remove('hidden');
+  }
+
+  window.__delLost = function(id){
+    if(confirm('هل تريد حذف هذا البلاغ؟')){
+      Store.deleteLost(id);
+      document.getElementById('adModal').classList.add('hidden');
+      UI.toast('تم حذف البلاغ','success');
+      renderLost();
+    }
+  };
+
+  // ============ الإدارة ============
+  function checkAdmin(){
+    if(Store.isAdmin()){
+      document.getElementById('adminLogin').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      renderAdmin('pending');
+    } else {
+      document.getElementById('adminLogin').classList.remove('hidden');
+      document.getElementById('adminPanel').classList.add('hidden');
+    }
+  }
+
+  function renderAdmin(tab){
+    var box = document.getElementById('adminContent');
+    var ads = Store.getAds();
+    var list = ads.filter(function(a){ return a.status === (tab === 'pending' ? 'pending' : 'active'); });
+
+    if(list.length === 0){
+      box.innerHTML = '<p style="color:#64748b">لا توجد عناصر</p>';
+      return;
+    }
+
+    box.innerHTML = list.map(function(a){
+      var actions = tab === 'pending'
+        ? '<button class="btn btn-primary" style="background:#0f766e;color:#fff" data-act="approve" data-id="' + a.id + '">✅ اعتماد</button>' +
+          '<button class="btn btn-danger" data-act="reject" data-id="' + a.id + '">❌ رفض</button>'
+        : '<button class="btn btn-danger" data-act="delete" data-id="' + a.id + '">🗑 حذف</button>';
+      return '<div class="admin-item">' +
+        '<div><h4>' + UI.esc(a.title) + '</h4><small>' + UI.esc(a.category) + ' • ' + UI.esc(a.city) + '</small></div>' +
+        '<div class="admin-actions">' + actions + '</div></div>';
+    }).join('');
+
+    var btns = box.querySelectorAll('[data-act]');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click', function(){
+        var act = this.getAttribute('data-act');
+        var id = Number(this.getAttribute('data-id'));
+        if(act === 'approve'){ Store.updateAd(id, { status: 'active' }); UI.toast('تم الاعتماد','success'); }
+        if(act === 'reject'){ Store.updateAd(id, { status: 'rejected' }); UI.toast('تم الرفض','error'); }
+        if(act === 'delete'){ Store.deleteAd(id); UI.toast('تم الحذف','success'); }
+        renderAdmin(document.querySelector('.tab.active').getAttribute('data-tab'));
+      });
+    }
+  }
+
+  // ============ النماذج ============
+  function submitAd(e){
+    e.preventDefault();
+    var form = e.target;
+    var data = {};
+    var els = form.querySelectorAll('input, select, textarea');
+    for(var i=0;i<els.length;i++){
+      if(els[i].name && els[i].type !== 'file') data[els[i].name] = els[i].value;
+    }
+    var fileEl = document.getElementById('imageInput');
+    var file = fileEl.files && fileEl.files[0];
+
+    function finish(img){
+      data.image = img;
+      Store.addAd(data);
+      UI.toast('✅ تم إرسال الإعلان','success');
+      form.reset();
+      document.getElementById('imagePreview').classList.add('hidden');
+      navigate('home');
+    }
+
+    if(file){
+      var r = new FileReader();
+      r.onload = function(ev){
+        var img = new Image();
+        img.onload = function(){
+          var s = Math.min(1, 800 / img.width);
+          var c = document.createElement('canvas');
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          finish(c.toDataURL('image/jpeg', 0.7));
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    } else {
+      finish(null);
+    }
+  }
+
+  function submitLost(e){
+    e.preventDefault();
+    var data = {};
+    var els = e.target.querySelectorAll('input, select, textarea');
+    for(var i=0;i<els.length;i++){ data[els[i].name] = els[i].value; }
+    Store.addLost(data);
+    UI.toast('✅ تم إرسال البلاغ','success');
+    e.target.reset();
+    renderLost();
+  }
+
+  // ============ التشغيل ============
+  function init(){
+    try {
+      var navs = document.querySelectorAll('.nav-item');
+      for(var i=0;i<navs.length;i++){
+        (function(btn){
+          btn.addEventListener('click', function(){ navigate(btn.getAttribute('data-view')); });
+        })(navs[i]);
+      }
+
+      document.getElementById('newAdBtn').addEventListener('click', function(){ navigate('add'); });
+      document.getElementById('lostBtn').addEventListener('click', function(){ navigate('lost'); });
+      document.getElementById('viewAllLink').addEventListener('click', function(e){ e.preventDefault(); navigate('ads'); });
+
+      document.getElementById('modalClose').addEventListener('click', function(){
+        document.getElementById('adModal').classList.add('hidden');
+      });
+      document.getElementById('adModal').addEventListener('click', function(e){
+        if(e.target.id === 'adModal') this.classList.add('hidden');
+      });
+
+      document.getElementById('adForm').addEventListener('submit', submitAd);
+      document.getElementById('lostForm').addEventListener('submit', submitLost);
+
+      document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var email = e.target.querySelector('[name=email]').value;
+        var pass = e.target.querySelector('[name=password]').value;
+        if(Store.loginAdmin(email, pass)){
+          UI.toast('✅ مرحباً','success');
+          checkAdmin();
+        } else {
+          UI.toast('❌ بيانات خاطئة','error');
+        }
+      });
+      document.getElementById('logoutBtn').addEventListener('click', function(){
+        Store.logoutAdmin();
+        checkAdmin();
+      });
+
+      var tabs = document.querySelectorAll('.tab');
+      for(var t=0;t<tabs.length;t++){
+        (function(tab){
+          tab.addEventListener('click', function(){
+            var all = document.querySelectorAll('.tab');
+            for(var k=0;k<all.length;k++) all[k].classList.remove('active');
+            tab.classList.add('active');
+            renderAdmin(tab.getAttribute('data-tab'));
+          });
+        })(tabs[t]);
+      }
+
+      document.getElementById('searchInput').addEventListener('input', renderAds);
+      document.getElementById('categoryFilter').addEventListener('change', renderAds);
+      document.getElementById('cityFilter').addEventListener('change', renderAds);
+
+      document.getElementById('imageInput').addEventListener('change', function(e){
+        var f = e.target.files[0];
+        var p = document.getElementById('imagePreview');
+        if(f){
+          var r = new FileReader();
+          r.onload = function(ev){ p.src = ev.target.result; p.classList.remove('hidden'); };
+          r.readAsDataURL(f);
+        } else {
+          p.classList.add('hidden');
+        }
+      });
+
+      navigate('home');
+    } catch(err) {
+      alert('خطأ في التشغيل: ' + err.message);
+      console.error(err);
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
 </script>
 </body>
