@@ -67,6 +67,7 @@
   $$;
   ============================================================
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1e1547;--muted:#6f6890;--brand:#6d3ff0;--brand2:#4a24c9;--brand3:#db2777;--brand4:#f59e0b;--paper:#f8f6ff;--line:#e6defa;--white:#fff;--shadow:0 10px 28px #3a1f8a14;--radius:22px;--ok:#0f9d58;--danger:#dc2626}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -129,6 +130,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .toolbar select{border:1px solid #e2d9fb;background:#fff;border-radius:12px;padding:10px;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .card{background:#fff;border:1px solid #e9e3f8;border-radius:22px;overflow:hidden;box-shadow:0 7px 22px #3920800b;display:flex;flex-direction:column;min-width:0;transition:.22s}
+.card.flash{animation:adflash 2.4s ease 1;outline:3px solid #6d3ff0}
+@keyframes adflash{0%,100%{box-shadow:0 0 0 0 #6d3ff000}30%{box-shadow:0 0 0 10px #6d3ff033}}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #3a1f8a1f}
 .thumb{height:175px;background:linear-gradient(135deg,#f0ebff,#fbf9ff);display:grid;place-items:center;font-size:70px;position:relative;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover}
@@ -211,6 +214,48 @@ footer a{color:#ffd166}
 .lost-meta{display:grid;gap:4px;font-size:13px;color:#4b4370;line-height:1.7}
 .lost-banner{background:linear-gradient(115deg,#30206f,#6b45e0 55%,#db2777);color:#fff;border-radius:20px;padding:18px 20px;margin:6px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .lost-banner h2{margin:0 0 4px;font-size:21px}.lost-banner p{margin:0;font-size:13px;color:#e8e0ff;line-height:1.7}
+
+/* ===== طبقة التصميم الحديث ===== */
+:root{--brand:#6d3ff0;--brand2:#4a24c9;--deep:#2a1668;--ora:#ff8a1f}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f6f3ff}
+.announcement{background:#1c0f4d}
+.header{background:linear-gradient(120deg,#2a1668,#5b32d6 60%,#7c4dff);border:0;backdrop-filter:none;box-shadow:0 8px 26px #2a166833}
+.brand strong{color:#fff;font-weight:900}.brand small{color:#d9ccff}
+.logo{background:#fff;box-shadow:0 6px 16px #1a0b4a40}
+.search{background:#fff;border-color:transparent}
+.header .btn-soft{background:#ffffff1f;color:#fff;border-color:#ffffff33}
+.header .btn-soft:hover{background:#ffffff38}
+.header .btn-primary,.header .btn-primary:hover{background:linear-gradient(135deg,#ffa63d,#ff7a00);box-shadow:0 6px 16px #ff7a0055;color:#fff}
+.header .btn-primary:after{content:"مجاني";background:#fff;color:#e86a00;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800;margin-inline-start:7px}
+.hero-inner{overflow:hidden;border-radius:32px;min-height:260px;background:radial-gradient(circle at 12% 90%,#ff8a1f55,transparent 38%),radial-gradient(circle at 88% 10%,#ec489955,transparent 40%),linear-gradient(120deg,#2a1668,#5b32d6 62%,#8b5cf6)}
+.hero-inner:after{content:"";width:340px;height:340px;border-radius:50%;border:44px solid #ffffff0d;left:-90px;bottom:-150px}
+.hero h1{font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1.2}
+.hero-art{position:relative;width:280px;height:210px;flex:none;font-size:0;filter:none}
+.ha{position:absolute;width:150px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 14px 30px #1a0b4a55;display:grid;gap:6px}
+.ha b{font-size:34px;height:64px;border-radius:12px;display:grid;place-items:center;font-weight:400}
+.ha i{height:8px;border-radius:9px;background:#e9e3fb}.ha i+i{width:60%}
+.c1{right:0;top:20px;transform:rotate(7deg)}.c1 b{background:#e5f0ff}
+.c2{right:70px;top:0;transform:rotate(-5deg);z-index:1}.c2 b{background:#ffeede}
+.c3{right:140px;top:44px;transform:rotate(-12deg)}.c3 b{background:#e3f7ec}
+.ha em{position:absolute;top:-9px;left:-9px;background:var(--ora);color:#fff;font-style:normal;font-weight:800;font-size:12px;padding:3px 11px;border-radius:99px;box-shadow:0 4px 10px #ff8a1f66}
+.section-head h2{font-weight:900;font-size:25px}
+.benefit{border:0;box-shadow:0 5px 18px #2a166810}
+.benefit span{background:linear-gradient(135deg,#ece6ff,#ffe9f1)}
+.categories{gap:10px;padding:4px 2px 12px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:94px;padding:12px 10px;border:0;border-radius:20px;font-weight:700;font-size:13px;box-shadow:none;background:var(--t,#ece6ff);color:var(--deep)}
+.cat i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:15px;background:#ffffffb3;display:grid;place-items:center}
+.cat:nth-child(5n+1){--t:#ece6ff}.cat:nth-child(5n+2){--t:#ffe9f1}.cat:nth-child(5n+3){--t:#fff1dc}.cat:nth-child(5n+4){--t:#e2f6ec}.cat:nth-child(5n+5){--t:#e3f0ff}
+.cat.active{background:linear-gradient(135deg,#6d3ff0,#8b5cf6);color:#fff;box-shadow:0 8px 18px #6d3ff04d}
+.cat.active i{background:#ffffff2e}
+.card{border:0;border-radius:22px;box-shadow:0 6px 20px #2a166814}
+.card:hover{transform:none;box-shadow:0 14px 34px #2a166826}
+.thumb{height:190px}
+.thumb:after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,#1a0b4a40);pointer-events:none}
+.badge{background:#ffffffe8;backdrop-filter:blur(6px);color:#3a1f8a;box-shadow:0 3px 10px #0002}
+.card-body h3{font-weight:800}
+.price{color:var(--brand2);font-size:19px;font-weight:900}
+.btn-wa{background:linear-gradient(135deg,#2bd26b,#16a34a);box-shadow:0 5px 12px #16a34a40}
+@media(max-width:620px){.hero-art{width:230px;height:175px;margin:auto}.ha{width:118px}.ha b{height:46px;font-size:26px}.c2{right:56px}.c3{right:112px}.thumb{height:145px}.cat{min-width:84px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -255,7 +300,7 @@ footer a{color:#ffd166}
       <a class="btn-soft app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 حمّل تطبيق أندرويد</a>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">📣 ✨</div>
+  <div class="hero-art" aria-hidden="true"><div class="ha c3"><b>🏠</b><i></i><i></i></div><div class="ha c2"><em>مجاني</em><b>🚗</b><i></i><i></i></div><div class="ha c1"><b>📱</b><i></i><i></i></div></div>
 </div></section>
 
 <main class="wrap">
@@ -877,6 +922,36 @@ function onTypeChange(){
   else{cw.style.display="grid";pl.textContent="السعر (ل.س)";pi.placeholder="0";}
 }
 
+function shareAd(id){
+  const l=listings.find(x=>String(x.id)===String(id));
+  if(!l) return;
+  trackEvent("share",l.id);
+  const url=location.origin+location.pathname+"?ad="+l.id;
+  const priceTxt=Number(l.price)?formatPrice(l.price):"";
+  const text=[l.title,priceTxt,[l.city,l.neighborhood].filter(Boolean).join(" - ")].filter(Boolean).join("\n");
+  if(navigator.share){
+    navigator.share({title:l.title,text:text,url:url}).catch(()=>{});
+  }else{
+    window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");
+  }
+}
+function openAdFromLink(){
+  const id=new URLSearchParams(location.search).get("ad");
+  if(!id) return;
+  const l=listings.find(x=>String(x.id)===String(id));
+  const expired=l&&daysLeft(l)!==null&&daysLeft(l)<=0;
+  if(!l||(!isAdmin()&&(l.status!=="active"||expired))){notify("هذا الإعلان غير متوفر أو انتهت مدته");return;}
+  activeCat="الكل";
+  ["search","cityFilter","typeFilter","conditionFilter"].forEach(i=>{document.getElementById(i).value="";});
+  renderCats();renderMarket();
+  const el=document.getElementById("ad-"+l.id);
+  if(el){
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+    el.classList.add("flash");
+    setTimeout(()=>el.classList.remove("flash"),2600);
+    trackListingView(l.id);
+  }
+}
 async function loadListings(){
   const grid=document.getElementById("listingsGrid");
   if(grid) grid.innerHTML=`<div class="empty">جارٍ التحميل...</div>`;
@@ -885,10 +960,15 @@ async function loadListings(){
   listings=data||[];
   renderCats();renderMarket();
 }
+function catIcon(n){
+  const m=[["الكل","🧭"],["عقار|شقق|أراض|اراض","🏠"],["سيار","🚗"],["دراج","🏍️"],["وظيف|عمل","💼"],["موبايل|هاتف|جوال","📱"],["كمبيوتر|لابتوب","💻"],["إلكترون|الكترون","🔌"],["أثاث|اثاث|منزل","🛋️"],["ملابس|أزياء","👕"],["حيوان","🐾"],["خدم","🛠️"],["مطعم|طعام|أغذية","🍽️"],["تعليم|دورات","🎓"],["سياحة|سفر","✈️"]];
+  for(const [k,v] of m){ if(new RegExp(k).test(n)) return v; }
+  return "🏷️";
+}
 function renderCats(){
   const cats=["الكل",...new Set(listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin())).map(l=>l.listing_type).filter(Boolean))];
   if(!cats.includes(activeCat)) activeCat="الكل";
-  document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?"active":""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
+  document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?"active":""}" data-cat="${escapeHtml(c)}"><i>${catIcon(c)}</i>${escapeHtml(c)}</button>`).join("");
   document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderCats();renderMarket();});
 }
 function renderMarket(){
@@ -924,7 +1004,7 @@ function renderMarket(){
     const dl=daysLeft(l);
     const expiryLine=dl===null?"":`<div class="muted">⏳ ${dl<=0?"انتهت":dl===1?"ينتهي غداً":"ينتهي بعد "+dl+" أيام"}</div>`;
     return `
-      <article class="card" onclick="trackListingView(${l.id})">
+      <article class="card" id="ad-${l.id}" onclick="trackListingView(${l.id})">
         <div class="thumb">
           ${img?`<img src="${img}" alt="${escapeHtml(l.title)}" loading="lazy">`:`<span>📣</span>`}
           <span class="badge">${escapeHtml(badgeText)}</span>
@@ -938,8 +1018,9 @@ function renderMarket(){
           <div class="muted">${escapeHtml(l.description||"")}</div>
           ${expiryLine}
           <div class="row" style="margin-top:auto;">
-            ${wa?`<a class="btn-wa" href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation();trackListingView(${l.id})">💬 واتساب</a>`:``}
+            ${wa?`<a class="btn-wa" href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation();trackListingView(${l.id});trackEvent('wa_click',${l.id})">💬 واتساب</a>`:``}
             <button class="btn-soft" onclick="event.stopPropagation();trackListingView(${l.id});openSoldModal(${l.id})">💰 بيع</button>
+            <button class="btn-soft" onclick="event.stopPropagation();shareAd(${l.id})">📤 شارك</button>
             <button class="btn-soft" onclick="event.stopPropagation();trackListingView(${l.id});openReportModal(${l.id})">إبلاغ</button>
           </div>
         </div>
@@ -1157,10 +1238,35 @@ window.testTracking = async function(){
   return "تم الفحص — راجع Console";
 };
 
+async function trackEvent(ev,id){
+  try{ await db.from("site_events").insert({event:ev,listing_id:Number(id)||null,session_id:getSessionId()}); }catch(e){}
+}
+async function renderStatsV2(box){
+  const {data,error}=await db.rpc("get_stats_v2");
+  if(error||!data) return false;
+  const s=data, daily=s.daily||[];
+  const max=Math.max(1,...daily.map(d=>d.visits));
+  const bars=daily.map(d=>`<div title="${d.d}: ${d.visits} زيارة / ${d.visitors} زائر" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><div style="width:100%;max-width:18px;height:${Math.round(d.visits/max*70)+2}px;background:var(--brand);border-radius:5px 5px 0 0"></div><small class="muted">${d.d.slice(8)}</small></div>`).join("");
+  const ref=(s.referrers||[]).map(r=>`${escapeHtml(r.src)}: ${r.c}`).join("<br>");
+  const top=(s.top_listings||[]).map(t=>`#${t.id} ${escapeHtml(t.title||"")} — ${t.views} مشاهدة، ${t.wa} واتساب، ${t.shares} مشاركة`).join("<br>");
+  const st=Object.entries(s.listings_by_status||{}).map(([k,v])=>`${STATUS_AR[k]||k}: ${v}`).join(" • ");
+  box.innerHTML=`
+    <div class="rv"><span>زوار فريدون: اليوم / 7 أيام / 30 يوم</span><span>${s.visitors_today} / ${s.visitors_7d} / ${s.visitors_30d}</span></div>
+    <div class="rv"><span>زيارات: اليوم / 7 أيام / 30 يوم</span><span>${s.visits_today} / ${s.visits_7d} / ${s.visits_30d}</span></div>
+    <div class="rv"><span>الإجمالي: زيارات / زوار</span><span>${s.visits_total} / ${s.visitors_total}</span></div>
+    <div class="rv"><span>آخر 30 يوم: نقرات واتساب / مشاركات</span><span>${s.wa_30d} / ${s.share_30d}</span></div>
+    <div style="margin:10px 0 4px" class="muted">الزيارات خلال آخر 14 يوماً</div>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:96px">${bars}</div>
+    <div class="rv"><span>مصادر الزيارات (30 يوم)</span><span>${ref||"—"}</span></div>
+    <div class="rv"><span>الإعلانات حسب الحالة</span><span>${st||"—"}</span></div>
+    <div class="rv"><span>أكثر الإعلانات مشاهدة</span><span>${top||"—"}</span></div>`;
+  return true;
+}
 async function loadStats(){
   const box=document.getElementById("statsBox");
   if(!box) return;
   box.innerHTML=`<div class="muted">جارٍ التحميل...</div>`;
+  if(await renderStatsV2(box)) return;
   const {data,error}=await db.rpc("get_stats");
   if(error){
     console.error("get_stats error:", error);
@@ -1795,6 +1901,7 @@ async function init(){
   await loadNeighborhoods();
   await loadAdminWA();
   await loadListings();
+  openAdFromLink();
   await loadLost();
   trackPageView();
   if(location.hash.includes("type=recovery")) openModal("newPassModal");
