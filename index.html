@@ -225,7 +225,7 @@ footer a{color:#ffd166}
     <input id="search" type="search" placeholder="ابحث عن إعلان..." autocomplete="off">
   </label>
   <div class="actions">
-    <a class="btn-soft app-download-ui" id="downloadAppBtn" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 التطبيق</a>
+    <a class="btn-soft app-download-ui" id="downloadAppBtn" href="https://github.com/abussafa/bbsata/releases/latest/download/bbsata.apk" download="bbsata.apk" rel="noopener">📱 التطبيق</a>
     <button class="btn-soft" id="adminBtn" onclick="openAdminLogin()">⚙️ الإدارة</button>
     <button class="btn-soft" id="logoutBtn" style="display:none" onclick="signOut()">🚪 خروج</button>
     <button class="btn-primary" onclick="openListingModal()">+ أضف إعلانك</button>
@@ -239,7 +239,7 @@ footer a{color:#ffd166}
       <small>تصفح الإعلانات وأضف إعلانك بسرعة أكبر من الهاتف.</small>
     </div>
     <div class="app-banner-actions">
-      <a class="app-banner-btn" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">⬇️ تحميل APK</a>
+      <a class="app-banner-btn" href="https://github.com/abussafa/bbsata/releases/latest/download/bbsata.apk" download="bbsata.apk" rel="noopener">⬇️ تحميل APK</a>
       <button type="button" class="app-banner-dismiss" id="dismissAppBanner">لاحقاً</button>
     </div>
   </div>
@@ -251,7 +251,7 @@ footer a{color:#ffd166}
     <p>انشر إعلانك مجاناً، وتصفّح إعلانات الآخرين.<br>تواصل مباشر عبر واتساب... ببساطة.</p>
     <div class="row">
       <button class="btn-primary" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">تصفّح الإعلانات</button>
-      <a class="btn-soft app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 حمّل تطبيق أندرويد</a>
+      <a class="btn-soft app-download-ui" href="https://github.com/abussafa/bbsata/releases/latest/download/bbsata.apk" download="bbsata.apk" rel="noopener">📱 حمّل تطبيق أندرويد</a>
     </div>
   </div>
   <div class="hero-art" aria-hidden="true">📣 ✨</div>
@@ -354,10 +354,11 @@ footer a{color:#ffd166}
   <strong>إعلانك ببساطة</strong>
   <p>انشر إعلانك مجاناً — تواصل مباشر عبر واتساب</p>
   <small>الأسعار بالليرة السورية • مراجعة يدوية لكل إعلان</small><br>
-  <a class="privacy-link app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 تحميل تطبيق أندرويد</a>
+  <a class="privacy-link app-download-ui" href="https://github.com/abussafa/bbsata/releases/latest/download/bbsata.apk" download="bbsata.apk" rel="noopener">📱 تحميل تطبيق أندرويد</a>
   <a class="privacy-link" href="#" id="privacyBtn">سياسة الخصوصية</a>
 </footer>
 
+<!-- بقية المودالات كما هي في ملفك الأصلي -->
 <div id="adminLoginModal" class="modal-backdrop"><div class="modal">
   <div class="modal-head"><h2>دخول الإدارة</h2><button class="x" onclick="closeModal('adminLoginModal')">✕</button></div>
   <div class="field"><label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username"></div>
@@ -730,6 +731,7 @@ const LOST_CATS=[
 const CITIES=["حلب","دمشق","حمص","حماة","اللاذقية","طرطوس"];
 const LOST_COLS="id,created_at,kind,category,title,description,features,event_date,city,neighborhood,place,whatsapp,contact_name,reward,image_url,status,priority,approved_at,expires_at,resolved_at";
 
+/* بقية دوال الجافاسكربت كما هي في ملفك الأصلي */
 async function init(){
   initAndroidAppUI();
   document.getElementById("privacyBtn").onclick=(e)=>{e.preventDefault();openModal("privacyOverlay");};
