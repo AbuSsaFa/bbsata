@@ -9,6 +9,64 @@
 <meta property="og:title" content="إعلانك ببساطة">
 <meta property="og:description" content="انشر إعلانك مجاناً وتصفّح إعلانات الآخرين.">
 <meta property="og:type" content="website">
+<!--
+  ============================================================
+  ⚠️  يجب تنفيذ هذا SQL مرة واحدة في Supabase SQL Editor
+      (وإلا ستبقى الإحصائيات صفراً مهما عدّلت الملف)
+  ============================================================
+
+  -- 1) السماح للزوار بالإدخال في جدولي التتبع
+  alter table public.page_views     enable row level security;
+  alter table public.listing_views  enable row level security;
+
+  drop policy if exists "anon_insert_page_views" on public.page_views;
+  create policy "anon_insert_page_views" on public.page_views
+    for insert to anon, authenticated with check (true);
+
+  drop policy if exists "anon_insert_listing_views" on public.listing_views;
+  create policy "anon_insert_listing_views" on public.listing_views
+    for insert to anon, authenticated with check (true);
+
+  -- 2) السماح بقراءتها (للأدمن المسجّل)
+  drop policy if exists "auth_select_page_views" on public.page_views;
+  create policy "auth_select_page_views" on public.page_views
+    for select to authenticated using (true);
+
+  drop policy if exists "auth_select_listing_views" on public.listing_views;
+  create policy "auth_select_listing_views" on public.listing_views
+    for select to authenticated using (true);
+
+  -- 3) دالة الإحصائيات يجب أن تكون SECURITY DEFINER
+  create or replace function public.get_stats()
+  returns json
+  language sql
+  security definer
+  set search_path = public
+  as $$
+    select json_build_object(
+      'total_views', (select count(*) from page_views),
+      'today_views', (select count(*) from page_views where created_at >= current_date),
+      'week_views',  (select count(*) from page_views where created_at >= current_date - interval '7 days'),
+      'unique_today',(select count(distinct session_id) from page_views where created_at >= current_date),
+      'listings_by_status', (
+        select json_object_agg(status, cnt)
+        from (select status, count(*) cnt from listings group by status) s
+      ),
+      'top_listings', (
+        select json_agg(row_to_json(t))
+        from (
+          select l.id, l.title, count(v.id) as views
+          from listings l
+          left join listing_views v on v.listing_id = l.id
+          group by l.id, l.title
+          order by views desc, l.id desc
+          limit 5
+        ) t
+      )
+    );
+  $$;
+  ============================================================
+-->
 <style>
 :root{--ink:#1e1547;--muted:#6f6890;--brand:#6d3ff0;--brand2:#4a24c9;--brand3:#db2777;--brand4:#f59e0b;--paper:#f8f6ff;--line:#e6defa;--white:#fff;--shadow:0 10px 28px #3a1f8a14;--radius:22px;--ok:#0f9d58;--danger:#dc2626}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -234,6 +292,7 @@ footer a{color:#ffd166}
     <h3>📊 إحصائيات المنصة</h3>
     <div id="statsBox" class="review"><div class="muted">جارٍ التحميل...</div></div>
     <button class="btn-soft" onclick="loadStats()" style="margin-top:8px">🔄 تحديث الإحصائيات</button>
+    <button class="btn-soft" onclick="window.testTracking && window.testTracking()" style="margin-top:8px">🧪 فحص التتبع (Console)</button>
 
     <h3 style="margin-top:26px;">إدارة الإعلانات</h3>
     <div class="adm-tools">
@@ -825,9 +884,9 @@ function renderMarket(){
           <div class="muted">${escapeHtml(l.description||"")}</div>
           ${expiryLine}
           <div class="row" style="margin-top:auto;">
-            ${wa?`<a class="btn-wa" href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 واتساب</a>`:``}
-            <button class="btn-soft" onclick="event.stopPropagation();openSoldModal(${l.id})">💰 بيع</button>
-            <button class="btn-soft" onclick="event.stopPropagation();openReportModal(${l.id})">إبلاغ</button>
+            ${wa?`<a class="btn-wa" href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation();trackListingView(${l.id})">💬 واتساب</a>`:``}
+            <button class="btn-soft" onclick="event.stopPropagation();trackListingView(${l.id});openSoldModal(${l.id})">💰 بيع</button>
+            <button class="btn-soft" onclick="event.stopPropagation();trackListingView(${l.id});openReportModal(${l.id})">إبلاغ</button>
           </div>
         </div>
       </article>`;
@@ -1008,21 +1067,59 @@ async function submitSold(){
   closeModal("soldModal");notify("تم إرسال إشعار البيع ✅");
 }
 
+/* ============================================================
+   ✅ التتبع (بعد الإصلاح)
+   - يفحص error المُرجَع من Supabase (وليس try/catch فقط)
+   - يطبع الخطأ في Console بدل تجاهله بصمت
+   - يمنع التكرار لنفس الإعلان خلال 5 ثوانٍ
+   ============================================================ */
+const _viewDedupe = new Map(); // listing_id -> timestamp
 async function trackPageView(){
-  try{await db.from("page_views").insert({path:location.pathname,referrer:document.referrer||null,session_id:getSessionId()});}
-  catch(e){}
+  try{
+    const payload = { path: location.pathname || "/", referrer: document.referrer || null, session_id: getSessionId() };
+    const { error } = await db.from("page_views").insert(payload);
+    if(error) console.error("❌ page_views insert error:", error);
+  }catch(e){ console.error("❌ trackPageView exception:", e); }
 }
 async function trackListingView(id){
-  try{await db.from("listing_views").insert({listing_id:id,session_id:getSessionId()});}
-  catch(e){}
+  const lid = Number(id);
+  if(!lid) return;
+  const now = Date.now();
+  const last = _viewDedupe.get(lid) || 0;
+  if(now - last < 5000) return; // نفس الإعلان خلال 5 ثوانٍ → تجاهل
+  _viewDedupe.set(lid, now);
+  try{
+    const { error } = await db.from("listing_views").insert({ listing_id: lid, session_id: getSessionId() });
+    if(error) console.error("❌ listing_views insert error:", error);
+  }catch(e){ console.error("❌ trackListingView exception:", e); }
 }
+/* أداة تشخيص سريعة — نفّذها من Console أو من زر الإدارة */
+window.testTracking = async function(){
+  const sid = getSessionId();
+  console.log("🆔 session_id:", sid);
+  const { error: e1 } = await db.from("page_views").insert({ path: "/__test__", referrer: null, session_id: sid });
+  console.log("📥 page_views insert:", e1 ? ("❌ "+e1.message) : "✅ OK");
+  const { data: list, error: le } = await db.from("listings").select("id").eq("status","active").limit(1);
+  if(le) console.log("⚠️ listings select:", le.message);
+  if(list && list[0]){
+    const { error: e2 } = await db.from("listing_views").insert({ listing_id: list[0].id, session_id: sid });
+    console.log("📥 listing_views insert:", e2 ? ("❌ "+e2.message) : "✅ OK");
+  }
+  const { data: stats, error: e3 } = await db.rpc("get_stats");
+  console.log("📊 get_stats:", e3 ? ("❌ "+e3.message) : stats);
+  return "تم الفحص — راجع Console";
+};
 
 async function loadStats(){
   const box=document.getElementById("statsBox");
   if(!box) return;
   box.innerHTML=`<div class="muted">جارٍ التحميل...</div>`;
   const {data,error}=await db.rpc("get_stats");
-  if(error){box.innerHTML=`<div class="empty">تعذر التحميل</div>`;return;}
+  if(error){
+    console.error("get_stats error:", error);
+    box.innerHTML=`<div class="empty">تعذر التحميل: ${escapeHtml(error.message||"")}</div>`;
+    return;
+  }
   const s=data||{};
   const top=(s.top_listings||[]).slice(0,5).map(t=>`#${t.id} ${escapeHtml(t.title||"")} — ${t.views} مشاهدة`).join("<br>");
   const st=Object.entries(s.listings_by_status||{}).map(([k,v])=>`${STATUS_AR[k]||k}: ${v}`).join(" • ");
