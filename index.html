@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d3ff0">
+<meta name="theme-color" content="#171233">
 <title>إعلانك ببساطة | إعلانات مبوبة</title>
 <meta name="description" content="إعلانك ببساطة — انشر إعلانك مجاناً وتصفّح إعلانات الآخرين.">
 <meta property="og:title" content="إعلانك ببساطة">
@@ -67,7 +67,7 @@
   $$;
   ============================================================
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1e1547;--muted:#6f6890;--brand:#6d3ff0;--brand2:#4a24c9;--brand3:#db2777;--brand4:#f59e0b;--paper:#f8f6ff;--line:#e6defa;--white:#fff;--shadow:0 10px 28px #3a1f8a14;--radius:22px;--ok:#0f9d58;--danger:#dc2626}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -256,6 +256,336 @@ body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f6f3ff}
 .price{color:var(--brand2);font-size:19px;font-weight:900}
 .btn-wa{background:linear-gradient(135deg,#2bd26b,#16a34a);box-shadow:0 5px 12px #16a34a40}
 @media(max-width:620px){.hero-art{width:230px;height:175px;margin:auto}.ha{width:118px}.ha b{height:46px;font-size:26px}.c2{right:56px}.c3{right:112px}.thumb{height:145px}.cat{min-width:84px}}
+
+/* ============================================================
+   التصميم الحديث 2026 — طبقة شكل فقط
+   لم تُغيَّر أسماء الـ id ولا دوال JavaScript ولا ربط Supabase
+   ============================================================ */
+:root{
+  --ink:#171233; --muted:#6b7280; --brand:#6d28d9; --brand2:#5b21b6;
+  --deep:#171233; --ora:#f59e0b; --paper:#f4f6fb; --line:#e6e8f0;
+  --shadow:0 12px 32px rgba(23,18,51,.10); --radius:20px;
+}
+html{scroll-padding-top:96px}
+body{
+  font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(720px 340px at 92% -80px,rgba(109,40,217,.10),transparent 60%),
+    radial-gradient(640px 300px at 4% 120px,rgba(245,158,11,.08),transparent 60%),
+    #f4f6fb;
+  color:var(--ink); line-height:1.65;
+}
+h1,h2,h3,.brand strong,.price{font-family:Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif}
+button{border-radius:14px}
+button:active{transform:translateY(1px)}
+::selection{background:#ddd6fe}
+
+/* الشريط العلوي */
+.announcement{background:#171233;color:#e9e5ff;font-size:12.5px;padding:8px 14px;letter-spacing:.1px}
+
+/* الهيدر: أبيض نظيف بدل التدرج الثقيل */
+.header{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(23,18,51,.06)}
+.nav{max-width:1240px;padding:12px 22px}
+.brand{min-width:0}
+.logo{width:50px;height:50px;border-radius:16px;font-size:26px;background:linear-gradient(145deg,#7c3aed,#5b21b6);box-shadow:0 10px 22px rgba(109,40,217,.28)}
+.brand strong{color:var(--ink);font-size:21px;font-weight:900;line-height:1.15}
+.brand small{color:var(--muted);font-size:12px}
+.search{background:#f1f3f8;border:1.5px solid transparent;border-radius:999px;padding:0 16px;min-height:48px}
+.search:focus-within{background:#fff;border-color:#c4b5fd;box-shadow:0 0 0 4px rgba(109,40,217,.12)}
+.search input{font-size:15px}
+.search input::placeholder{color:#9aa1b5}
+.header .btn-soft{background:#f1f3f8;color:#3b3663;border:1px solid var(--line)}
+.header .btn-soft:hover{background:#e9e5ff}
+.btn-soft{background:#f1f3f8;color:#3b3663;border:1px solid var(--line)}
+.btn-soft:hover{background:#e9e5ff}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);box-shadow:0 10px 22px rgba(109,40,217,.25)}
+.btn-primary:hover{background:linear-gradient(135deg,#6d28d9,#4c1d95)}
+.header .btn-primary{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 10px 22px rgba(245,158,11,.30)}
+.header .btn-primary:hover{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.header .btn-primary:after{background:#171233;color:#fff}
+
+/* بانر التطبيق */
+.app-banner{max-width:1240px}
+.app-banner-box{background:linear-gradient(120deg,#171233,#3b2a7a);border-radius:20px;box-shadow:var(--shadow)}
+
+/* الهيرو */
+.hero{max-width:1240px;margin:24px auto 8px}
+.hero-inner{
+  border-radius:30px;min-height:300px;padding:44px 48px;
+  background:
+    radial-gradient(520px 300px at 8% 0%,rgba(245,158,11,.28),transparent 55%),
+    radial-gradient(560px 340px at 96% 110%,rgba(124,58,237,.55),transparent 60%),
+    linear-gradient(125deg,#171233 0%,#2e1a63 58%,#4c1d95 100%);
+  box-shadow:0 24px 48px rgba(23,18,51,.22);
+}
+.hero-inner:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:22px 22px;opacity:.35;pointer-events:none}
+.hero-inner:after{width:300px;height:300px;border:38px solid rgba(255,255,255,.06);left:-110px;bottom:-170px}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fde68a;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.25;font-weight:900;margin:0 0 12px}
+.hero h1 .hl{color:#fbbf24}
+.hero p{color:#ddd6fe;font-size:17px;line-height:1.9;margin:0 0 22px}
+.hero .btn-primary{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 12px 26px rgba(245,158,11,.35);padding:13px 24px;font-size:16px}
+.hero .btn-soft{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);padding:12px 20px;font-size:15px}
+.hero .btn-soft:hover{background:rgba(255,255,255,.22)}
+.hero-trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;color:#c4b5fd;font-size:13.5px;font-weight:600}
+.hero-art{z-index:1}
+.ha{border-radius:20px;box-shadow:0 20px 38px rgba(0,0,0,.30)}
+.ha b{border-radius:14px}
+.ha em{background:#f59e0b}
+
+/* المحتوى والتبويبات */
+.wrap{max-width:1240px;padding:0 22px 64px}
+#userStatusBar{margin-top:16px!important}
+.tabs{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;gap:6px;width:fit-content;max-width:100%;box-shadow:0 6px 18px rgba(23,18,51,.05);margin:14px 0 6px}
+.tab{background:transparent;border:0;border-radius:999px;color:#57517a;padding:10px 20px}
+.tab:not(.active):hover{background:#f1f3f8;border-color:transparent}
+.tab.active{background:var(--ink);color:#fff;box-shadow:0 8px 18px rgba(23,18,51,.22);transform:none}
+
+/* المزايا */
+.benefits{gap:14px;margin:22px 0 6px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:none}
+.benefit span{width:48px;height:48px;border-radius:16px;background:#f3efff;font-size:24px}
+.benefit:nth-child(2) span{background:#e7f8ee}
+.benefit:nth-child(3) span{background:#fff4e0}
+.benefit b{font-size:15px}
+.benefit small{font-size:13px}
+
+/* عناوين الأقسام */
+.section-head{margin:30px 0 12px;align-items:flex-end}
+.section-head h2{font-size:27px;font-weight:900;color:var(--ink);line-height:1.3}
+.section-sub{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+#resultCount:empty,#lostCount:empty{display:none}
+#resultCount,#lostCount{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px;white-space:nowrap}
+
+/* الفئات */
+.categories{gap:10px;padding:6px 2px 14px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.cat{min-width:96px;padding:13px 10px;border:1px solid var(--line);border-radius:20px;background:#fff;color:#3b3663;font-size:13.5px;transition:.18s}
+.cat:hover{border-color:#c4b5fd;transform:translateY(-2px)}
+.cat i{background:#f4f1ff}
+.cat:nth-child(5n+1),.cat:nth-child(5n+2),.cat:nth-child(5n+3),.cat:nth-child(5n+4),.cat:nth-child(5n+5){background:#fff}
+.cat.active{background:linear-gradient(145deg,#7c3aed,#5b21b6);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(109,40,217,.28)}
+.cat.active i{background:rgba(255,255,255,.18)}
+
+/* شريط الفلاتر */
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;gap:8px}
+.toolbar select,.toolbar input[type="search"]{border:1px solid var(--line)!important;background:#f8f9fc!important;border-radius:12px!important;padding:11px 12px!important;font-size:14px;color:var(--ink)}
+.toolbar select{flex:1;min-width:132px}
+.toolbar select:focus,.toolbar input:focus{outline:0;border-color:#a78bfa!important;background:#fff!important;box-shadow:0 0 0 3px rgba(109,40,217,.12)}
+
+/* بطاقات الإعلانات */
+.grid{gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 16px rgba(23,18,51,.05);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(23,18,51,.13)}
+.thumb{height:auto;aspect-ratio:4/3;background:linear-gradient(145deg,#f3efff,#eef2ff)}
+.thumb img{transition:transform .35s}
+.card:hover .thumb img{transform:scale(1.045)}
+.thumb:after{height:44px;background:linear-gradient(transparent,rgba(23,18,51,.22))}
+.badge{top:10px;right:10px;background:rgba(255,255,255,.94);color:#4c1d95;font-size:11.5px;padding:5px 10px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.badge.found{background:#dcfce7;color:#166534}
+.card-body{padding:15px 16px 16px;gap:7px}
+.card-body h3{font-size:16.5px;font-weight:800;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-body>.muted{font-size:13.5px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{color:var(--brand2);font-size:20px;font-weight:900;line-height:1.4}
+.star{background:#fff7e0;color:#92400e;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.verified{background:#e7f8ee;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.card-body .row:last-child{gap:7px;padding-top:8px;border-top:1px solid #f0f1f6}
+.card-body .row:last-child .btn-wa{flex:1;text-align:center;padding:10px 12px;font-size:14px;border-radius:12px}
+.card-body .row:last-child .btn-soft{padding:9px 11px;font-size:13px;border-radius:12px}
+.btn-wa{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 8px 18px rgba(22,163,74,.24)}
+.empty{border:1.5px dashed #cfc6f5;border-radius:22px;padding:52px 20px;font-size:15px;background:#fff}
+
+/* المفقودات */
+.lost-banner{background:linear-gradient(125deg,#0f2e2b,#115e59 60%,#0f766e);border-radius:24px;padding:24px;box-shadow:0 18px 36px rgba(15,94,89,.20);margin-top:18px}
+.lost-banner h2{font-family:Cairo,sans-serif;font-weight:900}
+.lost-banner p{color:#ccfbf1}
+.lost-meta{color:#4b5563}
+
+/* النوافذ والنماذج */
+.modal-backdrop{background:rgba(15,12,38,.58);backdrop-filter:blur(6px)}
+.modal{border:0;border-radius:26px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.32)}
+.modal h2{font-family:Cairo,sans-serif;font-weight:900;font-size:22px}
+.x{background:#f1f3f8;border-radius:12px;width:38px;height:38px;padding:0}
+.field label{font-weight:600;color:#4b4568}
+.field input,.field select,.field textarea{padding:12px 13px;border:1.5px solid var(--line);border-radius:14px;background:#f8f9fc}
+.field input:focus,.field select:focus,.field textarea:focus{background:#fff;border-color:#a78bfa;box-shadow:0 0 0 4px rgba(109,40,217,.12);outline:0}
+.stepper .st i{width:34px;height:34px}
+.stepper .st:not(:last-child):after{top:17px}
+.review,.tips,.next-steps li{background:#f8f7ff;border-color:#e9e5ff;border-radius:16px}
+.kind-btns button{border-radius:18px;background:#f8f9fc;border-color:var(--line);color:#3b3663}
+.hint{border-radius:14px}
+
+/* الإدارة */
+#tab-admin h3{font-family:Cairo,sans-serif;font-weight:800;color:var(--ink);margin-top:30px}
+.adm-tools input,.adm-tools select{border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 12px}
+.list-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px;align-items:center}
+.st-badge{padding:3px 11px}
+
+/* الفوتر */
+footer{background:#14102e;border-top:0;padding:42px 22px 34px;margin-top:10px}
+footer strong{font-family:Cairo,sans-serif;font-size:22px;font-weight:900}
+footer p{color:#b9b3d9}
+.privacy-link{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.toast{background:#171233;border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+
+/* شريط سفلي للجوال مثل التطبيقات */
+.bottom-nav{display:none}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-inner{padding:34px}
+}
+@media(max-width:680px){
+  body{padding-bottom:78px}
+  .announcement{font-size:11.5px;padding:7px 8px}
+  .nav{padding:10px 14px;display:grid;grid-template-columns:1fr auto;grid-template-areas:'brand actions' 'search search';align-items:center;gap:10px;justify-items:stretch}
+  .brand{grid-area:brand}.actions{grid-area:actions}.search{grid-area:search}
+  .brand{justify-self:start;text-align:right}
+  .logo{width:44px;height:44px;border-radius:14px;font-size:23px}
+  .brand strong{font-size:18px}
+  .brand small{display:none}
+  .actions{width:auto;justify-content:flex-end;flex-wrap:nowrap}
+  .actions .btn-soft{padding:9px 11px;font-size:13px}
+  #downloadAppBtn{display:none}
+  .header .btn-primary{display:none}
+  .search{grid-column:1/-1;width:100%;order:initial;min-height:46px}
+  .hero,.wrap,.app-banner{padding-left:14px;padding-right:14px}
+  .hero{margin-top:14px}
+  .hero-inner{min-height:0;padding:28px 22px 24px;border-radius:26px;flex-direction:column;text-align:center}
+  .hero-copy{max-width:none}
+  .hero h1{font-size:32px}
+  .hero p{font-size:15px}
+  .hero .row{justify-content:center;flex-wrap:nowrap}
+  .hero .row button{flex:1;white-space:nowrap;padding:12px 8px;font-size:14.5px}
+  .hero-trust{justify-content:center;gap:10px;font-size:12.5px}
+  .hero-art{width:230px;height:168px;margin:6px auto 0}
+  .ha{width:118px}.ha b{height:46px;font-size:26px}
+  .tabs{width:100%}
+  .tab{flex:1;justify-content:center;padding:10px 8px;font-size:14px}
+  .benefits{grid-template-columns:1fr;gap:10px}
+  .benefit{padding:13px 15px}
+  .section-head h2{font-size:23px}
+  .cat{min-width:84px;padding:11px 8px}
+  .cat i{width:42px;height:42px;font-size:23px}
+  .toolbar select{min-width:calc(50% - 6px)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card{border-radius:18px}
+  .card-body{padding:11px 12px 12px}
+  .card-body h3{font-size:14.5px}
+  .price{font-size:16.5px}
+  .card-body .row:last-child .btn-wa{flex-basis:100%}
+  .card-body .row:last-child .btn-soft{flex:1;padding:8px 4px;font-size:12px}
+  .badge{font-size:10.5px;padding:4px 8px}
+  .modal{border-radius:22px;padding:19px}
+  .bottom-nav{
+    display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:end;
+    position:fixed;right:0;left:0;bottom:0;z-index:35;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);box-shadow:0 -10px 28px rgba(23,18,51,.10);
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav button{background:transparent;color:#7a7594;border-radius:14px;padding:5px 2px;font-size:11.5px;font-weight:700;display:grid;gap:1px;place-items:center}
+  .bottom-nav button span{font-size:20px;line-height:1.15}
+  .bottom-nav button.active{color:var(--brand2)}
+  .bottom-nav .bn-add{
+    width:56px;height:56px;border-radius:50%;justify-self:center;margin-top:-26px;
+    background:linear-gradient(145deg,#fbbf24,#f59e0b);color:#451a03;
+    box-shadow:0 14px 28px rgba(245,158,11,.42);border:4px solid #f4f6fb;
+    font-size:11px;padding:0;
+  }
+  .bottom-nav .bn-add span{font-size:25px;font-weight:900}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+
+/* ===== نمط التطبيق: بنفسجي فاتح + بلاطات أقسام ===== */
+body{background:linear-gradient(180deg,#efeaff 0,#f7f5ff 340px,#f7f5ff 100%)}
+.sy-flag{width:27px;height:18px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.25);vertical-align:-4px;flex:none}
+footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px}
+.header{background:rgba(255,255,255,.94)}
+.logo{background:linear-gradient(145deg,#8b5cf6,#6d28d9)}
+.brand strong{color:#2e1065}
+.menu-btn,.bell-btn{display:none}
+.hero-inner{background:radial-gradient(520px 320px at 6% 110%,rgba(196,181,253,.55),transparent 60%),radial-gradient(420px 260px at 96% -10%,rgba(245,158,11,.20),transparent 55%),linear-gradient(125deg,#3b1470 0%,#5b21b6 55%,#7c3aed 100%)}
+.hero-cart{position:relative;z-index:1;width:280px;height:220px;flex:none;display:grid;place-items:center;font-size:138px;line-height:1;filter:drop-shadow(0 22px 22px rgba(30,10,70,.35))}
+.hero-cart:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.34),rgba(255,255,255,.07) 65%);right:24px;top:-4px}
+.hero-cart .hc-bag{position:absolute;font-size:64px;top:6px;right:34px;transform:rotate(-8deg)}
+.hero-cart .hc-gift{position:absolute;font-size:52px;bottom:12px;left:18px;transform:rotate(9deg)}
+.hero-cart .hc-spark{position:absolute;font-size:34px;top:22px;left:34px}
+.hero-dots{position:absolute;bottom:16px;right:50%;transform:translateX(50%);display:flex;gap:7px;z-index:3}
+.hero-dots button{width:9px;height:9px;border-radius:99px;padding:0;background:rgba(255,255,255,.45);transition:.2s}
+.hero-dots button.active{width:26px;background:#fff}
+.benefits{grid-template-columns:repeat(4,1fr)}
+.benefit:nth-child(4) span{background:#e6f4ff}
+
+/* قسم الخدمات */
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:28px 0 14px}
+.services-head h2{margin:0;font-size:26px;font-weight:900;color:#2e1065;font-family:Cairo,sans-serif}
+.services-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.svc-tile{background:#efeaff;border:1px solid #e3d9ff;border-radius:22px;padding:16px 8px 13px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#2e1065;transition:.18s;min-width:0}
+.svc-tile:hover{background:#e6dcff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(109,40,217,.14)}
+.svc-tile .svc-ico{font-size:34px;line-height:1.25}
+.svc-tile b{font-size:14px;line-height:1.45}
+.svc-tile small{color:#7a7396;font-size:11.5px;line-height:1.55}
+.svc-tile .svc-count{color:#6d28d9;font-weight:800;font-size:11.5px;background:#fff;border-radius:99px;padding:2px 9px}
+.svc-extra{display:none}
+.services-grid.expanded .svc-extra{display:flex}
+.svc-more{display:block;margin:14px auto 0;background:#ede9fe;color:#5b21b6;border:1px solid #ddd0ff;padding:11px 26px;border-radius:999px;font-weight:800}
+.svc-more:hover{background:#e2d6ff}
+.gov-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 4px}
+.gov-row .gov-label{font-weight:800;color:#2e1065;font-size:14px}
+.gov-chip{background:#fff;border:1px solid #e3d9ff;color:#4c1d95;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.gov-chip:hover{background:#6d28d9;color:#fff}
+
+/* المميزة / الأحدث */
+.featured{margin-top:26px}
+.feat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.feat-head h2{margin:0;font-size:24px;font-weight:900;color:#2e1065;font-family:Cairo,sans-serif}
+.feat-all{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px}
+.feat-row{display:flex;gap:13px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.feat-row::-webkit-scrollbar{display:none}
+.feat-card{flex:0 0 196px;background:#fff;border:1px solid #e9e3fb;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(46,16,101,.07);cursor:pointer;text-align:right;padding:0;color:var(--ink)}
+.feat-card .feat-thumb{height:118px;background:linear-gradient(145deg,#f3efff,#e9e2ff);display:grid;place-items:center;font-size:52px;overflow:hidden}
+.feat-card .feat-thumb img{width:100%;height:100%;object-fit:cover}
+.feat-card .feat-body{padding:11px 13px 13px;display:grid;gap:3px}
+.feat-card b{font-size:14.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.feat-card .feat-price{color:#5b21b6;font-weight:900;font-size:16px}
+.feat-card .feat-city{color:#7a7396;font-size:12.5px}
+.cat-count{background:#ede9fe;color:#5b21b6;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}
+.cat.active .cat-count{background:rgba(255,255,255,.22);color:#fff}
+.empty .btn-primary{margin-top:14px}
+.menu-list{display:grid;gap:9px;margin-top:6px}
+.menu-list button,.menu-list a{display:flex;align-items:center;gap:11px;background:#f6f2ff;border:1px solid #e9e1ff;border-radius:16px;padding:14px 16px;font-weight:800;color:#2e1065;text-decoration:none;font-size:15px;text-align:right}
+.menu-list button:hover,.menu-list a:hover{background:#ede4ff}
+
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(4,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){
+  .nav{grid-template-columns:46px 1fr 46px;grid-template-areas:'menu brand bell' 'search search search';padding:10px 14px 12px}
+  .menu-btn{grid-area:menu}.bell-btn{grid-area:bell}
+  .menu-btn,.bell-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #e9e1ff;box-shadow:0 5px 14px rgba(46,16,101,.09);font-size:20px;color:#2e1065;padding:0}
+  .brand{grid-area:brand;justify-self:center;text-align:center}
+  .brand small{display:block;font-size:11px;color:#7c6bb0}
+  .actions{display:none}
+  .search{background:#f0ebff}
+  .hero-cart{width:230px;height:178px;font-size:112px;margin:2px auto 14px}
+  .hero-cart:before{width:185px;height:185px;right:22px}
+  .hero-cart .hc-bag{font-size:50px;right:26px}
+  .hero-cart .hc-gift{font-size:42px}
+  .benefits{grid-template-columns:repeat(2,1fr);gap:10px}
+  .benefit{flex-direction:column;text-align:center;gap:7px;padding:14px 8px}
+  .benefit small{font-size:12px}
+  .services-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+  .svc-tile{padding:13px 4px 11px;border-radius:19px}
+  .svc-tile .svc-ico{font-size:29px}
+  .svc-tile b{font-size:12.5px}
+  .svc-tile small{display:none}
+  .services-head h2{font-size:22px}
+  .feat-card{flex-basis:164px}
+  .bottom-nav{border-radius:24px 24px 0 0;padding-top:9px}
+  .bottom-nav button{position:relative}
+  .bottom-nav button.active:after{content:"";position:absolute;bottom:-3px;right:22%;left:22%;height:3px;border-radius:99px;background:#6d28d9}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -263,12 +593,14 @@ body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f6f3ff}
 <div class="announcement">📢 انشر إعلانك مجاناً &nbsp; • &nbsp; 💬 تواصل مباشر عبر واتساب &nbsp; • &nbsp; الأسعار بالليرة السورية</div>
 
 <header class="header"><div class="nav">
+  <button type="button" class="menu-btn" onclick="openModal('menuModal')" aria-label="القائمة">☰</button>
   <a class="brand" href="#" aria-label="إعلانك ببساطة - الصفحة الرئيسية">
-    <span class="logo" aria-hidden="true">📣</span>
-    <div><strong>إعلانك ببساطة</strong><small>إعلانات مبوبة</small></div>
+    <span class="logo" aria-hidden="true">🛍️</span>
+    <div><strong>إعلانك ببساطة</strong><small>تسوّق وانشر ببساطة</small></div>
   </a>
+  <button type="button" class="bell-btn" onclick="showNewest()" aria-label="أحدث الإعلانات" title="أحدث الإعلانات">🔔</button>
   <label class="search" aria-label="البحث عن الإعلانات">🔎
-    <input id="search" type="search" placeholder="ابحث عن إعلان..." autocomplete="off">
+    <input id="search" type="search" placeholder="ابحث عن سيارة، هاتف، بيت..." autocomplete="off">
   </label>
   <div class="actions">
     <a class="btn-soft app-download-ui" id="downloadAppBtn" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 التطبيق</a>
@@ -292,15 +624,18 @@ body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f6f3ff}
 </div>
 
 <section class="hero"><div class="hero-inner">
-  <div>
-    <h1>إعلانك ببساطة</h1>
-    <p>انشر إعلانك مجاناً، وتصفّح إعلانات الآخرين.<br>تواصل مباشر عبر واتساب... ببساطة.</p>
+  <div class="hero-copy">
+    <span class="hero-eyebrow"><svg class="sy-flag" viewBox="0 0 60 40" role="img" aria-label="علم سوريا الحالي"><rect width="60" height="13.34" fill="#007a3d"/><rect y="13.33" width="60" height="13.34" fill="#ffffff"/><rect y="26.66" width="60" height="13.34" fill="#000000"/><polygon points="17.00,16.60 17.84,18.84 20.23,18.95 18.36,20.44 19.00,22.75 17.00,21.43 15.00,22.75 15.64,20.44 13.77,18.95 16.16,18.84" fill="#ce1126"/><polygon points="30.00,16.60 30.84,18.84 33.23,18.95 31.36,20.44 32.00,22.75 30.00,21.43 28.00,22.75 28.64,20.44 26.77,18.95 29.16,18.84" fill="#ce1126"/><polygon points="43.00,16.60 43.84,18.84 46.23,18.95 44.36,20.44 45.00,22.75 43.00,21.43 41.00,22.75 41.64,20.44 39.77,18.95 42.16,18.84" fill="#ce1126"/></svg> إعلانات مبوبة سورية • النشر مجاني</span>
+    <h1 id="heroTitle">بيع واشترِ، وانشر<br>إعلانك <span class="hl">ببساطة</span></h1>
+    <p id="heroText">تصفّح إعلانات الناس من كل المحافظات، أو انشر إعلانك بدقيقة وتواصل مباشرة عبر واتساب، بدون وسيط.</p>
     <div class="row">
-      <button class="btn-primary" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">تصفّح الإعلانات</button>
-      <a class="btn-soft app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 حمّل تطبيق أندرويد</a>
+      <button class="btn-primary" id="heroMainBtn" onclick="heroMainAction()">+ أضف إعلانك مجاناً</button>
+      <button class="btn-soft" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">تصفّح الإعلانات ↓</button>
     </div>
+    <div class="hero-trust"><span>✓ مراجعة يدوية</span><span>✓ تواصل واتساب مباشر</span><span>✓ نشر بدقيقة</span></div>
   </div>
-  <div class="hero-art" aria-hidden="true"><div class="ha c3"><b>🏠</b><i></i><i></i></div><div class="ha c2"><em>مجاني</em><b>🚗</b><i></i><i></i></div><div class="ha c1"><b>📱</b><i></i><i></i></div></div>
+  <div class="hero-cart" aria-hidden="true">🛒<span class="hc-bag">🛍️</span><span class="hc-gift">🎁</span><span class="hc-spark">✨</span></div>
+  <div class="hero-dots" role="tablist" aria-label="شرائح الواجهة"><button type="button" class="active" onclick="heroSlide(0)" aria-label="شريحة الإعلانات"></button><button type="button" onclick="heroSlide(1)" aria-label="شريحة الخدمات والوظائف"></button><button type="button" onclick="heroSlide(2)" aria-label="شريحة المفقودات"></button></div>
 </div></section>
 
 <main class="wrap">
@@ -317,8 +652,53 @@ body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f6f3ff}
       <div class="benefit"><span>📢</span><div><b>انشر مجاناً</b><small>أضف إعلانك في دقيقة</small></div></div>
       <div class="benefit"><span>💬</span><div><b>تواصل مباشر</b><small>عبر واتساب مع المعلن</small></div></div>
       <div class="benefit"><span>🛡️</span><div><b>مراجعة يدوية</b><small>كل إعلان يُراجع قبل النشر</small></div></div>
+      <div class="benefit"><span>📍</span><div><b>كل سوريا</b><small>14 محافظة سورية</small></div></div>
     </div>
-    <div class="section-head" id="productsTitle"><h2>جميع الإعلانات</h2><span class="muted" id="resultCount"></span></div>
+
+    <div class="services-head" id="servicesTitle">
+      <div><h2>🗂️ كل الخدمات والأقسام</h2><p class="section-sub">كبوس أي قسم لتشوف إعلاناتو، أو انشر فيه إعلانك</p></div>
+      <span class="muted" id="servicesCount">28 قسم</span>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <button type="button" class="svc-tile" onclick="pickService('سيارات')"><span class="svc-ico">🚗</span><b>سيارات</b><small>بيع وشراء سيارات</small><span class="svc-count" data-service-count="سيارات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('عقارات للبيع')"><span class="svc-ico">🏠</span><b>عقارات للبيع</b><small>شقق، بيوت، أراضٍ</small><span class="svc-count" data-service-count="عقارات للبيع">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('عقارات للإيجار')"><span class="svc-ico">🔑</span><b>عقارات للإيجار</b><small>شقق ومحلات للإيجار</small><span class="svc-count" data-service-count="عقارات للإيجار">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('هواتف')"><span class="svc-ico">📱</span><b>هواتف</b><small>موبايلات وملحقاتها</small><span class="svc-count" data-service-count="هواتف">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('خدمات منزلية')"><span class="svc-ico">🛠️</span><b>خدمات منزلية</b><small>سباكة، كهرباء، نقل، تنظيف</small><span class="svc-count" data-service-count="خدمات منزلية">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('أثاث منزلي')"><span class="svc-ico">🛋️</span><b>أثاث منزلي</b><small>كنب، غرف، طاولات</small><span class="svc-count" data-service-count="أثاث منزلي">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('إلكترونيات')"><span class="svc-ico">🔌</span><b>إلكترونيات</b><small>شاشات، صوتيات، كاميرات</small><span class="svc-count" data-service-count="إلكترونيات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('دراجات نارية')"><span class="svc-ico">🏍️</span><b>دراجات نارية</b><small>دراجات وسكوتر</small><span class="svc-count" data-service-count="دراجات نارية">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('كمبيوتر ولابتوب')"><span class="svc-ico">💻</span><b>كمبيوتر ولابتوب</b><small>أجهزة وملحقات</small><span class="svc-count" data-service-count="كمبيوتر ولابتوب">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('ملابس وأزياء')"><span class="svc-ico">👕</span><b>ملابس وأزياء</b><small>رجالي ونسائي</small><span class="svc-count" data-service-count="ملابس وأزياء">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('طلب موظفين')"><span class="svc-ico">👥</span><b>طلب موظفين</b><small>أصحاب عمل يطلبون موظفين</small><span class="svc-count" data-service-count="طلب موظفين">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile" onclick="pickService('طلب وظيفة')"><span class="svc-ico">🙋</span><b>طلب وظيفة</b><small>باحثون عن عمل</small><span class="svc-count" data-service-count="طلب وظيفة">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('قطع غيار سيارات')"><span class="svc-ico">⚙️</span><b>قطع غيار سيارات</b><small>قطع وإكسسوارات</small><span class="svc-count" data-service-count="قطع غيار سيارات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('أجهزة منزلية')"><span class="svc-ico">🧺</span><b>أجهزة منزلية</b><small>برادات، غسالات، مكيفات</small><span class="svc-count" data-service-count="أجهزة منزلية">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('خدمات مهنية')"><span class="svc-ico">💼</span><b>خدمات مهنية</b><small>تصميم، محاسبة، ترجمة</small><span class="svc-count" data-service-count="خدمات مهنية">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('تعليم ودورات')"><span class="svc-ico">🎓</span><b>تعليم ودورات</b><small>دروس ودورات تدريب</small><span class="svc-count" data-service-count="تعليم ودورات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('صحة وجمال')"><span class="svc-ico">💄</span><b>صحة وجمال</b><small>صالونات وعناية</small><span class="svc-count" data-service-count="صحة وجمال">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('مطاعم وطعام')"><span class="svc-ico">🍽️</span><b>مطاعم وطعام</b><small>مطاعم وحلويات</small><span class="svc-count" data-service-count="مطاعم وطعام">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('أحذية وحقائب')"><span class="svc-ico">👜</span><b>أحذية وحقائب</b><small>أحذية وشنط ومحافظ</small><span class="svc-count" data-service-count="أحذية وحقائب">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('ذهب ومجوهرات')"><span class="svc-ico">💍</span><b>ذهب ومجوهرات</b><small>ذهب وفضة وإكسسوار</small><span class="svc-count" data-service-count="ذهب ومجوهرات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('ساعات ونظارات')"><span class="svc-ico">⌚</span><b>ساعات ونظارات</b><small>ساعات ونظارات شمسية</small><span class="svc-count" data-service-count="ساعات ونظارات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('أطفال وألعاب')"><span class="svc-ico">🧸</span><b>أطفال وألعاب</b><small>ملابس وألعاب أطفال</small><span class="svc-count" data-service-count="أطفال وألعاب">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('رياضة ولياقة')"><span class="svc-ico">🏋️</span><b>رياضة ولياقة</b><small>معدات ودراجات هوائية</small><span class="svc-count" data-service-count="رياضة ولياقة">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('حيوانات وطيور')"><span class="svc-ico">🐾</span><b>حيوانات وطيور</b><small>قطط وكلاب وعصافير</small><span class="svc-count" data-service-count="حيوانات وطيور">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('زراعة ومعدات')"><span class="svc-ico">🚜</span><b>زراعة ومعدات</b><small>جرارات وبذار وأسمدة</small><span class="svc-count" data-service-count="زراعة ومعدات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('بناء ومواد بناء')"><span class="svc-ico">🧱</span><b>بناء ومواد بناء</b><small>حديد وإسمنت ودهانات</small><span class="svc-count" data-service-count="بناء ومواد بناء">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('مشاريع ومحلات')"><span class="svc-ico">🏪</span><b>مشاريع ومحلات</b><small>محلات ومشاريع وشراكة</small><span class="svc-count" data-service-count="مشاريع ومحلات">انشر أول إعلان</span></button>
+      <button type="button" class="svc-tile svc-extra" onclick="pickService('أخرى')"><span class="svc-ico">📦</span><b>أخرى</b><small>أي شي تاني</small><span class="svc-count" data-service-count="أخرى">انشر أول إعلان</span></button>
+    </div>
+    <button type="button" class="svc-more" id="svcMoreBtn" aria-expanded="false" onclick="toggleServices()">عرض كل الأقسام (28) ↓</button>
+    <div class="gov-row"><span class="gov-label">📍 تصفّح حسب المحافظة:</span><button type="button" class="gov-chip" onclick="pickCity('حلب')">حلب</button><button type="button" class="gov-chip" onclick="pickCity('دمشق')">دمشق</button><button type="button" class="gov-chip" onclick="pickCity('ريف دمشق')">ريف دمشق</button><button type="button" class="gov-chip" onclick="pickCity('حمص')">حمص</button><button type="button" class="gov-chip" onclick="pickCity('حماة')">حماة</button><button type="button" class="gov-chip" onclick="pickCity('اللاذقية')">اللاذقية</button><button type="button" class="gov-chip" onclick="pickCity('طرطوس')">طرطوس</button><button type="button" class="gov-chip" onclick="pickCity('إدلب')">إدلب</button><button type="button" class="gov-chip" onclick="pickCity('درعا')">درعا</button><button type="button" class="gov-chip" onclick="pickCity('السويداء')">السويداء</button><button type="button" class="gov-chip" onclick="pickCity('القنيطرة')">القنيطرة</button><button type="button" class="gov-chip" onclick="pickCity('دير الزور')">دير الزور</button><button type="button" class="gov-chip" onclick="pickCity('الرقة')">الرقة</button><button type="button" class="gov-chip" onclick="pickCity('الحسكة')">الحسكة</button></div>
+
+    <section class="featured" id="featuredBox" style="display:none">
+      <div class="feat-head"><h2 id="featuredTitle">⭐ إعلانات مميزة</h2>
+      <button type="button" class="feat-all" onclick="showAllAds()">عرض الكل ←</button></div>
+      <div class="feat-row" id="featuredRow"></div>
+    </section>
+
+    <div class="section-head" id="productsTitle"><div><h2>جميع الإعلانات</h2><p class="section-sub">اختر فئة، أو صفِّ حسب المدينة والسعر</p></div><span class="muted" id="resultCount"></span></div>
     <div class="categories" id="categories"></div>
     <div class="toolbar">
       <select id="cityFilter"><option value="">كل المدن</option></select>
@@ -396,13 +776,36 @@ body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f6f3ff}
   </section>
 </main>
 
+<nav class="bottom-nav" aria-label="التنقل السريع">
+  <button type="button" data-tab="market" class="active" onclick="switchTab('market');window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>الرئيسية</button>
+  <button type="button" data-tab="lost" onclick="switchTab('lost');window.scrollTo({top:0,behavior:'smooth'})"><span>🔎</span>المفقودات</button>
+  <button type="button" class="bn-add" onclick="openListingModal()" aria-label="أضف إعلانك"><span>+</span>أضف</button>
+  <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('search').focus(),450)"><span>⌕</span>بحث</button>
+  <button type="button" onclick="openAdminLogin()"><span>⚙️</span>الإدارة</button>
+</nav>
+
+
 <footer>
-  <strong>إعلانك ببساطة</strong>
+  <strong><svg class="sy-flag" viewBox="0 0 60 40" role="img" aria-label="علم سوريا الحالي"><rect width="60" height="13.34" fill="#007a3d"/><rect y="13.33" width="60" height="13.34" fill="#ffffff"/><rect y="26.66" width="60" height="13.34" fill="#000000"/><polygon points="17.00,16.60 17.84,18.84 20.23,18.95 18.36,20.44 19.00,22.75 17.00,21.43 15.00,22.75 15.64,20.44 13.77,18.95 16.16,18.84" fill="#ce1126"/><polygon points="30.00,16.60 30.84,18.84 33.23,18.95 31.36,20.44 32.00,22.75 30.00,21.43 28.00,22.75 28.64,20.44 26.77,18.95 29.16,18.84" fill="#ce1126"/><polygon points="43.00,16.60 43.84,18.84 46.23,18.95 44.36,20.44 45.00,22.75 43.00,21.43 41.00,22.75 41.64,20.44 39.77,18.95 42.16,18.84" fill="#ce1126"/></svg>إعلانك ببساطة</strong>
   <p>انشر إعلانك مجاناً — تواصل مباشر عبر واتساب</p>
   <small>الأسعار بالليرة السورية • مراجعة يدوية لكل إعلان</small><br>
   <a class="privacy-link app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 تحميل تطبيق أندرويد</a>
   <a class="privacy-link" href="#" id="privacyBtn">سياسة الخصوصية</a>
 </footer>
+
+
+<div id="menuModal" class="modal-backdrop"><div class="modal">
+  <div class="modal-head"><h2>القائمة</h2><button class="x" onclick="closeModal('menuModal')">✕</button></div>
+  <div class="menu-list">
+    <button type="button" onclick="closeModal('menuModal');switchTab('market');window.scrollTo({top:0,behavior:'smooth'})">🏠 الرئيسية والإعلانات</button>
+    <button type="button" onclick="closeModal('menuModal');document.getElementById('servicesTitle').scrollIntoView({behavior:'smooth'})">🗂️ كل الخدمات والأقسام</button>
+    <button type="button" onclick="closeModal('menuModal');openListingModal()">➕ أضف إعلانك مجاناً</button>
+    <button type="button" onclick="closeModal('menuModal');switchTab('lost');window.scrollTo({top:0,behavior:'smooth'})">🔎 المفقودات والموجودات</button>
+    <a class="app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 تحميل تطبيق أندرويد</a>
+    <button type="button" onclick="closeModal('menuModal');openAdminLogin()">⚙️ الإدارة</button>
+    <button type="button" onclick="closeModal('menuModal');openModal('privacyOverlay')">🔒 سياسة الخصوصية</button>
+  </div>
+</div></div>
 
 <div id="adminLoginModal" class="modal-backdrop"><div class="modal">
   <div class="modal-head"><h2>دخول الإدارة</h2><button class="x" onclick="closeModal('adminLoginModal')">✕</button></div>
@@ -697,14 +1100,7 @@ async function saveAdminWA(newPhone){
   ADMIN_WA = clean.replace("+","").replace(/\D/g,"");
 }
 
-if (!window.supabase) {
-  document.addEventListener("DOMContentLoaded", () => {
-    const g = document.getElementById("listingsGrid");
-    if (g) g.innerHTML = '<div class="empty">تعذر الاتصال بالخدمة.</div>';
-  });
-  throw new Error("Supabase library failed to load");
-}
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 let currentUser = null, currentProfile = null;
 let listings = [], categories = [], neighborhoodsByCity = {}, activeCat = "الكل";
@@ -766,6 +1162,9 @@ function lostDaysLeft(l){const e=lostExpiry(l);return e===null?null:Math.ceil((e
 function fmtDay(d){try{return new Date(d).toLocaleDateString("ar-SY",{day:"numeric",month:"long",year:"numeric"});}catch(e){return d;}}
 const SITE_URL=/^https?:/.test(location.protocol)?location.origin+location.pathname:"";
 const TYPES_JOB=["طلب موظفين","طلب وظيفة"];
+const DEFAULT_CATS=["سيارات", "عقارات للبيع", "عقارات للإيجار", "هواتف", "خدمات منزلية", "أثاث منزلي", "إلكترونيات", "دراجات نارية", "كمبيوتر ولابتوب", "ملابس وأزياء", "طلب موظفين", "طلب وظيفة", "قطع غيار سيارات", "أجهزة منزلية", "خدمات مهنية", "تعليم ودورات", "صحة وجمال", "مطاعم وطعام", "أحذية وحقائب", "ذهب ومجوهرات", "ساعات ونظارات", "أطفال وألعاب", "رياضة ولياقة", "حيوانات وطيور", "زراعة ومعدات", "بناء ومواد بناء", "مشاريع ومحلات", "أخرى"];
+const TYPES_NO_CONDITION=["عقارات للبيع","عقارات للإيجار","خدمات منزلية","خدمات مهنية","تعليم ودورات","صحة وجمال","مطاعم وطعام","مشاريع ومحلات","طلب موظفين","طلب وظيفة"];
+
 const STATUS_AR={active:"نشط",pending:"قيد المراجعة",sold:"مباع"};
 const LOST_STATUS_AR={active:"نشط",pending:"قيد المراجعة",resolved:"تم الحل"};
 const LOST_CATS=[
@@ -773,7 +1172,7 @@ const LOST_CATS=[
   {name:"هواتف وإلكترونيات",emoji:"📱"},{name:"محافظ ومفاتيح",emoji:"🔑"},{name:"سيارات ودراجات",emoji:"🚗"},
   {name:"حقائب وملابس",emoji:"🎒"},{name:"ذهب ومجوهرات",emoji:"💍"},{name:"أخرى",emoji:"📦"}
 ];
-const CITIES=["حلب","دمشق","حمص","حماة","اللاذقية","طرطوس"];
+const CITIES=["حلب", "دمشق", "ريف دمشق", "حمص", "حماة", "اللاذقية", "طرطوس", "إدلب", "درعا", "السويداء", "القنيطرة", "دير الزور", "الرقة", "الحسكة"];
 const LOST_COLS="id,created_at,kind,category,title,description,features,event_date,city,neighborhood,place,whatsapp,contact_name,reward,image_url,status,priority,approved_at,expires_at,resolved_at";
 
 function friendlyDbError(err){
@@ -799,11 +1198,13 @@ async function switchTab(tab){
     if(el) el.style.display=t===tab?"block":"none";
   }
   document.querySelectorAll(".tabs .tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll(".bottom-nav button[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   if(tab==="admin") await loadAdmin();
 }
 
 function openAdminLogin(){if(isAdmin()){switchTab("admin");return;}document.getElementById("adminEmail").value="";document.getElementById("adminPass").value="";openModal("adminLoginModal");}
 async function adminLoginSubmit(){
+  if(!dbReady()) return;
   const email=document.getElementById("adminEmail").value.trim();
   const password=document.getElementById("adminPass").value;
   if(!email||!password) return notify("أدخل البريد وكلمة المرور");
@@ -870,8 +1271,9 @@ function updateAuthUI(){
 
 async function loadCategories(){
   const {data,error}=await db.from("categories").select("id,name,active").order("name");
-  if(error){categories=[];return;}
-  categories=(data||[]).filter(c=>c.active!==false);
+  const dbCats=error?[]:(data||[]).filter(c=>c.active!==false);
+  const inactive=new Set(error?[]:(data||[]).filter(c=>c.active===false).map(c=>c.name));
+  categories=[...DEFAULT_CATS.filter(n=>!inactive.has(n)).map(name=>({name})),...dbCats.filter(c=>!DEFAULT_CATS.includes(c.name))];
   const typeSel=document.getElementById("lType");
   const current=typeSel.value;
   typeSel.innerHTML='<option value="">اختر النوع</option>'+categories.map(c=>`<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
@@ -886,9 +1288,8 @@ async function loadCategories(){
 
 async function loadNeighborhoods(){
   const {data,error}=await db.from("neighborhoods").select("city,name").order("name");
-  if(error) return;
   neighborhoodsByCity={};
-  (data||[]).forEach(n=>{if(!neighborhoodsByCity[n.city]) neighborhoodsByCity[n.city]=[];neighborhoodsByCity[n.city].push(n.name);});
+  if(!error)(data||[]).forEach(n=>{if(!neighborhoodsByCity[n.city]) neighborhoodsByCity[n.city]=[];neighborhoodsByCity[n.city].push(n.name);});
   const citySel=document.getElementById("lCity");
   const current=citySel.value;
   citySel.innerHTML='<option value="">اختر المدينة</option>'+CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
@@ -918,8 +1319,9 @@ function onNeighborhoodChange(){
 function onTypeChange(){
   const type=document.getElementById("lType").value;
   const cw=document.getElementById("lConditionWrap"),pl=document.getElementById("lPriceLabel"),pi=document.getElementById("lPrice");
-  if(TYPES_JOB.includes(type)){cw.style.display="none";pl.textContent="الراتب (اختياري)";pi.placeholder="1500000";}
-  else{cw.style.display="grid";pl.textContent="السعر (ل.س)";pi.placeholder="0";}
+  cw.style.display=TYPES_NO_CONDITION.includes(type)?"none":"grid";
+  if(TYPES_JOB.includes(type)){pl.textContent="الراتب (اختياري)";pi.placeholder="1500000";}
+  else{pl.textContent=TYPES_NO_CONDITION.includes(type)?"السعر / الأجرة (ل.س)":"السعر (ل.س)";pi.placeholder="0";}
 }
 
 function shareAd(id){
@@ -956,20 +1358,25 @@ async function loadListings(){
   const grid=document.getElementById("listingsGrid");
   if(grid) grid.innerHTML=`<div class="empty">جارٍ التحميل...</div>`;
   const {data,error}=await db.from("listings").select("*").order("created_at",{ascending:false});
-  if(error){if(grid) grid.innerHTML=`<div class="empty">تعذر التحميل.</div>`;notify("تعذر: "+error.message);return;}
+  if(error){if(grid) grid.innerHTML=`<div class="empty">تعذر التحميل.</div>`;renderCats();renderFeatured();notify("تعذر: "+error.message);return;}
   listings=data||[];
-  renderCats();renderMarket();
+  renderCats();renderMarket();renderFeatured();
 }
 function catIcon(n){
-  const m=[["الكل","🧭"],["عقار|شقق|أراض|اراض","🏠"],["سيار","🚗"],["دراج","🏍️"],["وظيف|عمل","💼"],["موبايل|هاتف|جوال","📱"],["كمبيوتر|لابتوب","💻"],["إلكترون|الكترون","🔌"],["أثاث|اثاث|منزل","🛋️"],["ملابس|أزياء","👕"],["حيوان","🐾"],["خدم","🛠️"],["مطعم|طعام|أغذية","🍽️"],["تعليم|دورات","🎓"],["سياحة|سفر","✈️"]];
+  const m=[["الكل","🧭"],["قطع غيار","⚙️"],["عقارات للإيجار|إيجار","🔑"],["عقار|شقق|أراض|اراض","🏠"],["سيار","🚗"],["دراجات نارية|دراج","🏍️"],["طلب موظفين","👥"],["طلب وظيفة","🙋"],["وظيف|عمل","💼"],["هواتف|موبايل|هاتف|جوال","📱"],["كمبيوتر|لابتوب","💻"],["أجهزة منزلية","🧺"],["إلكترون|الكترون","🔌"],["أثاث|اثاث","🛋️"],["أحذية|حقائب","👜"],["ملابس|أزياء","👕"],["ذهب|مجوهرات","💍"],["ساعات|نظارات","⌚"],["أطفال|ألعاب","🧸"],["رياضة|لياقة","🏋️"],["حيوان|طيور","🐾"],["زراعة","🚜"],["بناء","🧱"],["خدمات منزلية","🛠️"],["خدم","💼"],["مطعم|طعام|أغذية","🍽️"],["تعليم|دورات","🎓"],["صحة|جمال","💄"],["مشاريع|محلات","🏪"],["سياحة|سفر","✈️"],["أخرى","📦"]];
   for(const [k,v] of m){ if(new RegExp(k).test(n)) return v; }
   return "🏷️";
 }
 function renderCats(){
-  const cats=["الكل",...new Set(listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin())).map(l=>l.listing_type).filter(Boolean))];
+  const visible=listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
+  const fromListings=[...new Set(visible.map(l=>l.listing_type).filter(Boolean))];
+  const fromDb=(categories||[]).map(c=>c.name).filter(Boolean);
+  const cats=["الكل",...DEFAULT_CATS,...fromListings.filter(c=>!DEFAULT_CATS.includes(c)),...fromDb.filter(c=>!DEFAULT_CATS.includes(c)&&!fromListings.includes(c))];
   if(!cats.includes(activeCat)) activeCat="الكل";
-  document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?"active":""}" data-cat="${escapeHtml(c)}"><i>${catIcon(c)}</i>${escapeHtml(c)}</button>`).join("");
-  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderCats();renderMarket();});
+  const countOf=c=>visible.filter(l=>l.listing_type===c).length;
+  document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?"active":""}" data-cat="${escapeHtml(c)}"><i>${catIcon(c)}</i>${escapeHtml(c)}${c!=="الكل"&&countOf(c)?`<small class="cat-count">${countOf(c)}</small>`:""}</button>`).join("");
+  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;document.getElementById("typeFilter").value="";renderCats();renderMarket();});
+  updateServiceCounts();
 }
 function renderMarket(){
   const q=document.getElementById("search").value.trim().toLowerCase();
@@ -992,7 +1399,9 @@ function renderMarket(){
   else if(sort==="high") filtered.sort((a,b)=>Number(b.price)-Number(a.price));
   document.getElementById("resultCount").textContent=filtered.length+" إعلان";
   const box=document.getElementById("listingsGrid");
-  if(!filtered.length){box.innerHTML=`<div class="empty">لا توجد إعلانات.</div>`;return;}
+  if(!filtered.length){box.innerHTML=activeCat!=="الكل"
+    ?`<div class="empty">📭 لا إعلانات بعد في قسم «${escapeHtml(activeCat)}».<br>كن أول من ينشر فيه!<br><button class="btn-primary" data-cat="${escapeHtml(activeCat)}" onclick="publishInCategory(this.dataset.cat)">+ انشر إعلانك في ${escapeHtml(activeCat)}</button></div>`
+    :`<div class="empty">📭 لا توجد إعلانات مطابقة. جرّب تغيير البحث أو الفلاتر، أو انشر إعلانك مجاناً.<br><button class="btn-primary" onclick="openListingModal()">+ أضف إعلانك</button></div>`;return;}
   box.innerHTML=filtered.map(l=>{
     const img=safeImageUrl(l.image_url);
     const wa=waLink(l.whatsapp||l.seller_phone);
@@ -1066,7 +1475,7 @@ function getFormData(){
     type,isJob,
     title:document.getElementById("lTitle").value.trim(),
     price:Math.max(0,Math.round(Number(document.getElementById("lPrice").value)||0)),
-    condition:isJob?"na":document.getElementById("lCondition").value,
+    condition:TYPES_NO_CONDITION.includes(type)?"na":document.getElementById("lCondition").value,
     description:document.getElementById("lDesc").value.trim(),
     city:document.getElementById("lCity").value,
     neighborhood:sel==="__other__"?document.getElementById("lNeighborhoodOther").value.trim():sel,
@@ -1079,7 +1488,7 @@ function renderReview(){
   const d=getFormData();
   const rows=[
     ["النوع",d.type],["العنوان",d.title],[d.isJob?"الراتب":"السعر",formatPrice(d.price)],
-    d.isJob?null:["الحالة",d.condition==="new"?"جديد":"مستعمل"],
+    d.condition==="na"?null:["الحالة",d.condition==="new"?"جديد":"مستعمل"],
     ["الموقع",d.city+" - "+d.neighborhood],["واتساب",d.whatsapp],
     d.sellerName?["المعلن",d.sellerName]:null,
     d.description?["الوصف",d.description.slice(0,90)+(d.description.length>90?"…":"")]:null,
@@ -1119,6 +1528,7 @@ async function uploadSingleListingImage(file,folder="listings"){
 }
 async function submitListing(btn){
   if(btn.disabled) return;
+  if(!dbReady()) return;
   const e1=validateStep(1)||validateStep(2);
   if(e1){setStep(validateStep(1)?1:2);return notify(e1);}
   const d=getFormData();
@@ -1162,7 +1572,7 @@ async function actuallySaveListing(d){
       "📢 طلب نشر إعلان جديد",
       `رقم الطلب: #${orderId}`, `النوع: ${d.type}`, `العنوان: ${d.title}`,
       `${d.isJob?"الراتب":"السعر"}: ${formatPrice(d.price)}`,
-      d.isJob?null:`الحالة: ${condLabel}`,
+      d.condition==="na"?null:`الحالة: ${condLabel}`,
       `المدينة: ${d.city}`, `الحي: ${d.neighborhood}`,
       d.sellerName?`اسم المعلن: ${d.sellerName}`:null,
       d.description?`الوصف: ${d.description}`:null,
@@ -1398,6 +1808,7 @@ async function adminDeleteCat(id){
 function openLostReport(id){reportKind="lost";document.getElementById("repListingId").value=id;openModal("reportModal");}
 function openReportModal(id){reportKind="listing";document.getElementById("repListingId").value=id;openModal("reportModal");}
 async function submitReport(){
+  if(!dbReady()) return;
   const lid=Number(document.getElementById("repListingId").value);
   const rn=document.getElementById("repName").value.trim();
   const rp=document.getElementById("repPhone").value.trim();
@@ -1732,6 +2143,7 @@ function genLostCode(){
 }
 async function submitLost(btn){
   if(btn.disabled) return;
+  if(!dbReady()) return;
   const e=lwValidate(1)||lwValidate(2)||lwValidate(3);
   if(e){lwSet(lwValidate(1)?1:lwValidate(2)?2:3);return notify(e);}
   const d=lwData();
@@ -1889,6 +2301,124 @@ function openLostNotify(id){
   openModal("lostNotifyModal");
 }
 
+
+
+function dbReady(){
+  if(db) return true;
+  notify("تعذر الاتصال بالخدمة، حدّث الصفحة وحاول مجدداً");
+  return false;
+}
+function fillCategorySelects(names){
+  const typeSel=document.getElementById("lType"),tf=document.getElementById("typeFilter"),et=document.getElementById("eType");
+  const cur=typeSel.value,tfv=tf.value;
+  typeSel.innerHTML='<option value="">اختر النوع</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+  typeSel.value=cur;
+  tf.innerHTML='<option value="">كل الأنواع</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+  tf.value=tfv;
+  if(et) et.innerHTML=names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+}
+function fillCitySelects(){
+  const citySel=document.getElementById("lCity"),cf=document.getElementById("cityFilter"),ec=document.getElementById("eCity");
+  const cur=citySel.value,cfv=cf.value;
+  citySel.innerHTML='<option value="">اختر المدينة</option>'+CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
+  citySel.value=cur;
+  cf.innerHTML='<option value="">كل المدن</option>'+CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
+  cf.value=cfv;
+  if(ec) ec.innerHTML=CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
+  fillLostSelects();
+}
+
+function updateServiceCounts(){
+  const visible=listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
+  document.querySelectorAll("[data-service-count]").forEach(el=>{
+    const n=visible.filter(l=>l.listing_type===el.dataset.serviceCount).length;
+    el.textContent=n?n+" إعلان":"انشر أول إعلان";
+  });
+}
+function pickService(name){
+  switchTab("market");
+  activeCat=name;
+  document.getElementById("typeFilter").value="";
+  renderCats();renderMarket();
+  document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"});
+}
+function pickCity(city){
+  switchTab("market");
+  const sel=document.getElementById("cityFilter");
+  if(![...sel.options].some(o=>o.value===city)){const o=document.createElement("option");o.value=city;o.textContent=city;sel.appendChild(o);}
+  sel.value=city;renderMarket();
+  document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"});
+  notify("إعلانات "+city);
+}
+function toggleServices(){
+  const grid=document.getElementById("servicesGrid"),btn=document.getElementById("svcMoreBtn");
+  const open=grid.classList.toggle("expanded");
+  btn.setAttribute("aria-expanded",open);
+  btn.textContent=open?"عرض أقل ↑":"عرض كل الأقسام ("+DEFAULT_CATS.length+") ↓";
+  if(!open) document.getElementById("servicesTitle").scrollIntoView({behavior:"smooth"});
+}
+function publishInCategory(name){
+  openListingModal();
+  const sel=document.getElementById("lType");
+  if(![...sel.options].some(o=>o.value===name)){const o=document.createElement("option");o.value=name;o.textContent=name;sel.appendChild(o);}
+  sel.value=name;onTypeChange();
+}
+function showAllAds(){
+  switchTab("market");
+  activeCat="الكل";
+  ["search","cityFilter","typeFilter","conditionFilter"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("sort").value="default";
+  renderCats();renderMarket();
+  document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"});
+}
+function showNewest(){
+  showAllAds();notify("🔔 أحدث الإعلانات");
+}
+function goToAd(id){
+  showAllAds();
+  setTimeout(()=>{
+    const el=document.getElementById("ad-"+id);
+    if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
+  },350);
+}
+function renderFeatured(){
+  const box=document.getElementById("featuredBox"),row=document.getElementById("featuredRow");
+  if(!box||!row) return;
+  const visible=listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
+  const starred=visible.filter(l=>Number(l.priority)>0);
+  const list=(starred.length?starred:visible).slice(0,10);
+  if(!list.length){box.style.display="none";row.innerHTML="";return;}
+  document.getElementById("featuredTitle").textContent=starred.length?"⭐ إعلانات مميزة":"🆕 أحدث الإعلانات";
+  box.style.display="block";
+  row.innerHTML=list.map(l=>{
+    const img=safeImageUrl(l.image_url);
+    return `<button type="button" class="feat-card" onclick="goToAd(${l.id})">
+      <span class="feat-thumb">${img?`<img src="${img}" alt="${escapeHtml(l.title)}" loading="lazy">`:catIcon(l.listing_type||"")}</span>
+      <span class="feat-body"><b>${escapeHtml(l.title)}</b>
+      <span class="feat-price">${formatPrice(l.price)}</span>
+      <span class="feat-city">📍 ${escapeHtml([l.city,l.neighborhood].filter(Boolean).join(" - "))}</span></span>
+    </button>`;
+  }).join("");
+}
+let heroIdx=0;
+const HERO_SLIDES=[
+  {t:'بيع واشترِ، وانشر<br>إعلانك <span class="hl">ببساطة</span>',p:"تصفّح إعلانات الناس من كل المحافظات، أو انشر إعلانك بدقيقة وتواصل مباشرة عبر واتساب، بدون وسيط.",b:"+ أضف إعلانك مجاناً"},
+  {t:'بدك صنايعي أو شغل؟<br><span class="hl">الخدمات والوظائف</span> هون',p:"سباكة، كهرباء، نقل، تعليم، طلب موظفين وطلب وظيفة... كل الخدمات بمكان واحد وبتواصل واتساب مباشر.",b:"🛠️ تصفّح الخدمات"},
+  {t:'فقدت شي أو لقيت شي؟<br><span class="hl">المفقودات</span> بتساعدك',p:"انشر بلاغ مفقود أو موجود مجاناً ليصل لأكبر عدد من الناس، مع مراجعة يدوية لكل بلاغ.",b:"🔎 افتح المفقودات"}
+];
+function heroSlide(i){
+  heroIdx=i;
+  document.getElementById("heroTitle").innerHTML=HERO_SLIDES[i].t;
+  document.getElementById("heroText").textContent=HERO_SLIDES[i].p;
+  document.getElementById("heroMainBtn").textContent=HERO_SLIDES[i].b;
+  document.querySelectorAll(".hero-dots button").forEach((d,j)=>d.classList.toggle("active",j===i));
+}
+function heroMainAction(){
+  if(heroIdx===1){document.getElementById("servicesTitle").scrollIntoView({behavior:"smooth"});return;}
+  if(heroIdx===2){switchTab("lost");window.scrollTo({top:0,behavior:"smooth"});return;}
+  openListingModal();
+}
+
 async function init(){
   initAndroidAppUI();
   document.getElementById("privacyBtn").onclick=(e)=>{e.preventDefault();openModal("privacyOverlay");};
@@ -1896,6 +2426,16 @@ async function init(){
   ["cityFilter","typeFilter","conditionFilter","sort"].forEach(id=>document.getElementById(id).addEventListener("change",renderMarket));
   ["lostKindFilter","lostCatFilter","lostCityFilter","lostStatusFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderLost));
   document.getElementById("lostSearch").addEventListener("input",renderLost);
+  categories=DEFAULT_CATS.map(name=>({name}));
+  fillCategorySelects(DEFAULT_CATS);
+  fillCitySelects();
+  renderCats();
+  if(!db){
+    const g=document.getElementById("listingsGrid");
+    if(g) g.innerHTML='<div class="empty">⚠️ تعذر الاتصال بالخدمة حالياً.<br>الأقسام والمحافظات ظاهرة، وجرّب تحديث الصفحة بعد شوي.<br><button class="btn-primary" onclick="location.reload()">🔄 تحديث الصفحة</button></div>';
+    notify("تعذر الاتصال بالخدمة");
+    return;
+  }
   await refreshSession();
   await loadCategories();
   await loadNeighborhoods();
@@ -1906,7 +2446,7 @@ async function init(){
   trackPageView();
   if(location.hash.includes("type=recovery")) openModal("newPassModal");
 }
-db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY") openModal("newPassModal");});
+if(db) db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY") openModal("newPassModal");});
 init();
 </script>
 </body>
