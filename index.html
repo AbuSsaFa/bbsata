@@ -1,6 +1,27 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171233">
@@ -497,7 +518,6 @@ footer p{color:#b9b3d9}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-
 /* ===== نمط التطبيق: بنفسجي فاتح + بلاطات أقسام ===== */
 body{background:linear-gradient(180deg,#efeaff 0,#f7f5ff 340px,#f7f5ff 100%)}
 .sy-flag{width:27px;height:18px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.25);vertical-align:-4px;flex:none}
@@ -588,7 +608,6 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="announcement">📢 انشر إعلانك مجاناً &nbsp; • &nbsp; 💬 تواصل مباشر عبر واتساب &nbsp; • &nbsp; الأسعار بالليرة السورية</div>
@@ -746,16 +765,6 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
     <button class="btn-soft" onclick="loadStats()" style="margin-top:8px">🔄 تحديث الإحصائيات</button>
     <button class="btn-soft" onclick="window.testTracking && window.testTracking()" style="margin-top:8px">🧪 فحص التتبع (Console)</button>
 
-
-    <h3 style="margin-top:26px;">📥 استيراد إعلانات من إكسل</h3>
-    <p class="muted">كل صف بالملف = إعلان واحد. بينزلوا "قيد المراجعة" وبتراجعيهم تحت قبل النشر.</p>
-    <div class="adm-tools">
-      <input id="admExcelFile" type="file" accept=".xlsx,.xls,.csv" style="flex:2">
-      <button class="btn-primary" id="admExcelBtn" onclick="adminImportExcel()">استيراد</button>
-      <button class="btn-soft" onclick="adminDownloadExcelTemplate()">⬇️ قالب إكسل</button>
-    </div>
-    <div id="admExcelResult" class="muted" style="margin-top:6px"></div>
-
     <h3 style="margin-top:26px;">إدارة الإعلانات</h3>
     <div class="adm-tools">
       <input id="admSearch" type="search" placeholder="بحث بالعنوان أو الرقم أو واتساب..." oninput="renderAdminListings()">
@@ -795,7 +804,6 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
   <button type="button" onclick="openAdminLogin()"><span>⚙️</span>الإدارة</button>
 </nav>
 
-
 <footer>
   <strong><svg class="sy-flag" viewBox="0 0 60 40" role="img" aria-label="علم سوريا الحالي"><rect width="60" height="13.34" fill="#007a3d"/><rect y="13.33" width="60" height="13.34" fill="#ffffff"/><rect y="26.66" width="60" height="13.34" fill="#000000"/><polygon points="17.00,16.60 17.84,18.84 20.23,18.95 18.36,20.44 19.00,22.75 17.00,21.43 15.00,22.75 15.64,20.44 13.77,18.95 16.16,18.84" fill="#ce1126"/><polygon points="30.00,16.60 30.84,18.84 33.23,18.95 31.36,20.44 32.00,22.75 30.00,21.43 28.00,22.75 28.64,20.44 26.77,18.95 29.16,18.84" fill="#ce1126"/><polygon points="43.00,16.60 43.84,18.84 46.23,18.95 44.36,20.44 45.00,22.75 43.00,21.43 41.00,22.75 41.64,20.44 39.77,18.95 42.16,18.84" fill="#ce1126"/></svg>إعلانك ببساطة</strong>
   <p>انشر إعلانك مجاناً — تواصل مباشر عبر واتساب</p>
@@ -803,7 +811,6 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
   <a class="privacy-link app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 تحميل تطبيق أندرويد</a>
   <a class="privacy-link" href="#" id="privacyBtn">سياسة الخصوصية</a>
 </footer>
-
 
 <div id="menuModal" class="modal-backdrop"><div class="modal">
   <div class="modal-head"><h2>القائمة</h2><button class="x" onclick="closeModal('menuModal')">✕</button></div>
@@ -967,6 +974,7 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
     <div class="field"><label>واتساب</label><input id="eWhatsapp" type="tel"></div>
     <div class="field"><label>اسم المعلن</label><input id="eSeller"></div>
   </div>
+  <div class="field"><label>صورة الإعلان (إضافة / تغيير)</label><input id="eImageFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewEditImage(this)"><div id="eImgPrev" style="display:none;margin-top:8px"><img id="eImgPrevEl" style="max-width:100%;max-height:220px;border-radius:12px"></div><label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="eRemoveImage" type="checkbox" style="width:auto"> حذف الصورة الحالية</label><div class="muted">JPG / PNG / WebP — أقل من 5MB. إذا ما اخترت صورة، بتضل الحالية.</div></div>
   <div class="field"><label>الوصف</label><textarea id="eDesc" rows="4" maxlength="1000"></textarea></div>
   <button class="btn-primary" style="width:100%" id="eSave" onclick="saveEdit()">حفظ التعديلات</button>
 </div></div>
@@ -1396,8 +1404,8 @@ function renderMarket(){
   const conditionFilter=document.getElementById("conditionFilter").value;
   const sort=document.getElementById("sort").value;
   let filtered=listings.filter(l=>{
-    if(!isAdmin()&&l.status!=="active") return false;
-    if(!isAdmin()&&daysLeft(l)!==null&&daysLeft(l)<=0) return false;
+    if(l.status!=="active") return false;
+    if(daysLeft(l)!==null&&daysLeft(l)<=0) return false;
     if(activeCat!=="الكل"&&l.listing_type!==activeCat) return false;
     if(city&&l.city!==city) return false;
     if(typeFilter&&l.listing_type!==typeFilter) return false;
@@ -1841,61 +1849,6 @@ async function submitReport(){
   notify("تم الإرسال");
 }
 
-
-/* ===== استيراد إعلانات من إكسل (قسم الإدارة) ===== */
-function adminDownloadExcelTemplate(){
-  const rows=[["العنوان","الوصف","السعر","القسم","المدينة","الحي","اسم البائع","واتساب","رابط الصورة","الحالة"],
-  ["مثال: حذاء رياضي","مقاس 42 جديد",150000,"أحذية","حلب","الفرقان","اسم المتجر","9639xxxxxxxx","","جديد"]];
-  const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,"اعلانات");XLSX.writeFile(wb,"قالب_اعلانات_ببساطة.xlsx");
-}
-async function adminImportExcel(){
-  if(!isAdmin()) return notify("للأدمن فقط");
-  const input=document.getElementById("admExcelFile"),file=input.files?.[0];
-  const out=document.getElementById("admExcelResult"),btn=document.getElementById("admExcelBtn");
-  if(!file) return notify("اختاري ملف الإكسل أولاً");
-  if(typeof XLSX==="undefined") return notify("ما تحمّلت مكتبة الإكسل، حدّثي الصفحة");
-  btn.disabled=true;btn.textContent="جارٍ الاستيراد...";out.textContent="";
-  try{
-    const wb=XLSX.read(await file.arrayBuffer());
-    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
-    const pick=(r,...keys)=>{for(const k of keys){if(r[k]!==undefined&&String(r[k]).trim()!=="")return String(r[k]).trim();}return "";};
-    const ads=rows.map(r=>{
-      const category=pick(r,"القسم","النوع","category","type");
-      const condRaw=pick(r,"الحالة","condition");
-      const condition=/مستعمل|used/i.test(condRaw)?"used":/جديد|new/i.test(condRaw)?"new":"na";
-      const whatsapp=pick(r,"واتساب","رقم الواتساب","whatsapp","seller_phone").replace(/\D/g,"");
-      return {
-        title:pick(r,"العنوان","عنوان الإعلان","title"),
-        description:pick(r,"الوصف","description"),
-        price:Number(String(pick(r,"السعر","price")).replace(/[^\d.]/g,""))||0,
-        city:pick(r,"المدينة","city"),category,listing_type:category,condition,
-        neighborhood:pick(r,"الحي","neighborhood"),
-        seller_name:pick(r,"اسم البائع","اسم المتجر","seller_name"),
-        seller_phone:whatsapp,whatsapp,
-        image_url:pick(r,"رابط الصورة","image_url")||null,
-        is_verified:false,status:"pending"
-      };
-    }).filter(a=>a.title);
-    if(!ads.length) throw new Error("ما لقيت إعلانات بالملف. تأكدي إنو الصف الأول فيه: العنوان، الوصف، السعر...");
-    if(!confirm("رح نضيف "+ads.length+" إعلان قيد المراجعة. متأكدة؟")){out.textContent="تم الإلغاء";return;}
-    let done=0;
-    for(let i=0;i<ads.length;i+=50){
-      const chunk=ads.slice(i,i+50);
-      let {error}=await db.from("listings").insert(chunk);
-      if(error&&/condition|check constraint|23514/i.test(error.message+(error.code||""))){
-        chunk.forEach(a=>{if(a.condition==="na")a.condition="new";});
-        ({error}=await db.from("listings").insert(chunk));
-      }
-      if(error) throw new Error(error.message+" (نزل "+done+" قبل الخطأ)");
-      done+=chunk.length;out.textContent="تم استيراد "+done+" من "+ads.length+"...";
-    }
-    out.textContent="✅ تم استيراد "+done+" إعلان. هنن تحت بقائمة إدارة الإعلانات، فلتري على: قيد المراجعة";
-    input.value="";await loadListings();renderAdminListings();
-  }catch(e){out.textContent="❌ "+e.message;notify("تعذر الاستيراد");}
-  finally{btn.disabled=false;btn.textContent="استيراد";}
-}
-
 async function loadAdmin(){
   if(!isAdmin()) return;
   await loadListings();renderAdminListings();
@@ -1979,6 +1932,7 @@ async function deleteListing(id){
   if(p){try{await db.storage.from(BUCKET).remove([p]);}catch(e){}}
   await loadListings();renderAdminListings();notify("تم الحذف");
 }
+function previewEditImage(input){const f=input.files&&input.files[0];const box=document.getElementById("eImgPrev");if(!f){box.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(f.type)){input.value="";box.style.display="none";return notify("JPG/PNG/WebP فقط");}if(f.size>5*1024*1024){input.value="";box.style.display="none";return notify("أقل من 5MB");}document.getElementById("eImgPrevEl").src=URL.createObjectURL(f);box.style.display="block";document.getElementById("eRemoveImage").checked=false;}
 function openEditModal(id){
   const l=listings.find(x=>x.id===id);if(!l) return;
   const s=(k,v)=>{const el=document.getElementById(k);if(el) el.value=v??"";};
@@ -1987,6 +1941,7 @@ function openEditModal(id){
   s("eCondition",l.condition==="used"?"used":"new");
   s("eCity",l.city);s("eNeighborhood",l.neighborhood);
   s("eWhatsapp",l.whatsapp||l.seller_phone);s("eSeller",l.seller_name);s("eDesc",l.description);
+  document.getElementById("eImageFile").value="";document.getElementById("eRemoveImage").checked=false;const _ep=document.getElementById("eImgPrev");if(l.image_url){document.getElementById("eImgPrevEl").src=safeImageUrl(l.image_url);_ep.style.display="block";}else _ep.style.display="none";
   document.getElementById("editTitleHead").textContent="تعديل #"+l.id;
   openModal("editModal");
 }
@@ -2006,10 +1961,16 @@ async function saveEdit(){
     priority:Math.min(99,Math.max(0,Math.round(Number(v("ePriority"))||0)))};
   if(status==="active") patch.is_verified=true;
   if(v("eDays")!=="") patch.expires_at=new Date(Date.now()+Math.max(0,Number(v("eDays")))*86400000).toISOString();
-  const btn=document.getElementById("eSave");btn.disabled=true;
+  const btn=document.getElementById("eSave");btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+  const imgFile=document.getElementById("eImageFile").files[0];
+  try{
+    if(imgFile){notify("جارٍ رفع الصورة...");patch.image_url=await uploadSingleListingImage(imgFile);}
+    else if(document.getElementById("eRemoveImage").checked) patch.image_url=null;
+  }catch(err){btn.disabled=false;btn.textContent="حفظ التعديلات";return notify("تعذر رفع الصورة: "+err.message);}
   const became=status==="active"&&l.status!=="active";
   const ok=await adminUpdate(id,patch,"تم الحفظ");
-  btn.disabled=false;
+  if(ok&&(imgFile||document.getElementById("eRemoveImage").checked)){const oldP=imagePathFromUrl(l.image_url);if(oldP&&oldP!==imagePathFromUrl(patch.image_url)){try{await db.storage.from(BUCKET).remove([oldP]);}catch(e){}}}
+  btn.disabled=false;btn.textContent="حفظ التعديلات";
   if(ok){closeModal("editModal");if(became) openNotifyModal(id);}
 }
 function openNotifyModal(id){
@@ -2019,7 +1980,9 @@ function openNotifyModal(id){
   const msg=[`مرحباً${l.seller_name?" "+l.seller_name:""} 👋`,
     `✅ تم اعتماد إعلانك «${l.title}» (#${l.id}).`,
     end?`⏳ حتى ${endTxt}${dl>0?" ("+dl+" أيام)":""}.`:null,
-    SITE_URL?`🔗 ${SITE_URL}`:null,"شكراً"].filter(Boolean).join("\n");
+    SITE_URL?`🔗 رابط إعلانك: ${SITE_URL}${SITE_URL.includes("?")?"&":"?"}ad=${l.id}`:null,
+    "","شكراً لاستخدامك منصتنا 🌹",
+    "شارك إعلانك في حالتك على فيسبوك وواتساب، لحتى يوصل لعدد أكبر ويزيد فرص البيع 📲"].filter(Boolean).join("\n");
   const wa=waLink(l.whatsapp||l.seller_phone);
   document.getElementById("notifyInfo").textContent="#"+l.id+" — "+l.title;
   const a=document.getElementById("notifyWa");
@@ -2095,7 +2058,7 @@ function renderLost(){
   const st=document.getElementById("lostStatusFilter").value;
   const q=document.getElementById("lostSearch").value.trim().toLowerCase();
   const list=lostItems.filter(l=>{
-    if(!isAdmin()&&l.status==="pending") return false;
+    if(l.status==="pending") return false;
     if(!isAdmin()&&lostDaysLeft(l)!==null&&lostDaysLeft(l)<=0) return false;
     if(kind&&l.kind!==kind) return false;
     if(cat&&l.category!==cat) return false;
@@ -2367,8 +2330,6 @@ function openLostNotify(id){
   openModal("lostNotifyModal");
 }
 
-
-
 function dbReady(){
   if(db) return true;
   notify("تعذر الاتصال بالخدمة، حدّث الصفحة وحاول مجدداً");
@@ -2515,5 +2476,5 @@ async function init(){
 if(db) db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY") openModal("newPassModal");});
 init();
 </script>
-</body>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
