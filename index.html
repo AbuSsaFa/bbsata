@@ -21,6 +21,7 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
+.btn-link{background:linear-gradient(135deg,#6d3ff0,#db2777);color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;text-decoration:none;display:inline-block}.shops-banner{background:linear-gradient(125deg,#30206f,#6d3ff0 55%,#db2777);color:#fff;border-radius:24px;padding:24px;margin:18px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.shops-banner h2{margin:0 0 4px}.shops-banner p{margin:0;color:#e8e0ff;font-size:13px;line-height:1.7}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -663,6 +664,7 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
 
   <div class="tabs">
     <button class="tab active" data-tab="market" onclick="switchTab('market')"><span class="tab-ico">🛒</span> الإعلانات</button>
+    <button class="tab" data-tab="shops" onclick="switchTab('shops')"><span class="tab-ico">🏪</span> متاجر وصفحات</button>
     <button class="tab" data-tab="lost" onclick="switchTab('lost')"><span class="tab-ico">🔎</span> المفقودات</button>
     <button class="tab" id="adminTab" style="display:none" data-tab="admin" onclick="switchTab('admin')"><span class="tab-ico">⚙️</span> الإدارة</button>
   </div>
@@ -728,6 +730,21 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
       <button class="btn-soft" onclick="loadListings()">🔄 تحديث</button>
     </div>
     <div class="grid" id="listingsGrid"></div>
+  </section>
+
+  <section id="tab-shops" style="display:none;">
+    <div class="shops-banner">
+      <div><h2>🏪 متاجر وصفحات</h2><p>عندك متجر أو صفحة فيس بوك أو قناة واتساب؟ انشر رابطك هون مجاناً.<br>مراجعة يدوية قبل النشر • بدون سعر • زر مباشر لرابطك.</p></div>
+      <button class="btn-primary" style="background:#fff;color:#30206f" onclick="openShopModal()">+ أضف متجرك / صفحتك</button>
+    </div>
+    <div class="toolbar">
+      <select id="shopTypeFilter"><option value="">الكل</option><option>متجر</option><option>صفحة فيس بوك</option><option>قناة واتساب</option><option>مجموعة فيس بوك</option><option>حساب انستغرام</option></select>
+      <select id="shopCityFilter"><option value="">كل المدن</option></select>
+      <input id="shopSearch" type="search" placeholder="ابحث عن متجر أو صفحة..." style="flex:1;border:1px solid #e2d9fb;background:#fff;border-radius:12px;padding:10px">
+      <span class="muted" id="shopCount"></span>
+      <button class="btn-soft" onclick="loadListings()">🔄 تحديث</button>
+    </div>
+    <div class="grid" id="shopsGrid"></div>
   </section>
 
   <section id="tab-lost" style="display:none;">
@@ -798,7 +815,8 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
 
 <nav class="bottom-nav" aria-label="التنقل السريع">
   <button type="button" data-tab="market" class="active" onclick="switchTab('market');window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>الرئيسية</button>
-  <button type="button" data-tab="lost" onclick="switchTab('lost');window.scrollTo({top:0,behavior:'smooth'})"><span>🔎</span>المفقودات</button>
+  <button type="button" data-tab="shops" onclick="switchTab('shops');window.scrollTo({top:0,behavior:'smooth'})"><span>🏪</span>متاجر</button>
+   <button type="button" data-tab="lost" onclick="switchTab('lost');window.scrollTo({top:0,behavior:'smooth'})"><span>🔎</span>المفقودات</button>
   <button type="button" class="bn-add" onclick="openListingModal()" aria-label="أضف إعلانك"><span>+</span>أضف</button>
   <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('search').focus(),450)"><span>⌕</span>بحث</button>
   <button type="button" onclick="openAdminLogin()"><span>⚙️</span>الإدارة</button>
@@ -818,6 +836,7 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
     <button type="button" onclick="closeModal('menuModal');switchTab('market');window.scrollTo({top:0,behavior:'smooth'})">🏠 الرئيسية والإعلانات</button>
     <button type="button" onclick="closeModal('menuModal');document.getElementById('servicesTitle').scrollIntoView({behavior:'smooth'})">🗂️ كل الخدمات والأقسام</button>
     <button type="button" onclick="closeModal('menuModal');openListingModal()">➕ أضف إعلانك مجاناً</button>
+    <button type="button" onclick="closeModal('menuModal');switchTab('shops');window.scrollTo({top:0,behavior:'smooth'})">🏪 متاجر وصفحات</button>
     <button type="button" onclick="closeModal('menuModal');switchTab('lost');window.scrollTo({top:0,behavior:'smooth'})">🔎 المفقودات والموجودات</button>
     <a class="app-download-ui" href="https://github.com/AbuSsaFa/bbsata/releases/download/V1.0/bsata-signed.apk" download="bsata-signed.apk" rel="noopener">📱 تحميل تطبيق أندرويد</a>
     <button type="button" onclick="closeModal('menuModal');openAdminLogin()">⚙️ الإدارة</button>
@@ -985,6 +1004,31 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
   <p class="muted" id="notifyInfo"></p>
   <a id="notifyWa" class="btn-wa big" href="#" target="_blank">💬 إشعار المعلن</a>
   <button class="btn-soft" style="width:100%;margin-top:10px" onclick="closeModal('notifyModal')">لاحقاً</button>
+</div></div>
+
+<div id="shopModal" class="modal-backdrop"><div class="modal">
+  <div class="modal-head"><h2>🏪 أضف متجرك / صفحتك</h2><button class="x" onclick="closeModal('shopModal')">✕</button></div>
+  <div id="shopBody">
+    <div class="field"><label>نوع الإعلان *</label><select id="sType"><option value="">اختر النوع</option><option>متجر</option><option>صفحة فيس بوك</option><option>قناة واتساب</option><option>مجموعة فيس بوك</option><option>حساب انستغرام</option></select></div>
+    <div class="field"><label>اسم المتجر / الصفحة *</label><input id="sTitle" maxlength="120" placeholder="مثال: متجر النور للألبسة"></div>
+    <div class="field"><label>رابط المتجر / الصفحة / القناة *</label><input id="sLink" dir="ltr" style="text-align:left" placeholder="facebook.com/... أو whatsapp.com/channel/..."></div>
+    <div class="field"><label>شو بتقدم؟</label><textarea id="sDesc" rows="3" maxlength="700" placeholder="مثال: ألبسة رجالية، توصيل ضمن دمشق وريفها"></textarea></div>
+    <div class="formgrid">
+      <div class="field"><label>المدينة *</label><select id="sCity"><option value="">اختر المدينة</option></select></div>
+      <div class="field"><label>المنطقة / الحي</label><input id="sNeighborhood" maxlength="60" placeholder="اختياري"></div>
+    </div>
+    <div class="field"><label>رقم واتساب للتواصل *</label><input id="sWhatsapp" type="tel" placeholder="09xxxxxxxx"></div>
+    <div class="field"><label>اسم صاحب المتجر (اختياري)</label><input id="sSeller" maxlength="60"></div>
+    <div class="field"><label>صورة الشعار أو الغلاف (اختياري)</label><input id="sImageFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewShopImage(this)"><div class="img-prev" id="sImgPrev"><img id="sImgPrevEl" alt=""></div></div>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="sWebsite" tabindex="-1" autocomplete="off"></div>
+    <button class="btn-primary" id="sSubmit" style="width:100%" onclick="submitShop(this)">نشر للمراجعة</button>
+  </div>
+  <div id="shopSuccess" class="success" style="display:none">
+    <div class="big">✅</div><h2>تم استلام طلبك</h2><p class="muted" id="sSucId"></p>
+    <p class="muted">اضغط الزر لإرسال الطلب للإدارة، وبعد الاعتماد بيظهر بتبويب متاجر وصفحات.</p>
+    <a id="sWaBtn" class="btn-wa big" href="#" target="_blank">💬 إرسال الطلب للإدارة عبر واتساب</a>
+    <button class="btn-soft" style="width:100%;margin-top:10px" onclick="closeModal('shopModal')">إغلاق</button>
+  </div>
 </div></div>
 
 <div id="lostModal" class="modal-backdrop"><div class="modal">
@@ -1181,6 +1225,13 @@ function lostDaysLeft(l){const e=lostExpiry(l);return e===null?null:Math.ceil((e
 function fmtDay(d){try{return new Date(d).toLocaleDateString("ar-SY",{day:"numeric",month:"long",year:"numeric"});}catch(e){return d;}}
 const SITE_URL=/^https?:/.test(location.protocol)?location.origin+location.pathname:"";
 const TYPES_JOB=["طلب موظفين","طلب وظيفة"];
+const STORE_TYPES=["متجر","صفحة فيس بوك","قناة واتساب","مجموعة فيس بوك","حساب انستغرام"];
+const isStore=l=>STORE_TYPES.includes(l&&l.listing_type);
+function normalizeLink(v){let x=String(v||"").trim();if(!x)return"";if(!/^https?:\/\//i.test(x))x="https://"+x;try{const u=new URL(x);return /^https?:$/.test(u.protocol)&&u.hostname.includes(".")?u.href:"";}catch(e){return"";}}
+function storeLink(l){const m=String(l.description||"").match(/🔗 الرابط:\s*(\S+)/);return m?normalizeLink(m[1]):"";}
+function storeDesc(l){return String(l.description||"").replace(/\n?🔗 الرابط:\s*\S+/,"").trim();}
+function storeBtn(t){return {"متجر":"🛍️ زيارة المتجر","صفحة فيس بوك":"👍 متابعة الصفحة","قناة واتساب":"📢 اشترك بالقناة","مجموعة فيس بوك":"👥 انضم للمجموعة","حساب انستغرام":"📸 متابعة الحساب"}[t]||"🔗 فتح الرابط";}
+function storeIcon(t){return {"متجر":"🏪","صفحة فيس بوك":"👍","قناة واتساب":"📢","مجموعة فيس بوك":"👥","حساب انستغرام":"📸"}[t]||"🔗";}
 const DEFAULT_CATS=["سيارات", "عقارات للبيع", "عقارات للإيجار", "هواتف", "خدمات منزلية", "أثاث منزلي", "إلكترونيات", "دراجات نارية", "كمبيوتر ولابتوب", "ملابس وأزياء", "طلب موظفين", "طلب وظيفة", "قطع غيار سيارات", "أجهزة منزلية", "خدمات مهنية", "تعليم ودورات", "صحة وجمال", "مطاعم وطعام", "أحذية وحقائب", "ذهب ومجوهرات", "ساعات ونظارات", "أطفال وألعاب", "رياضة ولياقة", "حيوانات وطيور", "زراعة ومعدات", "بناء ومواد بناء", "مشاريع ومحلات", "أخرى"];
 const TYPES_NO_CONDITION=["عقارات للبيع","عقارات للإيجار","خدمات منزلية","خدمات مهنية","تعليم ودورات","صحة وجمال","مطاعم وطعام","مشاريع ومحلات","طلب موظفين","طلب وظيفة"];
 
@@ -1212,12 +1263,13 @@ function friendlyDbError(err){
 
 async function switchTab(tab){
   if(tab==="admin"&&!isAdmin()) return notify("للأدمن فقط");
-  for(const t of ["market","lost","admin"]){
+  for(const t of ["market","shops","lost","admin"]){
     const el=document.getElementById("tab-"+t);
     if(el) el.style.display=t===tab?"block":"none";
   }
   document.querySelectorAll(".tabs .tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   document.querySelectorAll(".bottom-nav button[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  if(tab==="shops") renderShops();
   if(tab==="admin") await loadAdmin();
 }
 
@@ -1302,7 +1354,7 @@ async function loadCategories(){
   tf.innerHTML='<option value="">كل الأنواع</option>'+categories.map(c=>`<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
   tf.value=tfv;
   const et=document.getElementById("eType");
-  if(et) et.innerHTML=categories.map(c=>`<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
+  if(et) et.innerHTML=[...categories.map(c=>c.name),...STORE_TYPES].map(n=>({name:n})).map(c=>`<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
 }
 
 async function loadNeighborhoods(){
@@ -1362,9 +1414,8 @@ function openAdFromLink(){
   const l=listings.find(x=>String(x.id)===String(id));
   const expired=l&&daysLeft(l)!==null&&daysLeft(l)<=0;
   if(!l||(!isAdmin()&&(l.status!=="active"||expired))){notify("هذا الإعلان غير متوفر أو انتهت مدته");return;}
-  activeCat="الكل";
-  ["search","cityFilter","typeFilter","conditionFilter"].forEach(i=>{document.getElementById(i).value="";});
-  renderCats();renderMarket();
+  if(isStore(l)){switchTab("shops");renderShops();}
+  else{activeCat="الكل";["search","cityFilter","typeFilter","conditionFilter"].forEach(i=>{document.getElementById(i).value="";});renderCats();renderMarket();}
   const el=document.getElementById("ad-"+l.id);
   if(el){
     el.scrollIntoView({behavior:"smooth",block:"center"});
@@ -1379,7 +1430,7 @@ async function loadListings(){
   const {data,error}=await db.from("listings").select("*").order("created_at",{ascending:false});
   if(error){if(grid) grid.innerHTML=`<div class="empty">تعذر التحميل.</div>`;renderCats();renderFeatured();notify("تعذر: "+error.message);return;}
   listings=data||[];
-  renderCats();renderMarket();renderFeatured();
+  renderCats();renderMarket();renderFeatured();renderShops();
 }
 function catIcon(n){
   const m=[["الكل","🧭"],["قطع غيار","⚙️"],["عقارات للإيجار|إيجار","🔑"],["عقار|شقق|أراض|اراض","🏠"],["سيار","🚗"],["دراجات نارية|دراج","🏍️"],["طلب موظفين","👥"],["طلب وظيفة","🙋"],["وظيف|عمل","💼"],["هواتف|موبايل|هاتف|جوال","📱"],["كمبيوتر|لابتوب","💻"],["أجهزة منزلية","🧺"],["إلكترون|الكترون","🔌"],["أثاث|اثاث","🛋️"],["أحذية|حقائب","👜"],["ملابس|أزياء","👕"],["ذهب|مجوهرات","💍"],["ساعات|نظارات","⌚"],["أطفال|ألعاب","🧸"],["رياضة|لياقة","🏋️"],["حيوان|طيور","🐾"],["زراعة","🚜"],["بناء","🧱"],["خدمات منزلية","🛠️"],["خدم","💼"],["مطعم|طعام|أغذية","🍽️"],["تعليم|دورات","🎓"],["صحة|جمال","💄"],["مشاريع|محلات","🏪"],["سياحة|سفر","✈️"],["أخرى","📦"]];
@@ -1387,7 +1438,7 @@ function catIcon(n){
   return "🏷️";
 }
 function renderCats(){
-  const visible=listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
+  const visible=listings.filter(l=>!isStore(l)&&l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
   const fromListings=[...new Set(visible.map(l=>l.listing_type).filter(Boolean))];
   const fromDb=(categories||[]).map(c=>c.name).filter(Boolean);
   const cats=["الكل",...DEFAULT_CATS,...fromListings.filter(c=>!DEFAULT_CATS.includes(c)),...fromDb.filter(c=>!DEFAULT_CATS.includes(c)&&!fromListings.includes(c))];
@@ -1404,6 +1455,7 @@ function renderMarket(){
   const conditionFilter=document.getElementById("conditionFilter").value;
   const sort=document.getElementById("sort").value;
   let filtered=listings.filter(l=>{
+    if(isStore(l)) return false;
     if(l.status!=="active") return false;
     if(daysLeft(l)!==null&&daysLeft(l)<=0) return false;
     if(activeCat!=="الكل"&&l.listing_type!==activeCat) return false;
@@ -1896,7 +1948,8 @@ function renderAdminListings(){
           <strong>#${l.id} — ${escapeHtml(l.title)}</strong>
           <span class="st-badge ${escapeHtml(l.status)}">${escapeHtml(STATUS_AR[l.status]||l.status)}</span>
           ${Number(l.priority)>0?`<span class="star">⭐ ${Number(l.priority)}</span>`:""}
-          <div class="muted">${escapeHtml(l.listing_type||"")} • ${escapeHtml(l.city||"")} • ${escapeHtml(l.neighborhood||"")} ${condLabel?"• "+condLabel:""} • ${formatPrice(l.price)}</div>
+          <div class="muted">${escapeHtml(l.listing_type||"")} • ${escapeHtml(l.city||"")} • ${escapeHtml(l.neighborhood||"")} ${condLabel?"• "+condLabel:""}${isStore(l)?"": " • "+formatPrice(l.price)}</div>
+          ${isStore(l)&&storeLink(l)?`<div class="muted">🔗 <a href="${escapeHtml(storeLink(l))}" target="_blank" rel="noopener">${escapeHtml(storeLink(l))}</a></div>`:""}
           <div class="muted">واتساب: ${escapeHtml(l.whatsapp||l.seller_phone||"—")}${dl!==null?" • ⏳ "+(dl<=0?"منتهي":dl+" يوم"):""}</div>
         </div>
         <div class="row">
@@ -1963,8 +2016,8 @@ async function saveEdit(){
   if(!wa) return notify("واتساب");
   const type=v("eType"), status=v("eStatus");
   const patch={status,title:v("eTitle"),listing_type:type,category:type,
-    price:Math.max(0,Math.round(Number(v("ePrice"))||0)),
-    condition:TYPES_JOB.includes(type)?"na":v("eCondition"),
+    price:STORE_TYPES.includes(type)?0:Math.max(0,Math.round(Number(v("ePrice"))||0)),
+    condition:(TYPES_JOB.includes(type)||STORE_TYPES.includes(type))?"na":v("eCondition"),
     description:v("eDesc"),city:v("eCity"),neighborhood:v("eNeighborhood"),
     whatsapp:wa,seller_phone:wa,seller_name:v("eSeller")||null,
     priority:Math.min(99,Math.max(0,Math.round(Number(v("ePriority"))||0)))};
@@ -2339,6 +2392,66 @@ function openLostNotify(id){
   openModal("lostNotifyModal");
 }
 
+
+let shopOpenedAt=0;
+function openShopModal(){["sTitle","sLink","sDesc","sNeighborhood","sWhatsapp","sSeller","sWebsite"].forEach(id=>document.getElementById(id).value="");document.getElementById("sType").value="";document.getElementById("sCity").value="";document.getElementById("sImageFile").value="";document.getElementById("sImgPrev").style.display="none";document.getElementById("shopBody").style.display="block";document.getElementById("shopSuccess").style.display="none";shopOpenedAt=Date.now();openModal("shopModal");}
+function previewShopImage(input){const f=input.files?.[0];const box=document.getElementById("sImgPrev");if(!f){box.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(f.type)){input.value="";box.style.display="none";return notify("JPG/PNG/WebP فقط");}if(f.size>5*1024*1024){input.value="";box.style.display="none";return notify("أقل من 5MB");}document.getElementById("sImgPrevEl").src=URL.createObjectURL(f);box.style.display="block";}
+function renderShops(){
+  const grid=document.getElementById("shopsGrid");if(!grid)return;
+  const type=document.getElementById("shopTypeFilter")?.value||"",city=document.getElementById("shopCityFilter")?.value||"",q=(document.getElementById("shopSearch")?.value||"").trim().toLowerCase();
+  const list=listings.filter(l=>isStore(l)&&l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0)&&(!type||l.listing_type===type)&&(!city||l.city===city)&&(!q||`${l.title||""} ${storeDesc(l)}`.toLowerCase().includes(q)))
+    .sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0));
+  const c=document.getElementById("shopCount");if(c)c.textContent=list.length+" متجر / صفحة";
+  if(!list.length){grid.innerHTML=`<div class="empty">📭 لا متاجر أو صفحات بعد.<br>كن أول من ينشر رابط متجره أو صفحته!<br><button class="btn-primary" onclick="openShopModal()">+ أضف متجرك / صفحتك</button></div>`;return;}
+  grid.innerHTML=list.map(l=>{
+    const img=safeImageUrl(l.image_url),wa=waLink(l.whatsapp||l.seller_phone),link=storeLink(l);
+    const badge=[storeIcon(l.listing_type)+" "+l.listing_type,l.city,l.neighborhood].filter(Boolean).join(" • ");
+    return `<article class="card" id="ad-${l.id}" onclick="trackListingView(${l.id})">
+      <div class="thumb">${img?`<img src="${img}" alt="${escapeHtml(l.title)}" loading="lazy">`:`<span>${storeIcon(l.listing_type)}</span>`}<span class="badge">${escapeHtml(badge)}</span></div>
+      <div class="card-body">
+        <div class="row" style="justify-content:space-between;"><h3>${escapeHtml(l.title)}</h3>${Number(l.priority)>0?`<span class="star">⭐ مميز</span>`:l.is_verified?`<span class="verified">✓</span>`:``}</div>
+        <div class="muted">${escapeHtml(storeDesc(l))}</div>
+        <div class="row" style="margin-top:auto;">
+          ${link?`<a class="btn-link" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation();trackListingView(${l.id})">${storeBtn(l.listing_type)}</a>`:""}
+          ${wa?`<a class="btn-wa" href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 واتساب</a>`:""}
+          <button class="btn-soft" onclick="event.stopPropagation();shareAd(${l.id})">📤 شارك</button>
+          <button class="btn-soft" onclick="event.stopPropagation();openReportModal(${l.id})">إبلاغ</button>
+        </div>
+      </div></article>`;
+  }).join("");
+}
+async function submitShop(btn){
+  if(btn.disabled||!dbReady())return;
+  const g=id=>document.getElementById(id).value.trim();
+  const type=g("sType"),title=g("sTitle"),link=normalizeLink(g("sLink")),city=g("sCity"),wa=normalizeSyPhone(g("sWhatsapp"));
+  if(!type)return notify("اختر نوع الإعلان");
+  if(title.length<3)return notify("اكتب اسم المتجر / الصفحة");
+  if(!link)return notify("حط رابط صحيح، مثال: facebook.com/اسم-الصفحه");
+  if(!city)return notify("اختر المدينة");
+  if(!wa)return notify("رقم واتساب سوري صحيح (09...)");
+  if(document.getElementById("sWebsite").value||Date.now()-shopOpenedAt<3000){document.getElementById("shopBody").style.display="none";document.getElementById("shopSuccess").style.display="block";return;}
+  const wait=cooldownLeft("lastListingAt",60);if(wait>0)return notify("انتظر "+wait+" ثانية");
+  btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+  try{
+    let image_url=null;const file=document.getElementById("sImageFile").files?.[0]||null;
+    if(file){try{notify("جارٍ رفع الصورة...");image_url=await uploadSingleListingImage(file);}catch(e){notify("تعذر رفع الصورة، سيتم المتابعة بدونها");}}
+    const desc=[g("sDesc"),"🔗 الرابط: "+link].filter(Boolean).join("\n");
+    const payload={title,price:0,city,category:type,description:desc,image_url,listing_type:type,condition:"na",neighborhood:g("sNeighborhood")||"—",seller_name:g("sSeller")||null,seller_phone:wa,whatsapp:wa,is_verified:false,status:"pending"};
+    let {data,error}=await db.from("listings").insert(payload).select("id").single();
+    if(error&&/row-level security|permission|42501/i.test(error.message+(error.code||""))){({error}=await db.from("listings").insert(payload));data=null;}
+    if(error&&/condition|check constraint|23514/i.test(error.message+(error.code||""))){payload.condition="new";({error}=await db.from("listings").insert(payload));data=null;}
+    if(error){alert(friendlyDbError(error)||("تعذر: "+error.message));return;}
+    markCooldown("lastListingAt");
+    const oid=data?.id??"—";
+    const msg=["🏪 طلب نشر متجر / صفحة",`رقم الطلب: #${oid}`,`النوع: ${type}`,`الاسم: ${title}`,`الرابط: ${link}`,`المدينة: ${city}`,g("sNeighborhood")?`المنطقة: ${g("sNeighborhood")}`:null,g("sDesc")?`الوصف: ${g("sDesc")}`:null,`رقم واتساب المعلن: ${wa}`,"","يرجى مراجعة الطلب واعتماده."].filter(x=>x!==null).join("\n");
+    document.getElementById("sWaBtn").href=`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+    document.getElementById("sSucId").textContent=oid==="—"?"":"رقم طلبك: #"+oid;
+    document.getElementById("shopBody").style.display="none";document.getElementById("shopSuccess").style.display="block";
+    loadListings();
+  }catch(err){notify("خطأ: "+(err.message||""));}
+  finally{btn.disabled=false;btn.textContent="نشر للمراجعة";}
+}
+
 function dbReady(){
   if(db) return true;
   notify("تعذر الاتصال بالخدمة، حدّث الصفحة وحاول مجدداً");
@@ -2351,7 +2464,7 @@ function fillCategorySelects(names){
   typeSel.value=cur;
   tf.innerHTML='<option value="">كل الأنواع</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
   tf.value=tfv;
-  if(et) et.innerHTML=names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+  if(et) et.innerHTML=[...names,...STORE_TYPES].map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
 }
 function fillCitySelects(){
   const citySel=document.getElementById("lCity"),cf=document.getElementById("cityFilter"),ec=document.getElementById("eCity");
@@ -2361,6 +2474,8 @@ function fillCitySelects(){
   cf.innerHTML='<option value="">كل المدن</option>'+CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
   cf.value=cfv;
   if(ec) ec.innerHTML=CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
+  const sc=document.getElementById("sCity");if(sc)sc.innerHTML='<option value="">اختر المدينة</option>'+CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
+  const sf=document.getElementById("shopCityFilter");if(sf)sf.innerHTML='<option value="">كل المدن</option>'+CITIES.map(c=>`<option value="${c}">${c}</option>`).join("");
   fillLostSelects();
 }
 
@@ -2420,7 +2535,7 @@ function goToAd(id){
 function renderFeatured(){
   const box=document.getElementById("featuredBox"),row=document.getElementById("featuredRow");
   if(!box||!row) return;
-  const visible=listings.filter(l=>l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
+  const visible=listings.filter(l=>!isStore(l)&&l.status==="active"&&!(daysLeft(l)!==null&&daysLeft(l)<=0&&!isAdmin()));
   const starred=visible.filter(l=>Number(l.priority)>0);
   const list=(starred.length?starred:visible).slice(0,10);
   if(!list.length){box.style.display="none";row.innerHTML="";return;}
@@ -2462,6 +2577,8 @@ async function init(){
   ["cityFilter","typeFilter","conditionFilter","sort"].forEach(id=>document.getElementById(id).addEventListener("change",renderMarket));
   ["lostKindFilter","lostCatFilter","lostCityFilter","lostStatusFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderLost));
   document.getElementById("lostSearch").addEventListener("input",renderLost);
+  ["shopTypeFilter","shopCityFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderShops));
+  document.getElementById("shopSearch").addEventListener("input",renderShops);
   categories=DEFAULT_CATS.map(name=>({name}));
   fillCategorySelects(DEFAULT_CATS);
   fillCitySelects();
@@ -2485,5 +2602,5 @@ async function init(){
 if(db) db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY") openModal("newPassModal");});
 init();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</body>
 </html>
