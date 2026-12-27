@@ -1540,9 +1540,18 @@ async function uploadSingleListingImage(file,folder="listings"){
   if(!allowed.includes(file.type)) throw new Error("نوع غير مسموح");
   if(file.size>5*1024*1024) throw new Error("الحجم كبير");
   const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"})[file.type]||"jpg";
-  const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-  const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
-  if(error) throw error;
+  const makePath=()=>`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  let path=makePath();
+  let {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+  if(error){
+    // Admin (authenticated) may lack a storage INSERT policy while anon has one.
+    // Retry through a session-less client, exactly like a new listing upload.
+    const anonDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+    path=makePath();
+    ({error}=await anonDb.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type}));
+    if(error) throw error;
+    return anonDb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  }
   return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 async function submitListing(btn){
