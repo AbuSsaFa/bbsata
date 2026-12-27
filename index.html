@@ -588,6 +588,7 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="announcement">📢 انشر إعلانك مجاناً &nbsp; • &nbsp; 💬 تواصل مباشر عبر واتساب &nbsp; • &nbsp; الأسعار بالليرة السورية</div>
@@ -744,6 +745,16 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
     <div id="statsBox" class="review"><div class="muted">جارٍ التحميل...</div></div>
     <button class="btn-soft" onclick="loadStats()" style="margin-top:8px">🔄 تحديث الإحصائيات</button>
     <button class="btn-soft" onclick="window.testTracking && window.testTracking()" style="margin-top:8px">🧪 فحص التتبع (Console)</button>
+
+
+    <h3 style="margin-top:26px;">📥 استيراد إعلانات من إكسل</h3>
+    <p class="muted">كل صف بالملف = إعلان واحد. بينزلوا "قيد المراجعة" وبتراجعيهم تحت قبل النشر.</p>
+    <div class="adm-tools">
+      <input id="admExcelFile" type="file" accept=".xlsx,.xls,.csv" style="flex:2">
+      <button class="btn-primary" id="admExcelBtn" onclick="adminImportExcel()">استيراد</button>
+      <button class="btn-soft" onclick="adminDownloadExcelTemplate()">⬇️ قالب إكسل</button>
+    </div>
+    <div id="admExcelResult" class="muted" style="margin-top:6px"></div>
 
     <h3 style="margin-top:26px;">إدارة الإعلانات</h3>
     <div class="adm-tools">
@@ -1828,6 +1839,61 @@ async function submitReport(){
   markCooldown("lastReportAt");closeModal("reportModal");
   ["repName","repPhone","repEmail","repReason"].forEach(id=>document.getElementById(id).value="");
   notify("تم الإرسال");
+}
+
+
+/* ===== استيراد إعلانات من إكسل (قسم الإدارة) ===== */
+function adminDownloadExcelTemplate(){
+  const rows=[["العنوان","الوصف","السعر","القسم","المدينة","الحي","اسم البائع","واتساب","رابط الصورة","الحالة"],
+  ["مثال: حذاء رياضي","مقاس 42 جديد",150000,"أحذية","حلب","الفرقان","اسم المتجر","9639xxxxxxxx","","جديد"]];
+  const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,"اعلانات");XLSX.writeFile(wb,"قالب_اعلانات_ببساطة.xlsx");
+}
+async function adminImportExcel(){
+  if(!isAdmin()) return notify("للأدمن فقط");
+  const input=document.getElementById("admExcelFile"),file=input.files?.[0];
+  const out=document.getElementById("admExcelResult"),btn=document.getElementById("admExcelBtn");
+  if(!file) return notify("اختاري ملف الإكسل أولاً");
+  if(typeof XLSX==="undefined") return notify("ما تحمّلت مكتبة الإكسل، حدّثي الصفحة");
+  btn.disabled=true;btn.textContent="جارٍ الاستيراد...";out.textContent="";
+  try{
+    const wb=XLSX.read(await file.arrayBuffer());
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+    const pick=(r,...keys)=>{for(const k of keys){if(r[k]!==undefined&&String(r[k]).trim()!=="")return String(r[k]).trim();}return "";};
+    const ads=rows.map(r=>{
+      const category=pick(r,"القسم","النوع","category","type");
+      const condRaw=pick(r,"الحالة","condition");
+      const condition=/مستعمل|used/i.test(condRaw)?"used":/جديد|new/i.test(condRaw)?"new":"na";
+      const whatsapp=pick(r,"واتساب","رقم الواتساب","whatsapp","seller_phone").replace(/\D/g,"");
+      return {
+        title:pick(r,"العنوان","عنوان الإعلان","title"),
+        description:pick(r,"الوصف","description"),
+        price:Number(String(pick(r,"السعر","price")).replace(/[^\d.]/g,""))||0,
+        city:pick(r,"المدينة","city"),category,listing_type:category,condition,
+        neighborhood:pick(r,"الحي","neighborhood"),
+        seller_name:pick(r,"اسم البائع","اسم المتجر","seller_name"),
+        seller_phone:whatsapp,whatsapp,
+        image_url:pick(r,"رابط الصورة","image_url")||null,
+        is_verified:false,status:"pending"
+      };
+    }).filter(a=>a.title);
+    if(!ads.length) throw new Error("ما لقيت إعلانات بالملف. تأكدي إنو الصف الأول فيه: العنوان، الوصف، السعر...");
+    if(!confirm("رح نضيف "+ads.length+" إعلان قيد المراجعة. متأكدة؟")){out.textContent="تم الإلغاء";return;}
+    let done=0;
+    for(let i=0;i<ads.length;i+=50){
+      const chunk=ads.slice(i,i+50);
+      let {error}=await db.from("listings").insert(chunk);
+      if(error&&/condition|check constraint|23514/i.test(error.message+(error.code||""))){
+        chunk.forEach(a=>{if(a.condition==="na")a.condition="new";});
+        ({error}=await db.from("listings").insert(chunk));
+      }
+      if(error) throw new Error(error.message+" (نزل "+done+" قبل الخطأ)");
+      done+=chunk.length;out.textContent="تم استيراد "+done+" من "+ads.length+"...";
+    }
+    out.textContent="✅ تم استيراد "+done+" إعلان. هنن تحت بقائمة إدارة الإعلانات، فلتري على: قيد المراجعة";
+    input.value="";await loadListings();renderAdminListings();
+  }catch(e){out.textContent="❌ "+e.message;notify("تعذر الاستيراد");}
+  finally{btn.disabled=false;btn.textContent="استيراد";}
 }
 
 async function loadAdmin(){
