@@ -587,10 +587,16 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
 
 .btn-link{background:linear-gradient(135deg,#6d3ff0,#db2777);color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;text-decoration:none;display:inline-block}.shops-banner{background:linear-gradient(125deg,#30206f,#6d3ff0 55%,#db2777);color:#fff;border-radius:24px;padding:24px;margin:18px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.shops-banner h2{margin:0 0 4px}.shops-banner p{margin:0;color:#e8e0ff;font-size:13px;line-height:1.7}
 html,body{overflow-x:clip!important;max-width:100%!important}
-body{width:100%!important}
 .header,.announcement,.hero,.wrap,.app-banner,footer{max-width:100%!important}
-.hero,.wrap,.app-banner{box-sizing:border-box!important}
-img,video{max-width:100%!important}
+.hero,.wrap,.app-banner{box-sizing:border-box!important}img,video{max-width:100%!important}
+#tab-admin{overflow-x:hidden}#tab-admin *{min-width:0}#tab-admin a{word-break:break-all}
+#tab-admin .adm-tools{display:flex!important;flex-wrap:wrap!important}
+#tab-admin .adm-tools input,#tab-admin .adm-tools select{flex:1 1 160px!important;min-width:0!important}
+#tab-admin .list-item{display:flex!important;flex-wrap:wrap!important}
+#tab-admin .list-item>div:first-child{flex:1 1 100%!important;min-width:0!important}
+#tab-admin .list-item .row{flex:1 1 100%!important;display:flex!important;flex-wrap:wrap!important}
+#tab-admin .list-item .row button,#tab-admin .list-item .row a{flex:1 1 auto!important;text-align:center!important}
+@media(max-width:680px){.wrap{padding-left:12px;padding-right:12px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs .tab{flex:0 0 auto}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1184,6 +1190,7 @@ function initAndroidAppUI(){
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function safeImageUrl(u){return u&&/^https?:\/\//i.test(String(u).trim())?String(u).trim():null;}
 function notify(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(notify._t);notify._t=setTimeout(()=>el.classList.remove("show"),3200);}
+let currentTab="market",navStack=[],navExiting=false,lastBackAt=0;
 function openModal(id){document.getElementById(id).classList.add("open");}
 function closeModal(id){document.getElementById(id).classList.remove("open");}
 function normalizeSyPhone(raw){
@@ -1245,8 +1252,10 @@ function friendlyDbError(err){
   return null;
 }
 
-async function switchTab(tab){
-  if(tab==="admin"&&!isAdmin()) return notify("للأدمن فقط");
+async function switchTab(tab,fromBack){
+  if(tab!==currentTab&&!fromBack)navStack.push(currentTab);
+  if(tab==="admin"&&!isAdmin()){navStack.pop();return notify("للأدمن فقط");}
+  currentTab=tab;
   for(const t of ["market","shops","lost","admin"]){
     const el=document.getElementById("tab-"+t);
     if(el) el.style.display=t===tab?"block":"none";
@@ -1394,6 +1403,7 @@ function shareAd(id){
 }
 function openAdFromLink(){
   const id=new URLSearchParams(location.search).get("ad");
+  if(id){try{history.replaceState({bsata:1},"",location.pathname);}catch(e){}}
   if(!id) return;
   const l=listings.find(x=>String(x.id)===String(id));
   const expired=l&&daysLeft(l)!==null&&daysLeft(l)<=0;
@@ -2554,7 +2564,21 @@ function heroMainAction(){
   openListingModal();
 }
 
+function trapBack(){try{history.pushState({bsata:1},"",location.pathname);}catch(e){}}
+function handleBack(){
+  if(navExiting)return;const now=Date.now();if(now-lastBackAt<350)return;lastBackAt=now;
+  const open=[...document.querySelectorAll(".modal-backdrop.open")];
+  if(open.length){open[open.length-1].classList.remove("open");trapBack();return;}
+  if(navStack.length){const prev=navStack.pop();trapBack();switchTab(prev,true);window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(currentTab!=="market"){trapBack();switchTab("market",true);window.scrollTo({top:0,behavior:"smooth"});return;}
+  navExiting=true;history.back();
+}
+window.addEventListener("popstate",handleBack);
 async function init(){
+  currentTab="market";navStack=[];
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="market"));
+  ["market","shops","lost","admin"].forEach(t=>{const p=document.getElementById("tab-"+t);if(p)p.style.display=t==="market"?"":"none";});
+  trapBack();
   initAndroidAppUI();
   document.getElementById("privacyBtn").onclick=(e)=>{e.preventDefault();openModal("privacyOverlay");};
   document.getElementById("search").addEventListener("input",renderMarket);
