@@ -1,30 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-.btn-link{background:linear-gradient(135deg,#6d3ff0,#db2777);color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;text-decoration:none;display:inline-block}.shops-banner{background:linear-gradient(125deg,#30206f,#6d3ff0 55%,#db2777);color:#fff;border-radius:24px;padding:24px;margin:18px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.shops-banner h2{margin:0 0 4px}.shops-banner p{margin:0;color:#e8e0ff;font-size:13px;line-height:1.7}
-</style>
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171233">
 <title>إعلانك ببساطة | إعلانات مبوبة</title>
 <meta name="description" content="إعلانك ببساطة — انشر إعلانك مجاناً وتصفّح إعلانات الآخرين.">
@@ -607,6 +585,12 @@ footer .sy-flag{width:30px;height:20px;vertical-align:-5px;margin-inline-end:7px
   .bottom-nav button.active:after{content:"";position:absolute;bottom:-3px;right:22%;left:22%;height:3px;border-radius:99px;background:#6d28d9}
 }
 
+.btn-link{background:linear-gradient(135deg,#6d3ff0,#db2777);color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;text-decoration:none;display:inline-block}.shops-banner{background:linear-gradient(125deg,#30206f,#6d3ff0 55%,#db2777);color:#fff;border-radius:24px;padding:24px;margin:18px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.shops-banner h2{margin:0 0 4px}.shops-banner p{margin:0;color:#e8e0ff;font-size:13px;line-height:1.7}
+html,body{overflow-x:clip!important;max-width:100%!important}
+body{width:100%!important}
+.header,.announcement,.hero,.wrap,.app-banner,footer{max-width:100%!important}
+.hero,.wrap,.app-banner{box-sizing:border-box!important}
+img,video{max-width:100%!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
